@@ -1,6 +1,6 @@
 # IDEC final project
 
-Our final model weights IDEC pretraining by an **adaptive-center Gaussian multiplied by each image's own cluster saliency**. Clean-trained students reach 71.59% on marked test digits, compared with 64.62% for ordinary IDEC and 71.51% for a fixed Gaussian with the same saliency. The five paired seed results and the three single-component ablations are collected in the [final experiment guide](final/README.md).
+Ordinary IDEC can learn a background shape's outline because its decoder is rewarded for copying every pixel. For digit clustering, the strokes that tell digits apart are worth remembering, and the model can afford to forget a nearby shape. We apply that principle by weighting student reconstruction errors during pretraining with an **adaptive Gaussian prior multiplied by each image's cluster saliency**. After clean training, marked-test accuracy reaches 71.59%, compared with 64.62% for ordinary IDEC and 71.51% for a fixed Gaussian with the same saliency. [Final experiment guide and ablations](final/README.md)
 
 - [Run a fresh clean-only fit or regenerate the final tables](final/README.md)
 - [Fixed-site brightness readout on frozen adaptive and ordinary IDEC encoders](background_probe/README.md)

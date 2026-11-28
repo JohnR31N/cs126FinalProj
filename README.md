@@ -2,9 +2,13 @@
 
 **John Zhang and Ryan Jian · COSI 126A final project**
 
-Uniform reconstruction rewards an IDEC decoder for copying both digit strokes and unrelated marks. Our method weights reconstruction with a **circular Gaussian centered separately on each observed image**, with a fixed width of seven pixels. The center is an intensity centroid under a broad central prior. That image's cluster saliency modulates the Gaussian before we normalize its weights to mean one. We apply these weights only to student autoencoder pretraining. Ordinary IDEC fine-tuning and inference use the observed images at their original coordinates. The primary teacher and students train on clean unlabeled digits.
+**The challenge we identify in IDEC.** A pixel error on the outline of a background shape carries the same penalty as an equally large error on a digit stroke. IDEC's encoder can therefore learn to remember details unrelated to digit identity, which can hurt clustering.
 
-[Research report (PDF)](IDEC/report/report.pdf) · [Presentation (PDF)](IDEC/slides/slides.pdf) · [Complete project ZIP](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v2.2/IDEC_final.zip) · [Reproduction commands and sources](IDEC/final/README.md)
+**Our philosophy.** Keep what makes a digit recognizable. A seven with a triangle beside it is still a seven. The model can afford to forget exactly what that triangle looks like.
+
+**Our solution.** We use two clues available without digit labels or a foreground mask. Handwriting in MNIST usually lies near the center, so an **adaptive Gaussian prior** gives more weight near an estimated center for each image. **Cluster saliency** gives extra weight to pixels that help distinguish the image's two closest candidate clusters. We multiply these signals to weight reconstruction errors during autoencoder pretraining, then fine-tune with ordinary IDEC. The main model learns from clean digits alone.
+
+[Research report (PDF)](IDEC/report/report.pdf) · [Presentation (PDF)](IDEC/slides/slides.pdf) · [Complete project ZIP](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v2.2.1/IDEC_final.zip) · [Reproduction commands and sources](IDEC/final/README.md)
 
 ## Evidence for the drawback
 

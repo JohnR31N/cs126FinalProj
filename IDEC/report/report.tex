@@ -12,10 +12,10 @@
 {\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont Adaptive Gaussian reconstruction for IDEC}\par
 {\large Weighting digit reconstruction with an image-specific center and cluster saliency}\par
 {\sffamily John Zhang and Ryan Jian}\par\medskip
-\textbf{Abstract.} Improved Deep Embedded Clustering (IDEC) uses reconstruction to preserve structure while learning clusters. The same objective rewards a decoder for copying details unrelated to digit identity. We reproduce the paper's MNIST accuracy to within 0.04 percentage points, then add two marks that leave every digit stroke intact. On identical marked inputs, changing the reconstruction target to the known clean digit improves clustering by 6.04 points. Our method weights pretraining errors with an image-specific circular Gaussian modulated by cluster saliency. After clean-only training, marked accuracy rises from 64.62\% with ordinary IDEC to 71.59\%. A fixed Gaussian with the same saliency reaches 71.51\%. In a separate marked-training experiment, brightening the same symbols changes fewer cluster assignments, even though a linear readout can still distinguish the brighter image from its matched partner.
+\textbf{Abstract.} Improved Deep Embedded Clustering (IDEC) reconstructs its inputs to preserve structure while learning clusters. On a handwritten digit, this also rewards copying the outline of an unrelated background shape. We reproduce the paper's MNIST accuracy to within 0.04 percentage points and test the cost of that reward. On identical marked inputs, asking the decoder to reproduce only the digit improves clustering by 6.04 points. Our guiding idea is to preserve what makes the digit recognizable and let the model forget incidental background detail. We implement it without labels by weighting pretraining errors with an adaptive Gaussian prior and each image's cluster saliency. After clean-only training, marked accuracy rises from 64.62\% with ordinary IDEC to 71.59\%. A fixed Gaussian with the same saliency reaches 71.51\%. In a separate marked-training experiment, background brightness remains readable from paired codes but changes fewer cluster assignments.
 
 \sect{1 \quad Introduction and research question}
-Two handwritten sevens can differ in stroke width and still belong together. A triangle beside either seven also changes its pixels while leaving its identity intact. Both differences count toward a decoder's reconstruction error. \textbf{Our research question.} We study how the reward for reconstructing irrelevant background affects digit clustering and how much an image-specific spatial weighting can reduce its cost.
+Two handwritten sevens belong together even when one has a triangle beside it. A decoder trained to copy every pixel incurs an error if it misses either the top stroke of the seven or an edge of the triangle. \textbf{Our research question.} We study how the reward for copying irrelevant background affects digit clustering and whether giving greater importance to the features that identify the digit reduces this cost.
 
 \sect{2 \quad The original method and its reproduction}
 \textbf{Original research question.} Guo et al.\ investigate the effect of preserving local data structure during joint embedding and cluster learning on unsupervised clustering performance [1]. \textbf{Challenge.} DEC sharpens assignments produced by its own encoder [2]. Incorrect early assignments can distort its embedding. \textbf{Philosophy.} An embedding that still encodes enough of the input to reconstruct it should retain useful structure as clusters move. \textbf{Solution.} IDEC pretrains an autoencoder, initializes centers by K-means, and keeps the decoder during joint training. It minimizes $L_{\rm pixel}+\gamma\,\mathrm{KL}(P\Vert Q)$, where $Q$ holds Student-$t$ assignments and $P$ is their sharpened, cluster-frequency-adjusted target.
@@ -30,11 +30,9 @@ Our reproduction, seed 0 &81.85 &.7474 &88.10 &.8650\\\bottomrule
 \capn{\textbf{Table 1.} Paper reproduction using all 70,000 MNIST images for fitting and scoring. NMI measures normalized mutual information with digit identity.}
 We loaded the authors' pretrained weights [3], checked their conversion against NumPy, and reached the 20,000-update limit with 0.51\% of assignments still changing. The 73.23\% ordinary IDEC control in our extension starts from fresh weights on 12,000 images and is scored on 10,000 held-out digits.
 
-\textbf{Full-data test of our modification.} We also pretrained two fresh students from identical random weights at seed 0 on all 70,000 clean images. After 20,000 IDEC updates, ordinary IDEC reached 87.68\% ACC (NMI .8585) and our adaptive weighting reached 87.36\% (NMI .8486). The $-0.32$-point difference is one transductive run.
-
 \newpage
 \sect{3 \quad Identified limitation and hypothesis}
-\textbf{Drawback.} Under uniform pixel loss, reducing squared error by one unit on a background symbol earns the same reward as doing so on a stroke. A finite-dimensional code can therefore retain irrelevant detail at a cost to digit separation. We used two tests to distinguish sensitivity to visually harder inputs from an effect of the reconstruction target itself.
+\textbf{The challenge we identify in IDEC.} The decoder earns the same reward for reducing a pixel error on a background shape's outline as on a digit stroke. Its encoder can therefore learn to retain task-irrelevant features. If those features influence how the digits group, clustering accuracy can fall. We tested the effect of adding background and then varied the reward for copying it while holding the input fixed.
 
 \begin{center}\includegraphics[width=.54\linewidth]{../figures/varied.png}\end{center}
 \capn{\textbf{Figure 1.} Each row follows one digit. The generator adds two detached symbols in empty $5\times5$ boxes with a one-pixel clearance around ink. The rightmost views vary attributes at the same sites. Digits and symbols share the same grayscale channel.}
@@ -46,28 +44,32 @@ We loaded the authors' pretrained weights [3], checked their conversion against 
 \capn{\textbf{Table 2.} On identical marked inputs, \emph{Full} targets include symbols and \emph{Clean} targets omit them. ACC and redraw flips are percentages. A flip is a cluster change when symbol attributes change.}
 Using clean targets in both stages raised ACC by $6.04\pm4.37$ points (all five seeds). The decoder tracked less of the change in symbols. Changing the pretraining target alone gave most of the accuracy gain. These results implicate the reward for reproducing background, although the code may still carry background information.
 
-\textbf{Philosophy and hypothesis.} Give more reconstruction weight to likely digit features and less to likely background. On centered digits, location gives one clue to relevance. Within that region, sensitivity of a teacher's cluster assignments gives a second clue. We predict that combining them during pretraining will improve performance when new background symbols appear at test time.
+\textbf{Our philosophy.} Keep what makes a digit recognizable. A seven with a triangle beside it is still a seven. The model can afford to forget exactly what that triangle looks like.
+
+\textbf{Hypothesis.} If pretraining places greater importance on copying likely digit strokes, the resulting clusters will better preserve digit identity when unfamiliar symbols appear.
 
 \newpage
-\sect{4 \quad Adaptive Gaussian reconstruction}
-\textbf{Estimate a center from each observed image.} Let $p$ be a pixel coordinate, $c_0=(13.5,13.5)$ and $G(p;c)=\exp[-\|p-c\|^2/(2\sigma^2)]$, with $\sigma=7$ pixels on $28\times28$ images. We reuse the width from the fixed prior. The intensity centroid under this prior is
+\sect{4 \quad Our solution combines an adaptive Gaussian prior with saliency}
+MNIST handwriting usually lies near the center. We use this location clue and the pixels that help an unlabeled teacher distinguish candidate clusters to estimate which details to preserve.
+
+\textbf{Adaptive Gaussian prior.} For pixel $p$ on the $28\times28$ grid, start with $c_0=(13.5,13.5)$ and $G(p;c)=\exp[-\|p-c\|^2/(2\sigma^2)]$, with $\sigma=7$ pixels as in the fixed prior. Each image sets its own center
 \[
  c_x=\frac{\sum_p p\,x_p\,G(p;c_0)}{\sum_p x_p\,G(p;c_0)} .
 \]
-A blank input uses $c_0$. The center parameter specifies where reconstruction errors receive greater weight. Each image and its reconstruction target stay on the original pixel grid. The estimate uses every observed pixel and requires no digit mask.
+A blank input uses $c_0$. The image and reconstruction target stay on the original pixel grid.
 
-\textbf{Estimate cluster saliency.} A frozen teacher consists of an ordinary autoencoder trained on the same unlabeled fitting images and K-means centers on its codes. For an image $x$, let $m(x)=d_2^2-d_1^2$ be the squared-distance gap between its second-nearest and nearest centers. Pixels that strongly affect this gap can help distinguish these two candidate clusters. Smooth $|x\odot\nabla_xm(x)|$ with a $3\times3$ average filter to get $a$. Set $S_x(p)=a_p/(a_p+\bar a)$, using zero for a zero signal. We cache $S_x$ in eight bits.
+\textbf{Cluster saliency.} Fit an ordinary autoencoder and K-means on the unlabeled training images, then freeze this teacher. The squared-distance gap $m(x)=d_2^2-d_1^2$ compares the two nearest centers. Average $|x\odot\nabla_xm(x)|$ over $3\times3$ neighborhoods to get $a$. Set $S_x(p)=a_p/(a_p+\bar a)$, using zero for a zero signal, and cache the map in eight bits.
 
-\textbf{Weight only student pretraining.} Normalize each image's weights to mean one, so the objective changes which errors matter while keeping their average coefficient fixed.
+\textbf{Weight only student pretraining.} Multiply the spatial prior by the saliency factor and normalize each image's weights to mean one.
 \[
  u_x(p)=G(p;c_x)\,[0.5+S_x(p)],\quad
  w_x(p)=u_x(p)/\overline{u_x},\quad
  L_{\rm pre}=\frac1{784}\sum_p w_x(p)(x_p-\hat x_p)^2 .
 \]
-After pretraining, run K-means and fine-tune with ordinary IDEC's uniform pixel MSE and $\gamma=0.1$. At inference, the student encoder and cluster centers suffice. Each training domain requires one extra teacher fit and one saliency pass, shared across student seeds.
+We then run K-means and fine-tune with ordinary IDEC's uniform pixel MSE and $\gamma=0.1$. Inference uses the student encoder and centers. Each domain shares one teacher fit and saliency pass across student seeds.
 
-\begin{center}\includegraphics[width=.74\linewidth]{../final/weights.png}\end{center}
-\capn{\textbf{Figure 2.} The first training digit in the clean and marked experiments, with each domain's own teacher. Gaussian and final weights share a scale (image mean 1). Saliency runs from dark (0) to bright (1). Only the clean domain fits the teacher and student in the primary experiment.}
+\begin{center}\includegraphics[width=.69\linewidth]{../final/weights.png}\end{center}
+\capn{\textbf{Figure 2.} One digit in the clean and marked training domains, each with its own teacher. Gaussian and final weights share a scale (image mean 1). Saliency ranges from 0 to 1. The primary fit uses clean digits.}
 
 \sect{5 \quad Experimental setup}
 We sampled 12,000 digits without replacement from MNIST's official training set (split seed 126) and held out the 10,000 official test images. Encoder widths are 784--500--500--2000--10. All student arms use 100 pretraining epochs, 20 K-means restarts for 10 centers, Adam at $10^{-3}$, batch size 256, and 5,600 IDEC updates with target refresh every 140. The teacher uses seed 126. The five paired student seeds are 0--4.
@@ -114,6 +116,8 @@ After \emph{clean-only} training, paired brightness accuracy fell from 92.95\% t
 
 \textbf{Comparison with DEC.} Clean-trained DEC reached 75.62\% on the original marked test, above the final IDEC variant's 71.59\% in every seed. DEC still uses reconstruction for initialization and then updates its encoder using only its clustering objective.
 
+\textbf{Full clean MNIST.} Two students started from identical random weights at seed 0 and pretrained on all 70,000 clean digits. After 20,000 IDEC updates, ordinary IDEC reached 87.68\% ACC (NMI .8585) and our method reached 87.36\% (NMI .8486). This single transductive run showed no clean-data gain.
+
 \textbf{Conclusion.} Uniform reconstruction can reward information that impairs digit clustering. On the original clean-trained marked test our adaptive circular Gaussian with aligned saliency gains 6.98 points over ordinary IDEC. A fixed center captures nearly all of that gain. When only a background attribute changes, the adaptive model can encode the change and still make a more stable clustering decision.
 
 \sect{8 \quad References and reproducibility}
@@ -121,5 +125,5 @@ After \emph{clean-only} training, paired brightness accuracy fell from 92.95\% t
 [1] X. Guo, L. Gao, X. Liu and J. Yin. \emph{Improved Deep Embedded Clustering with Local Structure Preservation}. IJCAI, 2017. \href{https://www.ijcai.org/proceedings/2017/243}{Proceedings and paper.}\par
 [2] J. Xie, R. Girshick and A. Farhadi. \emph{Unsupervised Deep Embedding for Clustering Analysis}. ICML, 2016. \href{https://proceedings.mlr.press/v48/xieb16.html}{Proceedings and paper.}\par
 [3] X. Guo. \href{https://github.com/XifengGuo/IDEC/tree/4a661c211f082022249758ab3312f7db21e2aa99}{Official IDEC implementation} and \href{https://github.com/XifengGuo/data-and-models/tree/d361bfe06686c0762df58624ef95a8c0fc9162be}{pretrained MNIST weights}. Y. LeCun, C. Cortes and C. Burges. \href{https://www.tensorflow.org/datasets/catalog/mnist}{MNIST handwritten digits.}\par
-\textbf{Project materials.} Our PyTorch implementation, fitting commands, per-image assignments, probe embeddings and paired comparisons are in the \href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.2}{versioned public repository}. An independent seed-0 refit from raw MNIST scored 72.86\% on marked digits, compared with 73.07\% in the archived seed-0 run. The five-seed means use the original runs.}
+\textbf{Project materials.} Our PyTorch implementation, fitting commands, per-image assignments, probe embeddings and paired comparisons are in the \href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.2.1}{versioned public repository}. An independent seed-0 refit from raw MNIST scored 72.86\% on marked digits, compared with 73.07\% in the archived seed-0 run. The five-seed means use the original runs.}
 \end{document}

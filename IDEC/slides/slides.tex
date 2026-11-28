@@ -26,7 +26,7 @@
 Guo et al.\ investigate the effect of local structure preservation on joint learning of an embedding and its clusters.\par\bigskip
 \begin{columns}[T,onlytextwidth]
 \column{.47\textwidth}
-\key{Challenge}\par\smallskip
+\key{Original challenge in DEC}\par\smallskip
 DEC learns from its own assignments. Reinforcing an early error can separate similar inputs.
 \column{.48\textwidth}
 \key{Philosophy and solution}\par\smallskip
@@ -35,20 +35,22 @@ Keep enough information in the code to reconstruct each input. IDEC adds pixel r
 \vfill
 \key{Paper reproduction}\quad 88.06\% published $\;\cdot\;$ 88.10\% reproduced\par
 {\small All 70,000 MNIST digits used for fitting and scoring with author-pretrained weights.}
-\par\medskip{\small With fresh pretraining on the same 70,000 clean images, ordinary IDEC reached 87.68\% and our adaptive weighting reached 87.36\% (one matched seed).}
 \notefoot{\href{https://www.ijcai.org/proceedings/2017/243}{Guo et al., IJCAI 2017}\quad $\cdot$\quad \href{https://proceedings.mlr.press/v48/xieb16.html}{Xie et al., ICML 2016}}
 \end{frame}
 
-\begin{frame}{A background change with the handwriting held fixed}
+\begin{frame}{A seven stays a seven when its background changes}
 \begin{columns}[c,onlytextwidth]
-\column{.51\textwidth}
+\column{.48\textwidth}
 \includegraphics[width=\linewidth]{../figures/varied.png}
-\column{.45\textwidth}
-\key{Our research question}\par\smallskip
-We test whether the reward for reconstructing irrelevant features harms digit clustering.\par\medskip
-Two small symbols occupy blank space. Changing their shape, angle, brightness or size leaves every stroke intact.
+\column{.49\textwidth}\small
+\key{The challenge we identify in IDEC}\par
+IDEC penalizes a missed background edge as much as an equally large error on a digit stroke. Remembering that edge can hurt clustering.\par\medskip
+\key{Our philosophy}\par
+Keep what makes a digit recognizable. The model can afford to forget the shape beside it.\par\medskip
+\key{Our solution}\par
+Weight reconstruction with an adaptive Gaussian prior multiplied by each image's cluster saliency.
 \end{columns}
-\notefoot{The marks test a known nuisance. The primary model learns from clean digits alone.}
+\notefoot{\textbf{Our research question.} We study the cost of copying irrelevant background and test whether emphasizing digit features reduces that cost.}
 \end{frame}
 
 \begin{frame}{The reconstruction target affects digit accuracy}
@@ -73,16 +75,15 @@ Changing only the target gains \key{6.04 points}, positive in all five seeds.
 \notefoot{Values are accuracy (\%). The right panel is a separate experiment. Its clean target is available from the generator.}
 \end{frame}
 
-\begin{frame}{Our method weights reconstruction with an adaptive Gaussian}
-\key{Our philosophy}\par
-Use two clues available without labels to give likely digit strokes more weight.\par\medskip
+\begin{frame}{How we estimate which pixels matter}
+Handwriting usually lies near the center of an MNIST image. Within that region, some strokes help distinguish the model's candidate groups. Both clues are available without labels.\par\medskip
 \begin{columns}[T,onlytextwidth]
 \column{.48\textwidth}
-\key{Adaptive Gaussian}\par\smallskip
-Estimate a center from the observed intensities under a broad central prior. Use it to center a Gaussian on the original pixel grid.
+\key{Adaptive Gaussian prior}\par\smallskip
+Estimate the center separately for each image. Give more weight to pixels near that point, using a circular Gaussian with a width of seven pixels.
 \column{.47\textwidth}
 \key{Cluster saliency}\par\smallskip
-A frozen autoencoder and K-means teacher identify pixels that influence the distance gap between its two closest clusters.
+Give extra weight to pixels that influence the teacher's choice between its two closest clusters.
 \end{columns}
 \medskip
 \[
@@ -112,7 +113,7 @@ Normalize weights to mean one per image. Apply them in pretraining, then fine-tu
 \input{../final/ablation.tex}\par\medskip
 \raggedright
 \key{Primary endpoint}\quad After clean training, the final model reaches 71.59\% on marked digits, up from 64.62\% in ordinary IDEC. Every paired seed improves.
-\notefoot{Five-seed mean digit accuracy (\%). DEC reached 75.62\% on the same official marked test.}
+\notefoot{Table entries are five-seed mean digit ACC (\%). DEC reached 75.62\% on the same marked test. On all 70,000 clean digits, a separate seed-0 comparison from fresh weights gave 87.68\% for ordinary IDEC and 87.36\% for our method.}
 \end{frame}
 
 \begin{frame}{How much does an image-specific center add?}
@@ -162,6 +163,6 @@ On identical marked inputs, a decoder trained to recover only the digit yields b
 Adaptive Gaussian $\times$ image-specific saliency narrows the clean-trained model's accuracy loss from \textbf{8.62 to 4.50 points} when marks appear.\par\medskip
 \key{Boundary}\par
 A fixed center with the same saliency comes within 0.09 points. Background brightness remains readable in the adaptive model's code even as it changes fewer cluster assignments.
-\notefoot{\href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.2}{Public code, per-image assignments, report and reproduction commands}}
+\notefoot{\href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.2.1}{Public code, per-image assignments, report and reproduction commands}}
 \end{frame}
 \end{document}
