@@ -2,6 +2,14 @@
 
 **The adaptive Gaussian product improved this seed's test ACC from 19.54% to 21.90%.** Saliency alone reached 17.33%. This supports further investigation of a location prior in the present recipe, while absolute clustering quality remains weak. One seed does not establish significance or stability.
 
+**Three-seed follow-up:** [the fixed recipe at seeds 0/1/2](../svhn_three_seed/README.md)
+is now complete, retaining the original seed-0 predictions. Mean test-Hungarian
+ACC is 18.21 +/- 2.01% for ordinary IDEC, 21.77 +/- 1.26% for Gaussian and
+21.16 +/- 0.64% for Gaussian times saliency. The product's ACC differences from
+Gaussian are +0.21, +0.20 and -2.22 percentage points. Its NMI/ARI means are
+slightly higher. The seed-0 results and original mapping convention below remain
+unchanged.
+
 **MNIST follow-up:** the [same recipe transferred to full MNIST](../mnist_gaussian/README.md)
 reached 82.57% ACC versus 85.93% for ordinary IDEC; Gaussian alone reached 90.79%.
 The product's improvement did not transfer in that seed. The linked cross-dataset

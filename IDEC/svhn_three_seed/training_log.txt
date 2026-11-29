@@ -1,0 +1,73 @@
+Archived seed 0 and identical saliency verified; fitting seeds 1 and 2.
+uniform seed 1: AE epoch 10, last-batch MSE=0.18470, elapsed=5s
+uniform seed 1: AE epoch 20, last-batch MSE=0.18809, elapsed=10s
+uniform seed 1: AE epoch 30, last-batch MSE=0.15797, elapsed=14s
+uniform seed 1: AE epoch 40, last-batch MSE=0.17479, elapsed=19s
+uniform seed 1: AE epoch 50, last-batch MSE=0.16059, elapsed=24s
+uniform seed 1: AE epoch 60, last-batch MSE=0.16914, elapsed=29s
+uniform seed 1: AE epoch 70, last-batch MSE=0.17407, elapsed=34s
+uniform seed 1: AE epoch 80, last-batch MSE=0.12959, elapsed=38s
+uniform seed 1: AE epoch 90, last-batch MSE=0.19161, elapsed=43s
+uniform seed 1: AE epoch 100, last-batch MSE=0.13810, elapsed=47s
+uniform seed 1: K-means initialized
+uniform seed 1: saved; pretraining 50.1s, refinement 13.5s
+adaptive seed 1: AE epoch 10, last-batch MSE=0.22328, elapsed=4s
+adaptive seed 1: AE epoch 20, last-batch MSE=0.23004, elapsed=9s
+adaptive seed 1: AE epoch 30, last-batch MSE=0.16165, elapsed=14s
+adaptive seed 1: AE epoch 40, last-batch MSE=0.19273, elapsed=18s
+adaptive seed 1: AE epoch 50, last-batch MSE=0.17339, elapsed=23s
+adaptive seed 1: AE epoch 60, last-batch MSE=0.17373, elapsed=27s
+adaptive seed 1: AE epoch 70, last-batch MSE=0.19051, elapsed=32s
+adaptive seed 1: AE epoch 80, last-batch MSE=0.13690, elapsed=37s
+adaptive seed 1: AE epoch 90, last-batch MSE=0.19608, elapsed=42s
+adaptive seed 1: AE epoch 100, last-batch MSE=0.15134, elapsed=47s
+adaptive seed 1: K-means initialized
+adaptive seed 1: saved; pretraining 48.2s, refinement 13.6s
+adaptive_product seed 1: AE epoch 10, last-batch MSE=0.17957, elapsed=5s
+adaptive_product seed 1: AE epoch 20, last-batch MSE=0.19968, elapsed=9s
+adaptive_product seed 1: AE epoch 30, last-batch MSE=0.16985, elapsed=14s
+adaptive_product seed 1: AE epoch 40, last-batch MSE=0.18647, elapsed=20s
+adaptive_product seed 1: AE epoch 50, last-batch MSE=0.16208, elapsed=28s
+adaptive_product seed 1: AE epoch 60, last-batch MSE=0.17507, elapsed=37s
+adaptive_product seed 1: AE epoch 70, last-batch MSE=0.18339, elapsed=44s
+adaptive_product seed 1: AE epoch 80, last-batch MSE=0.12656, elapsed=51s
+adaptive_product seed 1: AE epoch 90, last-batch MSE=0.17845, elapsed=58s
+adaptive_product seed 1: AE epoch 100, last-batch MSE=0.14334, elapsed=65s
+adaptive_product seed 1: K-means initialized
+adaptive_product seed 1: saved; pretraining 66.4s, refinement 19.3s
+uniform seed 2: AE epoch 10, last-batch MSE=0.26270, elapsed=7s
+uniform seed 2: AE epoch 20, last-batch MSE=0.17601, elapsed=14s
+uniform seed 2: AE epoch 30, last-batch MSE=0.22330, elapsed=21s
+uniform seed 2: AE epoch 40, last-batch MSE=0.15075, elapsed=28s
+uniform seed 2: AE epoch 50, last-batch MSE=0.19529, elapsed=35s
+uniform seed 2: AE epoch 60, last-batch MSE=0.16489, elapsed=42s
+uniform seed 2: AE epoch 70, last-batch MSE=0.19187, elapsed=49s
+uniform seed 2: AE epoch 80, last-batch MSE=0.18471, elapsed=55s
+uniform seed 2: AE epoch 90, last-batch MSE=0.20085, elapsed=62s
+uniform seed 2: AE epoch 100, last-batch MSE=0.17719, elapsed=69s
+uniform seed 2: K-means initialized
+uniform seed 2: saved; pretraining 70.9s, refinement 17.7s
+adaptive seed 2: AE epoch 10, last-batch MSE=0.21818, elapsed=6s
+adaptive seed 2: AE epoch 20, last-batch MSE=0.14376, elapsed=12s
+adaptive seed 2: AE epoch 30, last-batch MSE=0.18291, elapsed=18s
+adaptive seed 2: AE epoch 40, last-batch MSE=0.11993, elapsed=25s
+adaptive seed 2: AE epoch 50, last-batch MSE=0.15527, elapsed=31s
+adaptive seed 2: AE epoch 60, last-batch MSE=0.12911, elapsed=37s
+adaptive seed 2: AE epoch 70, last-batch MSE=0.14338, elapsed=44s
+adaptive seed 2: AE epoch 80, last-batch MSE=0.14465, elapsed=50s
+adaptive seed 2: AE epoch 90, last-batch MSE=0.13930, elapsed=56s
+adaptive seed 2: AE epoch 100, last-batch MSE=0.13850, elapsed=63s
+adaptive seed 2: K-means initialized
+adaptive seed 2: saved; pretraining 64.9s, refinement 18.7s
+adaptive_product seed 2: AE epoch 10, last-batch MSE=0.20328, elapsed=7s
+adaptive_product seed 2: AE epoch 20, last-batch MSE=0.14732, elapsed=14s
+adaptive_product seed 2: AE epoch 30, last-batch MSE=0.18800, elapsed=21s
+adaptive_product seed 2: AE epoch 40, last-batch MSE=0.12078, elapsed=28s
+adaptive_product seed 2: AE epoch 50, last-batch MSE=0.15061, elapsed=35s
+adaptive_product seed 2: AE epoch 60, last-batch MSE=0.13638, elapsed=42s
+adaptive_product seed 2: AE epoch 70, last-batch MSE=0.17297, elapsed=50s
+adaptive_product seed 2: AE epoch 80, last-batch MSE=0.15141, elapsed=58s
+adaptive_product seed 2: AE epoch 90, last-batch MSE=0.13205, elapsed=63s
+adaptive_product seed 2: AE epoch 100, last-batch MSE=0.14451, elapsed=70s
+adaptive_product seed 2: K-means initialized
+adaptive_product seed 2: saved; pretraining 71.0s, refinement 17.2s

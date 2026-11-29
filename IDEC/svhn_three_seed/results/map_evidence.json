@@ -1,0 +1,24 @@
+{
+  "saliency_sha256": "678059b85221dfffdc952c8b44b38e1b51d98a5f321ce0859bbae4d255deddfe",
+  "saliency_seconds": 0.2871977999966475,
+  "weights": {
+    "uniform": {
+      "sha256": "a658fd123308bbeeb90def5f55cec0159a0aa3ccad990967e257a0acde2988c9",
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "mean": 1.0
+    },
+    "adaptive": {
+      "sha256": "c6a5ed73286be41600abddb1d396ee5e9699b8d7e9b3c9e704bcb057b37867fb",
+      "minimum": 0.2535301446914673,
+      "maximum": 2.576751708984375,
+      "mean": 1.0
+    },
+    "adaptive_product": {
+      "sha256": "f7747e1beac04382d80d1bb604a0929bb3188f46f73348a21527bb857e8ab69e",
+      "minimum": 0.2501291334629059,
+      "maximum": 13.221864700317383,
+      "mean": 1.0
+    }
+  }
+}

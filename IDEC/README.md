@@ -2,7 +2,12 @@
 
 **John Zhang and Ryan Jian · COSI 126A**
 
-**Latest MNIST + SVHN exploration:** the [full-MNIST transfer](mnist_gaussian/README.md)
+**Latest MNIST + SVHN exploration:** the [three-seed SVHN study](svhn_three_seed/README.md)
+retains seed 0 and adds seeds 1/2. Mean ACC is 18.21% for ordinary IDEC, 21.77%
+for Gaussian and 21.16% for Gaussian times saliency; both weighted methods beat
+ordinary IDEC in each seed, with mixed effects from the extra saliency multiplier.
+
+The [full-MNIST transfer](mnist_gaussian/README.md)
 of the 21.90% SVHN Gaussian-times-saliency recipe reached 82.57% ACC, below its
 fresh ordinary IDEC control at 85.93%. Gaussian without the pixel-wise saliency
 multiplier reached 90.79%. All five seed-0 arms, unchanged SVHN references and

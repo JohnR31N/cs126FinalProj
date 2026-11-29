@@ -1,0 +1,9 @@
+{
+  "final_rows_verified": 9,
+  "initial_rows_verified": 6,
+  "archived_seed_zero_files_verified": 3,
+  "new_final_embeddings_verified": 6,
+  "source_manifest_sha256_lf": "fd6a1185fa9b3b8e80f2b78507f9943ed2bfe1a6bd84da6ebc50dad2e2f908bb",
+  "metric_oracle": "Independent contingency ACC/NMI/ARI checked against sklearn and Hungarian mappings",
+  "uncertainty": "Sample SD over seeds 0,1,2; paired differences; no significance test"
+}

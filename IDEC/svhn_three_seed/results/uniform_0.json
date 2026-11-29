@@ -1,0 +1,8 @@
+{
+  "arm": "uniform",
+  "seed": 0,
+  "reused": true,
+  "source": "svhn_saliency/results/uniform_0.npz",
+  "predictions_sha256": "713503305c380e66089bc7b5469e432e4cb66ceaee6400e88a649bf3977157b2",
+  "evaluation_sha256": "886d71460c0b9d1cd353fb5adf0daee536aa987422d52ca2560d296ebb486fd0"
+}

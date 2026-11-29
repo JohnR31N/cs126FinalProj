@@ -1,0 +1,10 @@
+{
+  "arm": "uniform",
+  "seed": 2,
+  "reused": false,
+  "pretrain_seconds": 70.93237750000117,
+  "refinement_seconds": 17.738165899994783,
+  "initial_fingerprint": "1c63d773434ade7f1ca53e4834ad8bb2d6ddedf390c2e6f571f071c5c01dd7dd",
+  "predictions_sha256": "b3f38f332d8aa47227f543bd17f261fc3e640840ebebabf26f402fd289ae19ef",
+  "evaluation_sha256": "886d71460c0b9d1cd353fb5adf0daee536aa987422d52ca2560d296ebb486fd0"
+}

@@ -2,8 +2,13 @@
 
 **John Zhang and Ryan Jian · COSI 126A, Unsupervised Learning and Data Mining**
 
-**Current MNIST + SVHN exploration:** the [MNIST transfer of the SVHN 21.90% recipe](IDEC/mnist_gaussian/)
-is complete. Adaptive Gaussian × saliency reached 82.57% MNIST ACC versus 85.93%
+**Current MNIST + SVHN exploration:** the [three-seed SVHN comparison](IDEC/svhn_three_seed/)
+is complete. Mean ACC is 18.21 +/- 2.01% for ordinary IDEC, 21.77 +/- 1.26% for
+Gaussian and 21.16 +/- 0.64% for Gaussian × saliency. Both weighted methods
+improved ACC in all three seeds; the extra saliency multiplier had mixed effects.
+
+The [MNIST transfer of the SVHN 21.90% recipe](IDEC/mnist_gaussian/)
+found adaptive Gaussian × saliency reached 82.57% MNIST ACC versus 85.93%
 for ordinary IDEC; Gaussian without the pixel-wise saliency multiplier reached
 90.79%. These are seed-0 results. The [SVHN pilot](IDEC/svhn_gaussian/) and the
 negative [consensus-saliency pilot](IDEC/consensus/) remain available with all

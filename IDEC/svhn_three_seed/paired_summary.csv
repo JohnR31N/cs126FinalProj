@@ -1,0 +1,13 @@
+first,second,metric,unit,n_seeds,mean_delta,sample_sd_delta,wins,ties,losses
+adaptive,uniform,test_hungarian_acc_pct,percentage_points,3,3.559721368572012,2.8400099543581927,3,0,0
+adaptive,uniform,nmi,unitless,3,0.04862118533246682,0.044990801937230825,3,0,0
+adaptive,uniform,ari,unitless,3,0.023684567733979475,0.020541752037635398,3,0,0
+adaptive,uniform,train_mapped_acc_pct,percentage_points,3,3.6685617701290716,2.820768246878583,3,0,0
+adaptive_product,uniform,test_hungarian_acc_pct,percentage_points,3,2.954056545789797,1.4889725699629872,3,0,0
+adaptive_product,uniform,nmi,unitless,3,0.050396039607220944,0.029537918439085077,3,0,0
+adaptive_product,uniform,ari,unitless,3,0.028266453048066364,0.007866119470654558,3,0,0
+adaptive_product,uniform,train_mapped_acc_pct,percentage_points,3,2.60960868674452,0.3031158512390952,3,0,0
+adaptive_product,adaptive,test_hungarian_acc_pct,percentage_points,3,-0.6056648227822153,1.4016853888238727,2,0,1
+adaptive_product,adaptive,nmi,unitless,3,0.001774854274754124,0.015550670525264982,2,0,1
+adaptive_product,adaptive,ari,unitless,3,0.004581885314086887,0.014063929697676489,2,0,1
+adaptive_product,adaptive,train_mapped_acc_pct,percentage_points,3,-1.0589530833845515,2.8702067635220057,2,0,1

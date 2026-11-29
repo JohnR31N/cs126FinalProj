@@ -1,0 +1,8 @@
+{
+  "arm": "adaptive",
+  "seed": 0,
+  "reused": true,
+  "source": "svhn_gaussian/results/adaptive_0.npz",
+  "predictions_sha256": "725f38a59186e1bbaa574662edfb2867a2209f9252509db2eae40cd4926c26d6",
+  "evaluation_sha256": "886d71460c0b9d1cd353fb5adf0daee536aa987422d52ca2560d296ebb486fd0"
+}
