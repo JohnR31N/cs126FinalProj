@@ -14,6 +14,8 @@ The subsequent [saliency-only weighting study](saliency_reweight/README.md) test
 
 The [SVHN seed-0 pilot](svhn_saliency/README.md) tests saliency-only reconstruction on the full official 32x32 RGB street-number split. Frequency-tuned contrast weighting underperformed ordinary IDEC (17.33% versus 19.54% ACC when applied in both phases); aligned maps nevertheless outperformed shuffled maps (11.57%). All four arms, maps, predictions and reproduction commands are saved. This is a one-seed negative result, not a replacement for the final method.
 
+The subsequent [SVHN Gaussian-times-saliency test](svhn_gaussian/README.md) uses a Gaussian to discount peripheral saliency scores. Adaptive Gaussian times saliency reached 21.90% ACC, compared with 21.22% for a fixed-center product and 21.21% for adaptive Gaussian without the saliency multiplier. These are exploratory seed-0 results; the absolute accuracy remains weak and the center-adaptation benefit is unconfirmed.
+
 ## Earlier experiments
 
 These studies document the original replication, the background diagnostic and candidate alternatives considered during the project.

@@ -1,0 +1,37 @@
+Same saliency maps verified; mean center shift 1.424 pixels.
+adaptive: AE epoch 10, last-batch MSE=0.25517, elapsed=6s
+adaptive: AE epoch 20, last-batch MSE=0.22390, elapsed=12s
+adaptive: AE epoch 30, last-batch MSE=0.19579, elapsed=18s
+adaptive: AE epoch 40, last-batch MSE=0.15332, elapsed=23s
+adaptive: AE epoch 50, last-batch MSE=0.15213, elapsed=29s
+adaptive: AE epoch 60, last-batch MSE=0.13937, elapsed=35s
+adaptive: AE epoch 70, last-batch MSE=0.17531, elapsed=41s
+adaptive: AE epoch 80, last-batch MSE=0.14668, elapsed=47s
+adaptive: AE epoch 90, last-batch MSE=0.16850, elapsed=53s
+adaptive: AE epoch 100, last-batch MSE=0.15651, elapsed=58s
+adaptive: K-means initialized
+adaptive: final cluster assignments saved
+fixed_product: AE epoch 10, last-batch MSE=0.19476, elapsed=6s
+fixed_product: AE epoch 20, last-batch MSE=0.19131, elapsed=12s
+fixed_product: AE epoch 30, last-batch MSE=0.19273, elapsed=17s
+fixed_product: AE epoch 40, last-batch MSE=0.15590, elapsed=23s
+fixed_product: AE epoch 50, last-batch MSE=0.14554, elapsed=29s
+fixed_product: AE epoch 60, last-batch MSE=0.12860, elapsed=35s
+fixed_product: AE epoch 70, last-batch MSE=0.17445, elapsed=41s
+fixed_product: AE epoch 80, last-batch MSE=0.14031, elapsed=47s
+fixed_product: AE epoch 90, last-batch MSE=0.15700, elapsed=52s
+fixed_product: AE epoch 100, last-batch MSE=0.14414, elapsed=59s
+fixed_product: K-means initialized
+fixed_product: final cluster assignments saved
+adaptive_product: AE epoch 10, last-batch MSE=0.19781, elapsed=6s
+adaptive_product: AE epoch 20, last-batch MSE=0.18774, elapsed=12s
+adaptive_product: AE epoch 30, last-batch MSE=0.18752, elapsed=18s
+adaptive_product: AE epoch 40, last-batch MSE=0.16254, elapsed=23s
+adaptive_product: AE epoch 50, last-batch MSE=0.15094, elapsed=29s
+adaptive_product: AE epoch 60, last-batch MSE=0.14008, elapsed=35s
+adaptive_product: AE epoch 70, last-batch MSE=0.17432, elapsed=41s
+adaptive_product: AE epoch 80, last-batch MSE=0.14366, elapsed=47s
+adaptive_product: AE epoch 90, last-batch MSE=0.15620, elapsed=53s
+adaptive_product: AE epoch 100, last-batch MSE=0.14415, elapsed=59s
+adaptive_product: K-means initialized
+adaptive_product: final cluster assignments saved

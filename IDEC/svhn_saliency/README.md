@@ -4,6 +4,8 @@
 
 The user prioritized SVHN before the proposed USPS method screen. No candidate was selected from new USPS outcomes. The estimator, weight floor, four arms and evaluation were committed in `3dd2b09` before fitting these students. The published MNIST/USPS final report and release remain unchanged.
 
+A later [Gaussian-times-saliency extension](../svhn_gaussian/README.md) reuses these exact baselines and improves this seed's ACC to 21.90%. It adds a spatial relevance prior and does not overturn the negative saliency-only result below.
+
 ## Results
 
 All rows use student seed 0, 73,257 official training images and 26,032 official test images. Main ACC uses the cluster-to-class mapping fitted on training labels after optimization and frozen for test evaluation. NMI and ARI use their usual unit scale, not percentages.
