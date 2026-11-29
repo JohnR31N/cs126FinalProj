@@ -4,7 +4,7 @@
 
 [Report](../report/report.pdf) · [Slides](../slides/slides.pdf) · [Per-seed accuracy](per_seed.csv) · [Ablation means](ablation.csv) · [Paired contrasts](paired.csv)
 
-Appendix A defines the teacher, image-specific weights, student pretraining, IDEC objective and inference rule in equations A1–A6. [Mathematical specification](../report/report.pdf#page=7) · [Editable equations](../report/algorithm.tex) · [Training entry point](../fit_final.py)
+Appendix A defines the teacher, image-specific weights, student pretraining, IDEC objective and inference rule in equations A1–A6. [Mathematical specification](../report/report.pdf#page=8) · [Editable equations](../report/algorithm.tex) · [Training entry point](../fit_final.py)
 
 ## Setup
 
@@ -51,6 +51,8 @@ This refits the teacher and student, computes saliency from scratch, then writes
 Architecture, optimizer and seeds are in [protocol.json](../protocol.json). Input intensity is scaled from byte values by 1/50. The primary fit uses 12,000 unlabeled clean images (split seed 126). After fitting, training labels determine a one-to-one cluster-to-digit mapping, frozen for all 10,000 held-out images and their marked views. No clean counterpart or foreground annotation enters the final training loss. The separate matched-domain branch fits on marked inputs and has its own teacher.
 
 ## Refit the controls and original baseline
+
+The [five-dataset study](../gaussian_transfer/README.md) fits the same final Gaussian weighting and ordinary IDEC on USPS, Kuzushiji-MNIST, Fashion-MNIST, CIFAR-10 and CUB-200. From this directory's parent, run `python gaussian_transfer_analysis.py --output scratch/external_scores` to rescore all 50 archived students on CPU. The study guide also gives the raw-data fit command.
 
 The [fixed-site brightness experiment](../background_probe/README.md) refits the final encoder and ordinary IDEC in both training domains and provides 20 sets of raw embeddings for CPU readout analysis. The [full clean MNIST comparison](../full_gaussian/README.md) evaluates both students after matched fresh pretraining on all 70,000 digits. Both guides include training and rescoring commands.
 

@@ -1,0 +1,77 @@
+{
+  "dataset": "usps",
+  "arms": [
+    "uniform",
+    "adaptive"
+  ],
+  "teacher_seed": 126,
+  "file_md5": {
+    "zip.train.gz": "206835541ea704bcfb4b6eea872678bf",
+    "zip.test.gz": "f9350e940232b89f1dc8f8eacac88625"
+  },
+  "source_url": "https://hastie.su.domains/ElemStatLearn/datasets/",
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "strengths": [
+      0.0,
+      0.3,
+      0.8
+    ],
+    "methods": [
+      "idec",
+      "projected",
+      "cluster_only"
+    ],
+    "split_seed": 126,
+    "train_size": 7291,
+    "train_orientation_seed": 1701,
+    "test_orientation_seed": 1702,
+    "dims": [
+      784,
+      500,
+      500,
+      2000,
+      10
+    ],
+    "clusters": 10,
+    "pretrain_epochs": 100,
+    "batch_size": 256,
+    "lr": 0.001,
+    "gamma": 0.1,
+    "target_interval": 140,
+    "updates": 5600,
+    "kmeans_restarts": 20
+  },
+  "source_sha256_lf": {
+    "gaussian_transfer/design.md": "660df830d78e7dbce05fb47344465899077b444d7bee9f467b8ae6dc557193cb",
+    "gaussian_transfer_study.py": "0d9dca703a62ecb4e35c04d13613e7079006ac7fc72071ab822668a4ea15ed12",
+    "gaussian_transfer_data.py": "832f6f6b563572d07660adac700e7d76feb1ca6b5240364524433ca54b433897",
+    "protocol.json": "efc4df3e8be8228f317bfe788f5fc655fb26dd9487fce2d7a147280208ce62ad",
+    "external_data.py": "599fe799ba8778a2a86d574f37eda13f95604898f354ada77f3462df22d060ff",
+    "external_study.py": "521a1de519764d0143e238819e8e332ecf60029433ab2d8e75b955db6cc8df4e",
+    "gaussian_refinement_study.py": "7238624d906591395c1e3c15f42d8ef876a6f5bf4e5d145cb1f0d0b7f81f6b2d",
+    "gaussian_saliency_study.py": "0fa6119763303f3ce5ffb3b0903b3f0597b2e6d194c366b12e1e26d1083eaf06",
+    "adaptive_saliency_study.py": "ec86c75f934e581ad3f03b115a5f5a51fc0adc64da540ea185e89d7a070464b3",
+    "varied_study.py": "625746a47fca4ec8a9a26e90611fdfd6fe4d9e7a468d8828ee75d234b902150c",
+    "varied_backgrounds.py": "dfc7b81555b9ab123c38d8cf8fa605704d0630680ae708da732242bef2d8a50b",
+    "geometry_study.py": "dd0c04eba9ec57d9faaf534ecefe095bb51a15d46c7b9f05b0eba6fe01d35ee1",
+    "background_probe_study.py": "fcb57a3db0363d67997adc1ec8948879ade85905275e685b3ae69f51106dd335",
+    "dec_background_study.py": "910f45795dea24b7c314bc610dc04c44227805abb6afed8741dfa51adf42138c",
+    "idec_final/utils.py": "6a6a2430e51723864c8f1820268da80ab0bd7d84bc89a8d536d2109eb3b7777e",
+    "idec_final/model.py": "1a7ac08dacba913ec2056a16fdc23b605310e39fc615daa06d76a5c77a38a20b",
+    "idec_final/experiment.py": "619effc170e96a9335ff5dec15db841bb8dfd79f78e301b9fd2b95db9e43ef0c",
+    "clean_neighborhood_study.py": "09999584b503ec05b67cff9ff0dc71af6ea4fd0dc63be150668b2a5fcb3547fe"
+  },
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 5080",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1"
+}

@@ -111,9 +111,9 @@ def score_dataset(results, name):
     return rows
 
 
-def aggregate(rows):
+def aggregate(rows, datasets):
     averages, contrasts = [], []
-    for ds in DATASETS:
+    for ds in datasets:
         by_arm = {arm: sorted((r for r in rows if r["dataset"] == ds and r["arm"] == arm), key=lambda r: r["seed"])
                   for arm in ARMS}
         for arm, group in by_arm.items():
@@ -134,7 +134,7 @@ def aggregate(rows):
     return averages, contrasts
 
 
-def tables(output, averages, contrasts):
+def tables(output, averages, contrasts, datasets):
     arms = {(r["dataset"], r["arm"]): r for r in averages}
     paired = {(r["dataset"], r["metric"]): r for r in contrasts}
     clean = [r"\begin{tabular}{@{}lrrrrr@{}}\toprule",
@@ -142,7 +142,7 @@ def tables(output, averages, contrasts):
     edits = [r"\begin{tabular}{@{}lrrrrr@{}}\toprule",
              r" & & \multicolumn{2}{c}{ACC loss (pp)} & \multicolumn{2}{c}{Cluster changes (\%)}\\",
              r"Dataset & Pairs & Ordinary & Adaptive & Ordinary & Adaptive\\\midrule"]
-    for ds in DATASETS:
+    for ds in datasets:
         u, a = arms[ds, "uniform"], arms[ds, "adaptive"]
         d = paired[ds, "acc_pct"]
         clean.append(" & ".join([LABELS[ds], f"{u['acc_pct']:.2f}", f"{a['acc_pct']:.2f}",
@@ -150,23 +150,28 @@ def tables(output, averages, contrasts):
         if u["n_eligible"]:
             edits.append(" & ".join([LABELS[ds], f"{u['n_eligible']:,}", f"{u['loss_pp']:.2f}",
                                      f"{a['loss_pp']:.2f}", f"{u['flip_pct']:.2f}", f"{a['flip_pct']:.2f}"]) + r" \\")
+    if not any(row["n_eligible"] for row in averages):
+        edits.append(r"\multicolumn{6}{l}{No paired background edit in this selection.}\\")
     for filename, lines in (("clean_table.tex", clean), ("background_table.tex", edits)):
         (output / filename).write_text("\n".join(lines + [r"\bottomrule\end{tabular}"]) + "\n", encoding="ascii")
 
 
-def analyze(results, output):
-    rows = [row for dataset in DATASETS for row in score_dataset(results, dataset)]
-    averages, contrasts = aggregate(rows)
+def analyze(results, output, datasets=DATASETS):
+    if len(set(datasets)) != len(datasets):
+        raise ValueError("Choose each dataset once.")
+    rows = [row for dataset in datasets for row in score_dataset(results, dataset)]
+    averages, contrasts = aggregate(rows, datasets)
     output.mkdir(parents=True, exist_ok=True)
     for name, data in (("per_seed.csv", rows), ("summary.csv", averages), ("paired.csv", contrasts)):
         csv_write(output / name, data)
-    tables(output, averages, contrasts)
-    print(f"Rescored {len(rows)} fits across {len(DATASETS)} datasets.")
+    tables(output, averages, contrasts, datasets)
+    print(f"Rescored {len(rows)} fits across {len(datasets)} dataset(s).")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--datasets", nargs="+", choices=DATASETS, default=DATASETS)
     parser.add_argument("--results", type=Path, default=ROOT / "gaussian_transfer/results")
     parser.add_argument("--output", type=Path, default=ROOT / "gaussian_transfer")
     args = parser.parse_args()
-    analyze(args.results, args.output)
+    analyze(args.results, args.output, args.datasets)

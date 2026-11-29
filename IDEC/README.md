@@ -5,6 +5,7 @@ Ordinary IDEC can learn a background shape's outline because its decoder is rewa
 - [Run a fresh clean-only fit or regenerate the final tables](final/README.md)
 - [Fixed-site brightness readout on frozen adaptive and ordinary IDEC encoders](background_probe/README.md)
 - [Final Gaussian weighting on all 70,000 clean MNIST digits](full_gaussian/README.md)
+- [Final adaptive Gaussian and ordinary IDEC on USPS, Kuzushiji-MNIST, Fashion-MNIST, CIFAR-10 and CUB-200](gaussian_transfer/README.md)
 - [Gaussian shape follow-up](gaussian_shape/README.md) with a second holdout, a rotated-ellipse control, and a whole-image position test
 - [Component means](final/ablation.csv), [paired differences](final/paired.csv) and [per-seed scores](final/per_seed.csv)
 
@@ -13,7 +14,7 @@ Ordinary IDEC can learn a background shape's outline because its decoder is rewa
 - [Reconstruction weighting on original MNIST](clean_neighborhood/design.md) and [paired results with ordinary and shuffled-weight IDEC](clean_neighborhood/results/summary.json)
 - [Selecting reconstruction features from reproducible unlabeled clusters](cluster_features/README.md), [named stroke bins](cluster_features/coordinates/bins.csv), and [per-seed assignments and scores](cluster_features/results/runs.csv)
 - [Matched DEC and IDEC protocol](dec_background/design.md), [method means](dec_background/results/summary.csv), [five paired differences](dec_background/results/paired.csv), [contrasts and variability](dec_background/results/contrasts.json) and [individual runs](dec_background/results/runs.csv)
-- [IDEC+ on all 70,000 clean MNIST images, plus USPS, KMNIST, Fashion-MNIST and grayscale CIFAR-10](external_benchmarks/README.md)
+- [Earlier Fisher feature-selection variant on full MNIST, USPS, KMNIST, Fashion-MNIST and grayscale CIFAR-10](external_benchmarks/README.md)
 - [Whole-image translation addendum](dec_background/translation/design.md), [combined comparison including DEC and IDEC with translation](dec_background/translation/results/summary.csv) and [per-seed augmentation effects](dec_background/translation/results/paired.csv)
 - [Random background protocol](varied/design.md), [45-model results](varied/results/summary.csv), [paired comparisons](varied/results/paired.json) and [paired image examples](figures/varied.png)
 - [Jitter protocol](photometric/design.md), [spatial protocol](photometric/spatial_design.md), [60-model results](photometric/analysis/summary.csv) and [within-seed effects](photometric/analysis/paired.json)

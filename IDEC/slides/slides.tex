@@ -156,14 +156,30 @@ Rotated ellipse &69.09\%\\\bottomrule\end{tabular}
 \end{frame}
 
 
+\begin{frame}{The same weighting rule on five new datasets}
+\centering\small
+\input{../gaussian_transfer/clean_table.tex}\par\medskip
+\raggedright
+The largest gain was on Japanese characters (\key{+2.51 points}, three of five seeds). On clothing, every seed favored ordinary IDEC. The Gaussian width and saliency formula were fixed across datasets.\par\smallskip
+\notefoot{Ordinary and Adaptive are mean clustering ACC (\%). $\Delta$ is Adaptive minus Ordinary in percentage points. Paired SD describes the five seed differences. CIFAR-10 and CUB-200 use full-frame $28\times28$ grayscale input.}
+\end{frame}
+
+\begin{frame}{Changing only the test background}
+\centering\small
+\input{../gaussian_transfer/background_table.tex}\par\medskip
+\raggedright
+Adding symbols costs fewer points on Fashion-MNIST with weighting. Yet accuracy on the same marked clothing falls from \key{56.28\% to 51.81\%}. The two metrics answer different questions.
+\notefoot{The first three datasets receive detached symbols. CUB uses a half-brightness background outside the guarded bird box. ACC loss is original minus edited accuracy. Cluster changes count any switch in cluster ID.}
+\end{frame}
+
 \begin{frame}{What the experiment establishes}
 \key{Drawback}\par
 On identical marked inputs, a decoder trained to recover only the digit yields better clusters. The reconstruction target contributes to the performance loss.\par\medskip
 \key{Solution}\par
 Adaptive Gaussian $\times$ image-specific saliency narrows the clean-trained model's accuracy loss from \textbf{8.62 to 4.50 points} when marks appear.\par\medskip
 \key{Boundary}\par
-A fixed center with the same saliency comes within 0.09 points. Background brightness remains readable in the adaptive model's code even as it changes fewer cluster assignments.
-\notefoot{\href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.2.2}{Public code, per-image assignments, report and reproduction commands}}
+On marked MNIST a fixed center with the same saliency comes within 0.09 points, and brightness remains readable in the code. Across five new datasets, only Kuzushiji-MNIST gains mean accuracy on the original images.
+\notefoot{\href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.3}{Public code, per-image assignments, report and reproduction commands}}
 \end{frame}
 
 \appendix

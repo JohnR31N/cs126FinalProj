@@ -8,7 +8,7 @@
 
 **Our solution.** We use two clues available without digit labels or a foreground mask. Handwriting in MNIST usually lies near the center, so an **adaptive Gaussian prior** gives more weight near an estimated center for each image. **Cluster saliency** gives extra weight to pixels that help distinguish the image's two closest candidate clusters. We multiply these signals to weight reconstruction errors during autoencoder pretraining, then fine-tune with ordinary IDEC. The main model learns from clean digits alone.
 
-[Research report (PDF)](IDEC/report/report.pdf) · [Mathematical specification, Appendix A](IDEC/report/report.pdf#page=7) · [Presentation (PDF)](IDEC/slides/slides.pdf) · [Complete project ZIP](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v2.2.2/IDEC_final.zip) · [Reproduction commands and sources](IDEC/final/README.md)
+[Research report (PDF)](IDEC/report/report.pdf) · [Mathematical specification, Appendix A](IDEC/report/report.pdf#page=8) · [Presentation (PDF)](IDEC/slides/slides.pdf) · [Complete project ZIP](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v2.3/IDEC_final.zip) · [Reproduction commands and sources](IDEC/final/README.md)
 
 ## Evidence for the drawback
 
@@ -34,6 +34,10 @@ On the primary endpoint, the final model gained **6.98 percentage points** over 
 
 For context, clean-trained **DEC reached 75.62% on the same marked test**, above the final IDEC variant in each of the five seeds. DEC uses reconstruction for initialization and clustering loss alone during fine-tuning. [Matched DEC runs](IDEC/dec_background/results/runs.csv)
 
+## Does the same rule work on other images?
+
+We trained fresh ordinary and adaptive students on five external datasets with the Gaussian width and saliency rule fixed. On original test images, weighting raised mean ACC from **27.87% to 30.38%** on Kuzushiji-MNIST (three of five seeds) and lowered it from **54.19% to 49.81%** on Fashion-MNIST (all five). On 28 × 28 grayscale CUB-200 bird photos both methods scored about 1%. A smaller response to background marks can coexist with lower object accuracy. On eligible Fashion-MNIST images, for example, adding two symbols cost 1.62 points for ordinary IDEC and 0.56 for the weighted method, yet the weighted method also started with weaker clothing clusters. [USPS, Kuzushiji-MNIST, Fashion-MNIST, CIFAR-10 and CUB-200 results](IDEC/gaussian_transfer/README.md) · [Every paired difference](IDEC/gaussian_transfer/paired.csv)
+
 ## Does adapting the shape help?
 
 The [shape follow-up](IDEC/gaussian_shape/README.md) adds 25 clean-trained fits and a second 10,000-digit marked holdout. Ordinary IDEC scored **64.65%**, the adaptive circle **70.65%**, and a Gaussian elongated along the observed strokes **70.98%**. The ellipse reduced cluster changes after adding symbols in all five seeds, but raised accuracy over the circle in only three. The adaptive circle remains the final method under the prespecified four-of-five rule.
@@ -50,4 +54,5 @@ Guo et al. report **88.06%** on full MNIST. Our author-checkpoint reproduction r
 
 - [Run the final experiments or rebuild the tables and plots](IDEC/final/README.md)
 - [Editable report](IDEC/report/report.tex) and [editable Beamer slides](IDEC/slides/slides.tex)
-- [Earlier IDEC studies and supplementary controls](IDEC/README.md). The external dataset results concern earlier methods.
+- [Five external datasets with the final adaptive Gaussian and ordinary IDEC](IDEC/gaussian_transfer/README.md)
+- [Earlier IDEC studies, including the Fisher feature-selection experiments](IDEC/README.md)
