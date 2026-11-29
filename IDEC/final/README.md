@@ -4,6 +4,8 @@
 
 [Report](../report/report.pdf) · [Slides](../slides/slides.pdf) · [Per-seed accuracy](per_seed.csv) · [Ablation means](ablation.csv) · [Paired contrasts](paired.csv)
 
+Appendix A defines the teacher, image-specific weights, student pretraining, IDEC objective and inference rule in equations A1–A6. [Mathematical specification](../report/report.pdf#page=7) · [Editable equations](../report/algorithm.tex) · [Training entry point](../fit_final.py)
+
 ## Setup
 
 Use Python 3.12. From the repository root, enter `IDEC` and install its pinned dependencies. The recorded runs used PyTorch 2.11.0 with CUDA 12.8. The scoring path also runs on CPU. In PowerShell:

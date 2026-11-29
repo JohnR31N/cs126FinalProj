@@ -163,6 +163,27 @@ On identical marked inputs, a decoder trained to recover only the digit yields b
 Adaptive Gaussian $\times$ image-specific saliency narrows the clean-trained model's accuracy loss from \textbf{8.62 to 4.50 points} when marks appear.\par\medskip
 \key{Boundary}\par
 A fixed center with the same saliency comes within 0.09 points. Background brightness remains readable in the adaptive model's code even as it changes fewer cluster assignments.
-\notefoot{\href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.2.1}{Public code, per-image assignments, report and reproduction commands}}
+\notefoot{\href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.2.2}{Public code, per-image assignments, report and reproduction commands}}
+\end{frame}
+
+\appendix
+\begin{frame}{The two objectives that train the student}
+\small
+\key{1. Weight reconstruction during pretraining}\par
+Image $i$ sets the Gaussian center $c_i$. The frozen teacher gives its saliency $S_i(p)$ at pixel $p$.
+\[
+ u_i(p)=e^{-\|p-c_i\|^2/(2\cdot7^2)}[0.5+S_i(p)],\qquad
+ w_i(p)=\frac{u_i(p)}{\mathrm{mean}_{r}\,u_i(r)} .
+\]
+\[
+ \mathcal L_{\rm pre}=\frac{1}{ND}\sum_{i,p}w_i(p)\big(\hat x_i(p)-x_i(p)\big)^2 .
+\]
+\key{2. Fine-tune the encoder, decoder and cluster centers}\par
+After K-means on the student codes, use ordinary IDEC. Refresh its sharpened target $P$ every 140 updates.
+\[
+ \mathcal L_{\rm joint}=\frac{1}{ND}\sum_i\|\hat x_i-x_i\|^2
+       +\frac{0.1}{N}\sum_{i,k}p_{ik}\log\frac{p_{ik}}{q_{ik}} .
+\]
+\notefoot{$N$ training images, $D=784$ pixels. $q_{ik}$ is the student's soft cluster assignment. At inference, assign the student code to its nearest center.}
 \end{frame}
 \end{document}

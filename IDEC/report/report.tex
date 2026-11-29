@@ -58,7 +58,7 @@ MNIST handwriting usually lies near the center. We use this location clue and th
 \]
 A blank input uses $c_0$. The image and reconstruction target stay on the original pixel grid.
 
-\textbf{Cluster saliency.} Fit an ordinary autoencoder and K-means on the unlabeled training images, then freeze this teacher. The squared-distance gap $m(x)=d_2^2-d_1^2$ compares the two nearest centers. Average $|x\odot\nabla_xm(x)|$ over $3\times3$ neighborhoods to get $a$. Set $S_x(p)=a_p/(a_p+\bar a)$, using zero for a zero signal, and cache the map in eight bits.
+\textbf{Cluster saliency.} Fit an ordinary autoencoder and K-means on the unlabeled training images, then freeze this teacher. The squared-distance gap $m(x)=d_2^2-d_1^2$ compares the two nearest centers. Average $|x\odot\nabla_xm(x)|$ over $3\times3$ neighborhoods to get $a$. Scale each value by $a_p/(a_p+\bar a)$, using zero for a zero signal. The cached eight-bit map, divided by 255, gives $S_x$.
 
 \textbf{Weight only student pretraining.} Multiply the spatial prior by the saliency factor and normalize each image's weights to mean one.
 \[
@@ -66,7 +66,7 @@ A blank input uses $c_0$. The image and reconstruction target stay on the origin
  w_x(p)=u_x(p)/\overline{u_x},\quad
  L_{\rm pre}=\frac1{784}\sum_p w_x(p)(x_p-\hat x_p)^2 .
 \]
-We then run K-means and fine-tune with ordinary IDEC's uniform pixel MSE and $\gamma=0.1$. Inference uses the student encoder and centers. Each domain shares one teacher fit and saliency pass across student seeds.
+We then run K-means on student codes and fine-tune with ordinary IDEC's uniform pixel MSE and $\gamma=0.1$. Each domain shares one teacher and saliency pass across student seeds. \hyperlink{algorithm}{Appendix A} gives the complete algorithm through inference.
 
 \begin{center}\includegraphics[width=.69\linewidth]{../final/weights.png}\end{center}
 \capn{\textbf{Figure 2.} One digit in the clean and marked training domains, each with its own teacher. Gaussian and final weights share a scale (image mean 1). Saliency ranges from 0 to 1. The primary fit uses clean digits.}
@@ -125,5 +125,6 @@ After \emph{clean-only} training, paired brightness accuracy fell from 92.95\% t
 [1] X. Guo, L. Gao, X. Liu and J. Yin. \emph{Improved Deep Embedded Clustering with Local Structure Preservation}. IJCAI, 2017. \href{https://www.ijcai.org/proceedings/2017/243}{Proceedings and paper.}\par
 [2] J. Xie, R. Girshick and A. Farhadi. \emph{Unsupervised Deep Embedding for Clustering Analysis}. ICML, 2016. \href{https://proceedings.mlr.press/v48/xieb16.html}{Proceedings and paper.}\par
 [3] X. Guo. \href{https://github.com/XifengGuo/IDEC/tree/4a661c211f082022249758ab3312f7db21e2aa99}{Official IDEC implementation} and \href{https://github.com/XifengGuo/data-and-models/tree/d361bfe06686c0762df58624ef95a8c0fc9162be}{pretrained MNIST weights}. Y. LeCun, C. Cortes and C. Burges. \href{https://www.tensorflow.org/datasets/catalog/mnist}{MNIST handwritten digits.}\par
-\textbf{Project materials.} Our PyTorch implementation, fitting commands, per-image assignments, probe embeddings and paired comparisons are in the \href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.2.1}{versioned public repository}. An independent seed-0 refit from raw MNIST scored 72.86\% on marked digits, compared with 73.07\% in the archived seed-0 run. The five-seed means use the original runs.}
+\textbf{Project materials.} Our PyTorch implementation, fitting commands, per-image assignments, probe embeddings and paired comparisons are in the \href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.2.2}{versioned public repository}. An independent seed-0 refit from raw MNIST scored 72.86\% on marked digits, compared with 73.07\% in the archived seed-0 run. The five-seed means use the original runs.}
+\input{algorithm}
 \end{document}

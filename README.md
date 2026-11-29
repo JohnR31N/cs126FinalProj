@@ -8,7 +8,7 @@
 
 **Our solution.** We use two clues available without digit labels or a foreground mask. Handwriting in MNIST usually lies near the center, so an **adaptive Gaussian prior** gives more weight near an estimated center for each image. **Cluster saliency** gives extra weight to pixels that help distinguish the image's two closest candidate clusters. We multiply these signals to weight reconstruction errors during autoencoder pretraining, then fine-tune with ordinary IDEC. The main model learns from clean digits alone.
 
-[Research report (PDF)](IDEC/report/report.pdf) · [Presentation (PDF)](IDEC/slides/slides.pdf) · [Complete project ZIP](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v2.2.1/IDEC_final.zip) · [Reproduction commands and sources](IDEC/final/README.md)
+[Research report (PDF)](IDEC/report/report.pdf) · [Mathematical specification, Appendix A](IDEC/report/report.pdf#page=7) · [Presentation (PDF)](IDEC/slides/slides.pdf) · [Complete project ZIP](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v2.2.2/IDEC_final.zip) · [Reproduction commands and sources](IDEC/final/README.md)
 
 ## Evidence for the drawback
 
