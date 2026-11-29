@@ -2,6 +2,12 @@
 
 **The adaptive Gaussian product improved this seed's test ACC from 19.54% to 21.90%.** Saliency alone reached 17.33%. This supports further investigation of a location prior in the present recipe, while absolute clustering quality remains weak. One seed does not establish significance or stability.
 
+**MNIST follow-up:** the [same recipe transferred to full MNIST](../mnist_gaussian/README.md)
+reached 82.57% ACC versus 85.93% for ordinary IDEC; Gaussian alone reached 90.79%.
+The product's improvement did not transfer in that seed. The linked cross-dataset
+table consistently uses test-Hungarian ACC; this page's main table retains its
+original training-derived mapping, as specified below.
+
 The underlying Gaussian-times-saliency idea was already tested earlier in this project on MNIST and USPS; see [the earlier implementation](../adaptive_saliency_study.py). This extension tests a different saliency estimator, center estimate and weight-floor placement on full RGB SVHN. It is not a new claim for the combination itself. Its [design](design.md) was committed in `2759961` before fitting the three new students. The preceding saliency-only results were already known, so this is sequential exploratory development on the same test split.
 
 ## Multiplying a saliency score by a position ratio

@@ -2,11 +2,13 @@
 
 **John Zhang and Ryan Jian · COSI 126A, Unsupervised Learning and Data Mining**
 
-**Current MNIST + SVHN exploration:** the [consensus-saliency seed-0 pilot](IDEC/consensus/)
-is complete, with matched initialization and controlled background diagnostics.
-It did not improve main ACC over IDEC. The earlier [SVHN adaptive Gaussian × saliency
-pilot](IDEC/svhn_gaussian/) remains available (21.90% ACC, one seed). The report,
-slides and release linked below describe the earlier five-seed Gaussian study.
+**Current MNIST + SVHN exploration:** the [MNIST transfer of the SVHN 21.90% recipe](IDEC/mnist_gaussian/)
+is complete. Adaptive Gaussian × saliency reached 82.57% MNIST ACC versus 85.93%
+for ordinary IDEC; Gaussian without the pixel-wise saliency multiplier reached
+90.79%. These are seed-0 results. The [SVHN pilot](IDEC/svhn_gaussian/) and the
+negative [consensus-saliency pilot](IDEC/consensus/) remain available with all
+controls. The report, slides and release linked below describe the earlier
+five-seed Gaussian study.
 
 [Research report (PDF)](IDEC/report/report.pdf) · [Presentation slides (PDF)](IDEC/slides/slides.pdf) · [Five-seed data and tests](IDEC/digit_gaussian/) · [Download the project ZIP](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v3.0/IDEC_final.zip)
 

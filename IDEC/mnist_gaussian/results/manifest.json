@@ -1,0 +1,85 @@
+{
+  "dataset": "mnist",
+  "arms": [
+    "uniform",
+    "saliency_both",
+    "adaptive",
+    "fixed_product",
+    "adaptive_product"
+  ],
+  "sigma": 7.0,
+  "sigma_fraction": 0.25,
+  "saliency": "frequency_grayscale",
+  "floor": 0.25,
+  "weighting_stage": "pretrain_and_clustering",
+  "official_md5": {
+    "train-images-idx3-ubyte.gz": "f68b3c2dcbeaaa9fbdd348bbdeb94873",
+    "train-labels-idx1-ubyte.gz": "d53e105ee54ea40749a09fcbcd1e9432",
+    "t10k-images-idx3-ubyte.gz": "9fb629c4189551a2d022fa330f9573f3",
+    "t10k-labels-idx1-ubyte.gz": "ec29112dd5afa0611ce80d1b7f02629c"
+  },
+  "input_sha256": {
+    "train": "79cea6de5ca3b1c0d3a94fa7323f418265c2fc09df94c1ff9f9bd84671a27f5f",
+    "test": "bc9f8f501f39b3ca61f899a2f402edf2024bde012b73223431b6bd735e47a165",
+    "marked": "1519754a2ce9963139381e9f937fb25d73015a37553ef0ef53fbd5cf5cc502f6",
+    "redraw": "2fb82baa988ef8e1bc9d92a0901a480f6ed463cc7dd463d438814b108dba5918"
+  },
+  "svhn_recipe_manifest_sha256_lf": "bd2b356cea3a703b50559466fe37abf10df7116326dda5ff1dded803068d1678",
+  "config": {
+    "seeds": [
+      0
+    ],
+    "strengths": [
+      0.0,
+      0.3,
+      0.8
+    ],
+    "methods": [
+      "idec",
+      "projected",
+      "cluster_only"
+    ],
+    "split_seed": 126,
+    "train_size": 60000,
+    "train_orientation_seed": 1701,
+    "test_orientation_seed": 1702,
+    "dims": [
+      784,
+      500,
+      500,
+      2000,
+      10
+    ],
+    "clusters": 10,
+    "pretrain_epochs": 100,
+    "batch_size": 256,
+    "lr": 0.001,
+    "gamma": 0.1,
+    "target_interval": 140,
+    "updates": 5600,
+    "kmeans_restarts": 20
+  },
+  "source_sha256_lf": {
+    "mnist_gaussian/design.md": "a6f482a52ac6aacbbc9cd7b27358c74101dee345176a4ff28f97b5f7d9537206",
+    "mnist_gaussian_study.py": "6ffdf75bc8fa466a22cdbb19476059dfc6a207cf72c4b1bf94697ee15f0124f1",
+    "protocol.json": "efc4df3e8be8228f317bfe788f5fc655fb26dd9487fce2d7a147280208ce62ad",
+    "idec_final/data.py": "390bf8bbb4d20d0124378a84facb765807e6d028892b3e5321ab3bb4dcd6bba0",
+    "idec_final/model.py": "1a7ac08dacba913ec2056a16fdc23b605310e39fc615daa06d76a5c77a38a20b",
+    "idec_final/utils.py": "6a6a2430e51723864c8f1820268da80ab0bd7d84bc89a8d536d2109eb3b7777e",
+    "saliency_screen_study.py": "cf65c1a40bff5091d7b8d5087aa89b21db9448daffabac970d8b811387c70468",
+    "saliency_reweight_study.py": "a06c7c285992450db67c7b0853b21399130a8f0c60e6fd0cb28c5b032fb57959",
+    "svhn_saliency_study.py": "8fb945fa6db4e3a5a0cef4ab326d1ed3844c859ff7927f6471d65b7dfdc8066a",
+    "svhn_gaussian_study.py": "ab32b8b713905cf6381957f759682038112a561e3d6dd3b003d6abcdd30403e7",
+    "svhn_gaussian/design.md": "bec3c8784d273e7d5b03dca9ed5ef1a84aab91275dfd032d95199894b2f3ad89",
+    "geometry_study.py": "dd0c04eba9ec57d9faaf534ecefe095bb51a15d46c7b9f05b0eba6fe01d35ee1",
+    "varied_backgrounds.py": "dfc7b81555b9ab123c38d8cf8fa605704d0630680ae708da732242bef2d8a50b",
+    "clean_neighborhood_study.py": "09999584b503ec05b67cff9ff0dc71af6ea4fd0dc63be150668b2a5fcb3547fe",
+    "external_study.py": "521a1de519764d0143e238819e8e332ecf60029433ab2d8e75b955db6cc8df4e"
+  },
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 5080",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1"
+}

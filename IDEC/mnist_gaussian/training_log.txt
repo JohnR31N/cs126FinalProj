@@ -1,0 +1,61 @@
+MNIST: frozen contrast saliency; sigma 7/28; map time 0.32s
+uniform: AE epoch 10, last-batch MSE=0.39393, elapsed=5s
+uniform: AE epoch 20, last-batch MSE=0.35885, elapsed=10s
+uniform: AE epoch 30, last-batch MSE=0.28615, elapsed=14s
+uniform: AE epoch 40, last-batch MSE=0.28540, elapsed=19s
+uniform: AE epoch 50, last-batch MSE=0.26761, elapsed=24s
+uniform: AE epoch 60, last-batch MSE=0.23640, elapsed=28s
+uniform: AE epoch 70, last-batch MSE=0.23786, elapsed=33s
+uniform: AE epoch 80, last-batch MSE=0.25602, elapsed=37s
+uniform: AE epoch 90, last-batch MSE=0.26756, elapsed=42s
+uniform: AE epoch 100, last-batch MSE=0.22665, elapsed=47s
+uniform: K-means initialized
+uniform: saved; pretraining 48.6s, refinement 16.1s
+saliency_both: AE epoch 10, last-batch MSE=0.64485, elapsed=5s
+saliency_both: AE epoch 20, last-batch MSE=0.55530, elapsed=10s
+saliency_both: AE epoch 30, last-batch MSE=0.47602, elapsed=14s
+saliency_both: AE epoch 40, last-batch MSE=0.45670, elapsed=19s
+saliency_both: AE epoch 50, last-batch MSE=0.42763, elapsed=24s
+saliency_both: AE epoch 60, last-batch MSE=0.39720, elapsed=29s
+saliency_both: AE epoch 70, last-batch MSE=0.37372, elapsed=34s
+saliency_both: AE epoch 80, last-batch MSE=0.42105, elapsed=39s
+saliency_both: AE epoch 90, last-batch MSE=0.42054, elapsed=43s
+saliency_both: AE epoch 100, last-batch MSE=0.37241, elapsed=48s
+saliency_both: K-means initialized
+saliency_both: saved; pretraining 48.9s, refinement 16.6s
+adaptive: AE epoch 10, last-batch MSE=0.57981, elapsed=5s
+adaptive: AE epoch 20, last-batch MSE=0.51303, elapsed=9s
+adaptive: AE epoch 30, last-batch MSE=0.41442, elapsed=14s
+adaptive: AE epoch 40, last-batch MSE=0.40101, elapsed=19s
+adaptive: AE epoch 50, last-batch MSE=0.38643, elapsed=24s
+adaptive: AE epoch 60, last-batch MSE=0.34613, elapsed=28s
+adaptive: AE epoch 70, last-batch MSE=0.33959, elapsed=33s
+adaptive: AE epoch 80, last-batch MSE=0.36462, elapsed=38s
+adaptive: AE epoch 90, last-batch MSE=0.38729, elapsed=42s
+adaptive: AE epoch 100, last-batch MSE=0.33031, elapsed=47s
+adaptive: K-means initialized
+adaptive: saved; pretraining 47.7s, refinement 16.4s
+fixed_product: AE epoch 10, last-batch MSE=0.83093, elapsed=5s
+fixed_product: AE epoch 20, last-batch MSE=0.69460, elapsed=9s
+fixed_product: AE epoch 30, last-batch MSE=0.60851, elapsed=14s
+fixed_product: AE epoch 40, last-batch MSE=0.57613, elapsed=19s
+fixed_product: AE epoch 50, last-batch MSE=0.54468, elapsed=24s
+fixed_product: AE epoch 60, last-batch MSE=0.51288, elapsed=28s
+fixed_product: AE epoch 70, last-batch MSE=0.47758, elapsed=33s
+fixed_product: AE epoch 80, last-batch MSE=0.53291, elapsed=37s
+fixed_product: AE epoch 90, last-batch MSE=0.53834, elapsed=42s
+fixed_product: AE epoch 100, last-batch MSE=0.46646, elapsed=47s
+fixed_product: K-means initialized
+fixed_product: saved; pretraining 47.5s, refinement 16.2s
+adaptive_product: AE epoch 10, last-batch MSE=0.83646, elapsed=5s
+adaptive_product: AE epoch 20, last-batch MSE=0.70857, elapsed=9s
+adaptive_product: AE epoch 30, last-batch MSE=0.61601, elapsed=14s
+adaptive_product: AE epoch 40, last-batch MSE=0.60430, elapsed=19s
+adaptive_product: AE epoch 50, last-batch MSE=0.53868, elapsed=23s
+adaptive_product: AE epoch 60, last-batch MSE=0.51481, elapsed=28s
+adaptive_product: AE epoch 70, last-batch MSE=0.48892, elapsed=33s
+adaptive_product: AE epoch 80, last-batch MSE=0.52616, elapsed=37s
+adaptive_product: AE epoch 90, last-batch MSE=0.53133, elapsed=42s
+adaptive_product: AE epoch 100, last-batch MSE=0.47342, elapsed=47s
+adaptive_product: K-means initialized
+adaptive_product: saved; pretraining 47.4s, refinement 16.1s

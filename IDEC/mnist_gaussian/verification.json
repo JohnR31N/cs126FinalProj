@@ -1,0 +1,12 @@
+{
+  "mnist_rows_verified": 15,
+  "svhn_rows_verified": 5,
+  "metrics_oracle": "Independent contingency-table ACC/NMI/ARI",
+  "svhn_prediction_sha256": {
+    "uniform": "713503305c380e66089bc7b5469e432e4cb66ceaee6400e88a649bf3977157b2",
+    "saliency_both": "8e07512f6d5dbf632718017976719d7ca666c9005b748653f0fc6fc152b7633a",
+    "adaptive": "725f38a59186e1bbaa574662edfb2867a2209f9252509db2eae40cd4926c26d6",
+    "fixed_product": "50c0eb2ad50a7f981a969e7acfe538185ee1f9be06fc5837996949e18db185c8",
+    "adaptive_product": "79b782192b38d69d3a2262c602ccbb00c1e6c57d6823a0db58010ec7a5dbe018"
+  }
+}

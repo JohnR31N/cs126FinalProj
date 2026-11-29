@@ -2,6 +2,14 @@
 
 **John Zhang and Ryan Jian · COSI 126A**
 
+**Latest MNIST + SVHN exploration:** the [full-MNIST transfer](mnist_gaussian/README.md)
+of the 21.90% SVHN Gaussian-times-saliency recipe reached 82.57% ACC, below its
+fresh ordinary IDEC control at 85.93%. Gaussian without the pixel-wise saliency
+multiplier reached 90.79%. All five seed-0 arms, unchanged SVHN references and
+supplementary background tests are saved. The [consensus-saliency pilot](consensus/README.md)
+also remains available. The report and five-seed results below describe the
+earlier study.
+
 The final method uses a circular Gaussian centered on the estimated handwriting in each training image. It weights reconstruction during autoencoder pretraining and uses ordinary IDEC for fine-tuning. Ordinary IDEC, simple fixed Gaussian and adaptive Gaussian were evaluated on MNIST and USPS with five matched seeds. On the marked images, adaptive minus fixed was +1.36 percentage points on MNIST and −0.38 on USPS. Both confidence intervals included zero. [Study, method and paired tests](digit_gaussian/README.md)
 
 - [Research report (PDF)](report/report.pdf) and [editable LaTeX](report/report.tex)

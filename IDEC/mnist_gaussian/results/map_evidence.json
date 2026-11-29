@@ -1,0 +1,40 @@
+{
+  "saliency_sha256": "bcbe88b70805e8b6104f772e3dfdf384b74dfa2ad7f28e1a4b27fcd6d0f6f85d",
+  "saliency_seconds": 0.3236768999922788,
+  "center_xy_mean": [
+    13.646064758300781,
+    13.654756546020508
+  ],
+  "center_xy_sd": [
+    0.13619719445705414,
+    0.15596504509449005
+  ],
+  "center_displacement_mean": 0.27160656452178955,
+  "sigma": 7.0,
+  "weights": {
+    "saliency_both": {
+      "sha256": "bbeae9b96bfef924090b5a6d52b95236fd88ecf3aa80c4611481b1ed3dc2605b",
+      "minimum": 0.25,
+      "maximum": 7.587978839874268,
+      "mean": 0.9999999403953552
+    },
+    "adaptive": {
+      "sha256": "9c0904b70c368c02d7042b5c2ef0add8e8de6d6bd0a14a75caa0084ae36fcf64",
+      "minimum": 0.28474143147468567,
+      "maximum": 2.3483948707580566,
+      "mean": 0.9999999403953552
+    },
+    "fixed_product": {
+      "sha256": "8bf488d3b93dbd58ba5894ee8d4672e4e591f8986cb844bb1b1a7220380cc6ec",
+      "minimum": 0.25,
+      "maximum": 12.82136058807373,
+      "mean": 0.9999999403953552
+    },
+    "adaptive_product": {
+      "sha256": "651103f594a5dd764b633505b919ed66f94f25f25ad84860a8dfab0d4e5c335f",
+      "minimum": 0.25,
+      "maximum": 12.913313865661621,
+      "mean": 0.9999999403953552
+    }
+  }
+}

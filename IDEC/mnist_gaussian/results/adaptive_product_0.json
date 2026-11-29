@@ -1,0 +1,8 @@
+{
+  "arm": "adaptive_product",
+  "seed": 0,
+  "pretrain_seconds": 47.359879399999045,
+  "refinement_seconds": 16.143861399992602,
+  "predictions_sha256": "f5aa721f169f05938a9e890834151170fbece6e0525b4f39e9776be9d04a61f3",
+  "evaluation_sha256": "b6fe0ca69b9086743fb0a6e0593a2eb4c42e22d57608112e2548b5ce5e4a6fe4"
+}

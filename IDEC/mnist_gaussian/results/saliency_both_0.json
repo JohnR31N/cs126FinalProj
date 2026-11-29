@@ -1,0 +1,8 @@
+{
+  "arm": "saliency_both",
+  "seed": 0,
+  "pretrain_seconds": 48.94595049999771,
+  "refinement_seconds": 16.647609200008446,
+  "predictions_sha256": "faec2ec7fd3e60480acc423e16da6e279c293a89aba3d9d82f6d2b99b9b96f0b",
+  "evaluation_sha256": "b6fe0ca69b9086743fb0a6e0593a2eb4c42e22d57608112e2548b5ce5e4a6fe4"
+}
