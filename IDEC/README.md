@@ -10,6 +10,8 @@ The final method uses a circular Gaussian centered on the estimated handwriting 
 - [Five-seed means](digit_gaussian/summary.csv), [per-seed accuracies and source assignments](digit_gaussian/per_seed.csv) and [all 18 paired tests](digit_gaussian/paired_tests.csv)
 - [Equations for the adaptive prior and objective](report/algorithm.tex) and [training entry point](fit_final.py)
 
+The subsequent [saliency-only weighting study](saliency_reweight/README.md) tests the prior that highlighted image regions deserve more reconstruction weight. The separate [neighborhood-target study](neighborhood_structure/README.md) tests reconstruction of sample relationships. Both are exploratory follow-ups to the published Gaussian report.
+
 ## Earlier experiments
 
 These studies document the original replication, the background diagnostic and candidate alternatives considered during the project.
