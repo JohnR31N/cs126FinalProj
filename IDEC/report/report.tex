@@ -122,7 +122,7 @@ On USPS, Kuzushiji-MNIST and Fashion-MNIST, two test symbols had to fit outside 
 
 Fashion-MNIST illustrates the distinction between accuracy and stability. With weighting, the mean cost of adding symbols fell from 1.62 to 0.56 points, yet accuracy on the marked clothing also fell, from 56.28\% to 51.81\%. On CUB, dimming the exterior changed roughly nine in ten assignments in both methods. Both clustered species poorly even on the original photographs.
 
-\textbf{Data and scores.} The project archive contains the \href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.3/IDEC/gaussian_transfer}{design, official data sources, every cluster assignment and the five seed differences for each endpoint}. The CUB images and boxes come from \href{https://data.caltech.edu/records/65de6-vp158}{Wah et al., Caltech-UCSD Birds-200-2011}.
+\textbf{Data and scores.} \hyperlink{external-ablation}{Appendix B} isolates fixed Gaussian weighting, center adaptation and saliency at seed 0. The \href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.3.1/IDEC/gaussian_transfer}{project archive} contains the designs, sources and assignments. CUB images and boxes come from \href{https://data.caltech.edu/records/65de6-vp158}{Wah et al.}
 
 \newpage
 \sect{7 \quad Limitations and conclusion}
@@ -143,6 +143,25 @@ Fashion-MNIST illustrates the distinction between accuracy and stability. With w
 [1] X. Guo, L. Gao, X. Liu and J. Yin. \emph{Improved Deep Embedded Clustering with Local Structure Preservation}. IJCAI, 2017. \href{https://www.ijcai.org/proceedings/2017/243}{Proceedings and paper.}\par
 [2] J. Xie, R. Girshick and A. Farhadi. \emph{Unsupervised Deep Embedding for Clustering Analysis}. ICML, 2016. \href{https://proceedings.mlr.press/v48/xieb16.html}{Proceedings and paper.}\par
 [3] X. Guo. \href{https://github.com/XifengGuo/IDEC/tree/4a661c211f082022249758ab3312f7db21e2aa99}{Official IDEC implementation} and \href{https://github.com/XifengGuo/data-and-models/tree/d361bfe06686c0762df58624ef95a8c0fc9162be}{pretrained MNIST weights}. Y. LeCun, C. Cortes and C. Burges. \href{https://www.tensorflow.org/datasets/catalog/mnist}{MNIST handwritten digits.}\par
-\textbf{Project materials.} Our PyTorch implementation, fitting commands, per-image assignments, probe embeddings and paired comparisons are in the \href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.3}{versioned public repository}. An independent seed-0 refit from raw MNIST scored 72.86\% on marked digits, compared with 73.07\% in the archived seed-0 run. The five-seed means use the original runs.}
+\textbf{Project materials.} Our PyTorch implementation, fitting commands, per-image assignments, probe embeddings and paired comparisons are in the \href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.3.1}{versioned public repository}. An independent seed-0 refit from raw MNIST scored 72.86\% on marked digits, compared with 73.07\% in the archived seed-0 run. The five-seed means use the original runs.}
 \input{algorithm}
+\newpage
+\hypertarget{external-ablation}{}
+\sect{Appendix B \quad A simple Gaussian at student seed 0}
+The simplest spatial prior gives every training image the same center $c_0=(13.5,13.5)$ and width $\sigma=7$ pixels. With $D=784$, its pixel weights are
+\[
+ G(p)=\exp[-\|p-c_0\|^2/(2\sigma^2)],\qquad
+ w(p)=\frac{G(p)}{D^{-1}\sum_rG(r)}.
+\]
+This student trains directly on the observed images and needs no teacher. Replacing $c_0$ by the intensity centroid $c_i$ gives the adaptive Gaussian alone. Multiplying the latter by the image's saliency factor, then renormalizing, gives the final method. All four students use ordinary IDEC fine-tuning.
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}\input{../gaussian_transfer/without_saliency/original.tex}\end{center}
+\capn{\textbf{Table B1.} Original official test ACC (\%), all at seed 0. Fixed and Adaptive use a Gaussian alone. S denotes aligned cluster saliency. The last column is the fixed Gaussian gain over ordinary IDEC in percentage points, computed before rounding.}
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\input{../gaussian_transfer/without_saliency/edited.tex}\end{center}
+\capn{\textbf{Table B2.} Accuracy on edited views of the same eligible images for all four students. The three symbol tests retain every original foreground pixel. CUB uses the dimmed exterior of its guarded bird box.}
+
+The fixed Gaussian beat ordinary IDEC on three original test sets and beat the adaptive product on all five. Moving the center without saliency helped on four original test sets. Adding saliency at the adaptive center lowered original accuracy on all five at this seed. Each comparison uses the same training IDs, evaluation views and training budget. The result leaves variation across student initializations unmeasured.
+
+\textbf{MNIST comparison.} On the 10,000 marked digits at seed 0, ordinary IDEC scored 68.78\%, fixed Gaussian 69.08\%, adaptive Gaussian alone 68.06\% and adaptive Gaussian with saliency 73.07\%. At that seed the fixed prior gained 0.30 points on marked digits and lost 2.84 points on clean digits (77.00\% to 74.16\%). Across the five MNIST seeds the mean marked accuracies were 64.62\%, 68.92\%, 70.28\% and 71.59\% in the same order. \href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.3.1/IDEC/gaussian_transfer/without_saliency}{Raw assignments, all scores and reproduction commands.}
 \end{document}

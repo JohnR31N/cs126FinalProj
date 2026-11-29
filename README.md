@@ -8,7 +8,7 @@
 
 **Our solution.** We use two clues available without digit labels or a foreground mask. Handwriting in MNIST usually lies near the center, so an **adaptive Gaussian prior** gives more weight near an estimated center for each image. **Cluster saliency** gives extra weight to pixels that help distinguish the image's two closest candidate clusters. We multiply these signals to weight reconstruction errors during autoencoder pretraining, then fine-tune with ordinary IDEC. The main model learns from clean digits alone.
 
-[Research report (PDF)](IDEC/report/report.pdf) · [Mathematical specification, Appendix A](IDEC/report/report.pdf#page=8) · [Presentation (PDF)](IDEC/slides/slides.pdf) · [Complete project ZIP](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v2.3/IDEC_final.zip) · [Reproduction commands and sources](IDEC/final/README.md)
+[Research report (PDF)](IDEC/report/report.pdf) · [Mathematical specification, Appendix A](IDEC/report/report.pdf#page=8) · [Presentation (PDF)](IDEC/slides/slides.pdf) · [Complete project ZIP](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v2.3.1/IDEC_final.zip) · [Reproduction commands and sources](IDEC/final/README.md)
 
 ## Evidence for the drawback
 
@@ -37,6 +37,8 @@ For context, clean-trained **DEC reached 75.62% on the same marked test**, above
 ## Does the same rule work on other images?
 
 We trained fresh ordinary and adaptive students on five external datasets with the Gaussian width and saliency rule fixed. On original test images, weighting raised mean ACC from **27.87% to 30.38%** on Kuzushiji-MNIST (three of five seeds) and lowered it from **54.19% to 49.81%** on Fashion-MNIST (all five). On 28 × 28 grayscale CUB-200 bird photos both methods scored about 1%. A smaller response to background marks can coexist with lower object accuracy. On eligible Fashion-MNIST images, for example, adding two symbols cost 1.62 points for ordinary IDEC and 0.56 for the weighted method, yet the weighted method also started with weaker clothing clusters. [USPS, Kuzushiji-MNIST, Fashion-MNIST, CIFAR-10 and CUB-200 results](IDEC/gaussian_transfer/README.md) · [Every paired difference](IDEC/gaussian_transfer/paired.csv)
+
+At seed 0, a simple Gaussian centered at the image midpoint improved on ordinary IDEC by 0.70 points on USPS, 2.20 on Kuzushiji-MNIST and 0.98 on CIFAR-10. It lost 3.00 points on Fashion-MNIST and 0.16 on CUB. The fixed prior scored above the full adaptive Gaussian × saliency model on the original test images of all five datasets at this seed. [Fixed and adaptive Gaussian ablation](IDEC/gaussian_transfer/without_saliency/README.md)
 
 ## Does adapting the shape help?
 

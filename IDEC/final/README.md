@@ -52,6 +52,8 @@ Architecture, optimizer and seeds are in [protocol.json](../protocol.json). Inpu
 
 ## Refit the controls and original baseline
 
+The [seed-0 simple Gaussian ablation](../gaussian_transfer/without_saliency/README.md) holds the center at (13.5, 13.5) with a width of seven pixels. It compares fixed Gaussian, adaptive Gaussian alone, the adaptive product and ordinary IDEC on five external test sets. The guide includes separate fit and scoring commands.
+
 The [five-dataset study](../gaussian_transfer/README.md) fits the same final Gaussian weighting and ordinary IDEC on USPS, Kuzushiji-MNIST, Fashion-MNIST, CIFAR-10 and CUB-200. From this directory's parent, run `python gaussian_transfer_analysis.py --output scratch/external_scores` to rescore all 50 archived students on CPU. The study guide also gives the raw-data fit command.
 
 The [fixed-site brightness experiment](../background_probe/README.md) refits the final encoder and ordinary IDEC in both training domains and provides 20 sets of raw embeddings for CPU readout analysis. The [full clean MNIST comparison](../full_gaussian/README.md) evaluates both students after matched fresh pretraining on all 70,000 digits. Both guides include training and rescoring commands.

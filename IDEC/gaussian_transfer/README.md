@@ -47,7 +47,7 @@ For USPS, Kuzushiji-MNIST and Fashion-MNIST, the generator uses every test image
 
 On CUB, ordinary and weighted IDEC used an average of 183.2 and 186.6 of the 200 clusters. Their adjusted Rand indices were 0.0026 and 0.0028. The students split the photos into many groups, but these groupings barely tracked bird species. Dimming the exterior changed 92.41% and 89.48% of cluster assignments, respectively. Conclusions about full-resolution color photographs would require a different experiment.
 
-These paired external fits assess the complete Gaussian × saliency rule. The separate contribution of the Gaussian center or the saliency map on the new datasets remains undetermined. All five student seeds share the same teacher and data split within each dataset. The [component ablation on MNIST](../final/README.md) includes fixed, adaptive, saliency-only and shuffled-saliency controls.
+These five-seed fits assess the complete Gaussian × saliency rule. A [follow-up at seed 0](without_saliency/README.md) compares ordinary IDEC, a simple fixed Gaussian, an adaptive Gaussian alone and the adaptive Gaussian × saliency model. Both Gaussian-only variants scored above the combined model on all five original test sets at this seed. The fixed Gaussian beat ordinary IDEC on three. The component effects across different initializations remain open. The [MNIST component ablation](../final/README.md) includes fixed, adaptive, saliency-only and shuffled-saliency controls.
 
 ## Reproduce
 

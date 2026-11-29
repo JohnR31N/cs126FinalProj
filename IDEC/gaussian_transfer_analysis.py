@@ -77,6 +77,25 @@ def evaluation(folder, name, cfg):
     return train_y, test_y, idx, int(changed.sum())
 
 
+def score_student(path, name, arm, seed, k, train_y, test_y, idx, changed):
+    with np.load(path) as pred:
+        assert set(pred.files) == {"train", "clean", "altered"}
+        tr = class_vector(pred["train"], len(train_y), k)
+        clean = class_vector(pred["clean"], len(test_y), k)
+        altered = class_vector(pred["altered"], len(idx), k)
+    mapping = training_mapping(tr, train_y, k)
+    scores = metrics(test_y, clean, mapping)
+    bg = dict.fromkeys(BACKGROUND)
+    if len(idx):
+        correct = mapping[clean[idx]] == test_y[idx]
+        correct_alt = mapping[altered] == test_y[idx]
+        bg = dict(eligible_clean_acc_pct=100 * correct.mean(), altered_acc_pct=100 * correct_alt.mean(),
+                  loss_pp=100 * (int(correct.sum()) - int(correct_alt.sum())) / len(idx),
+                  flip_pct=100 * np.mean(clean[idx] != altered))
+    return dict(dataset=name, arm=arm, seed=seed, n_fit=len(tr), n_test=len(clean),
+                n_eligible=len(idx), n_changed=changed, **scores, **bg)
+
+
 def score_dataset(results, name):
     folder = results / name
     cfg = protocol(name)
@@ -87,28 +106,9 @@ def score_dataset(results, name):
     assert manifest["source_url"] == (CUB_RECORD if name == "cub200_gray" else BASE[name])
     expected = {f"{arm}_{s}.npz" for arm in ARMS for s in cfg["seeds"]}
     assert {p.name for p in folder.glob("*.npz")} == expected | {"evaluation.npz"}
-    train_y, test_y, idx, changed = evaluation(folder, name, cfg)
-    k = cfg["clusters"]
-    rows = []
-    for arm in ARMS:
-        for seed in cfg["seeds"]:
-            with np.load(folder / f"{arm}_{seed}.npz") as pred:
-                assert set(pred.files) == {"train", "clean", "altered"}
-                tr = class_vector(pred["train"], len(train_y), k)
-                clean = class_vector(pred["clean"], len(test_y), k)
-                altered = class_vector(pred["altered"], len(idx), k)
-            mapping = training_mapping(tr, train_y, k)
-            scores = metrics(test_y, clean, mapping)
-            bg = dict.fromkeys(BACKGROUND)
-            if len(idx):
-                correct = mapping[clean[idx]] == test_y[idx]
-                correct_alt = mapping[altered] == test_y[idx]
-                bg = dict(eligible_clean_acc_pct=100 * correct.mean(), altered_acc_pct=100 * correct_alt.mean(),
-                          loss_pp=100 * (int(correct.sum()) - int(correct_alt.sum())) / len(idx),
-                          flip_pct=100 * np.mean(clean[idx] != altered))
-            rows.append(dict(dataset=name, arm=arm, seed=seed, n_fit=len(tr), n_test=len(clean),
-                             n_eligible=len(idx), n_changed=changed, **scores, **bg))
-    return rows
+    meta = evaluation(folder, name, cfg)
+    return [score_student(folder / f"{arm}_{seed}.npz", name, arm, seed, cfg["clusters"], *meta)
+            for arm in ARMS for seed in cfg["seeds"]]
 
 
 def aggregate(rows, datasets):

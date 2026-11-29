@@ -179,7 +179,7 @@ On identical marked inputs, a decoder trained to recover only the digit yields b
 Adaptive Gaussian $\times$ image-specific saliency narrows the clean-trained model's accuracy loss from \textbf{8.62 to 4.50 points} when marks appear.\par\medskip
 \key{Boundary}\par
 On marked MNIST a fixed center with the same saliency comes within 0.09 points, and brightness remains readable in the code. Across five new datasets, only Kuzushiji-MNIST gains mean accuracy on the original images.
-\notefoot{\href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.3}{Public code, per-image assignments, report and reproduction commands}}
+\notefoot{\href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.3.1}{Public code, per-image assignments, report and reproduction commands}}
 \end{frame}
 
 \appendix
@@ -201,5 +201,12 @@ After K-means on the student codes, use ordinary IDEC. Refresh its sharpened tar
        +\frac{0.1}{N}\sum_{i,k}p_{ik}\log\frac{p_{ik}}{q_{ik}} .
 \]
 \notefoot{$N$ training images, $D=784$ pixels. $q_{ik}$ is the student's soft cluster assignment. At inference, assign the student code to its nearest center.}
+\end{frame}
+\begin{frame}{What does a simple fixed Gaussian achieve at seed 0?}
+\centering\small
+\setlength{\tabcolsep}{4pt}\input{../gaussian_transfer/without_saliency/original.tex}\par\medskip
+\raggedright
+The fixed prior beat ordinary IDEC on \key{three of five} original test sets. It scored above the full adaptive product on all five at this seed. Fixed and Adaptive use $\sigma=7$ with no saliency teacher.
+\notefoot{Original official test clustering ACC (\%). S denotes aligned cluster saliency. The final column compares the simple Gaussian with ordinary IDEC in percentage points. All four columns use student seed 0.}
 \end{frame}
 \end{document}
