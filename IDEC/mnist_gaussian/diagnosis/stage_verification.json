@@ -1,0 +1,7 @@
+{
+  "score_rows": 20,
+  "initializations": 7,
+  "exact_start_forks": 13,
+  "metric_oracle": "Independent contingency formulas cross-checked against sklearn",
+  "source_manifest_sha256_lf": "bbe4cf9927f65d3c58966316b5ed78d2c38ddf29656b56df6d2c0a4fc67be54f"
+}

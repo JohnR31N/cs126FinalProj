@@ -1,0 +1,8 @@
+{
+  "pretrain": "adaptive_product",
+  "refinement": "adaptive_product",
+  "seed": 2,
+  "seconds": 14.804420900007244,
+  "initial_fingerprint": "29b7cc2be46955b4d0fe6c5b6078b50ff32c2e83802c49f2e8e4692ab8545354",
+  "predictions_sha256": "fc6ad318276d06fd66e343c3d9f1e1343c0851ba61fb2ce6c97b5c3e5e7e6b49"
+}

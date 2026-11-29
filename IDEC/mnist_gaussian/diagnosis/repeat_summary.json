@@ -1,0 +1,8 @@
+{
+  "n_seeds": 3,
+  "gaussian_mean_acc_pct": 88.49000000000001,
+  "product_mean_acc_pct": 84.78,
+  "mean_product_minus_gaussian_pp": -3.7099999999999986,
+  "sd_product_minus_gaussian_pp": 4.500744382877119,
+  "scope": "Exploratory sensitivity check, with fresh seed 0; no significance test."
+}

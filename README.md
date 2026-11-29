@@ -7,7 +7,9 @@ is complete. Adaptive Gaussian × saliency reached 82.57% MNIST ACC versus 85.93
 for ordinary IDEC; Gaussian without the pixel-wise saliency multiplier reached
 90.79%. These are seed-0 results. The [SVHN pilot](IDEC/svhn_gaussian/) and the
 negative [consensus-saliency pilot](IDEC/consensus/) remain available with all
-controls. The report, slides and release linked below describe the earlier
+controls. A [diagnostic follow-up](IDEC/mnist_gaussian/diagnosis/) isolates training
+stages and checks two additional seeds; most of the original gap arises before
+IDEC refinement, with substantial initialization sensitivity. The report, slides and release linked below describe the earlier
 five-seed Gaussian study.
 
 [Research report (PDF)](IDEC/report/report.pdf) · [Presentation slides (PDF)](IDEC/slides/slides.pdf) · [Five-seed data and tests](IDEC/digit_gaussian/) · [Download the project ZIP](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v3.0/IDEC_final.zip)

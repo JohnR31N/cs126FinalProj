@@ -1,0 +1,8 @@
+{
+  "pretrain": "uniform",
+  "refinement": "uniform",
+  "seed": 0,
+  "seconds": 14.70323389999976,
+  "initial_fingerprint": "04981302f8ea39588a45276b39d762344a423f95d8b1071008d124806c63f3d3",
+  "predictions_sha256": "627e117ed7a5e10a729c5ec179994610795cdb92709cb7e65c8e390fb5d12628"
+}

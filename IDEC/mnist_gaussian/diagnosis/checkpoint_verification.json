@@ -1,0 +1,27 @@
+{
+  "uniform": {
+    "checkpoint_sha256": "51a61ab83d5e9714bd6f50cbbacfb01deb0c033b7e34f9dc2228928048317cff",
+    "prediction_mismatches": 0,
+    "max_embedding_abs_difference": 0.0
+  },
+  "saliency_both": {
+    "checkpoint_sha256": "8a69c6cbb32502b6bc1ae00df27dd8b6500bd0ec00c80660ee90e5fcac3546ce",
+    "prediction_mismatches": 0,
+    "max_embedding_abs_difference": 0.0
+  },
+  "adaptive": {
+    "checkpoint_sha256": "455701f0d88c634315b2db67c65ff70e2a35172350fb1ac48cfa26f214dc1916",
+    "prediction_mismatches": 0,
+    "max_embedding_abs_difference": 0.0
+  },
+  "fixed_product": {
+    "checkpoint_sha256": "f82020e46ca04d14e849c0454c2f4442cca4f15feadee731b35131f6935451fb",
+    "prediction_mismatches": 0,
+    "max_embedding_abs_difference": 0.0
+  },
+  "adaptive_product": {
+    "checkpoint_sha256": "d647dab848c4b9ce8386901af07628be9596786ea29518cc064d363e5315e439",
+    "prediction_mismatches": 0,
+    "max_embedding_abs_difference": 0.0
+  }
+}

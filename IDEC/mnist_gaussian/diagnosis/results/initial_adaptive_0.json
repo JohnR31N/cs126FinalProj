@@ -1,0 +1,7 @@
+{
+  "pretrain": "adaptive",
+  "seed": 0,
+  "seconds": 43.76246450000326,
+  "fingerprint": "e87c54304a0ebaecaa73a7fb4c975ce96519bb478c02286aedbe6abca2aaf40e",
+  "predictions_sha256": "c5829c381f8e56bc7c89548feb3949c772e66661058b3e9de34a2848e7ddff8f"
+}

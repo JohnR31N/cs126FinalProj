@@ -1,0 +1,11 @@
+arm,task,test_acc_pct,n_train,n_test,max_iterations
+uniform,all_digits,96.41,60000,10000,46
+uniform,4_vs_9,97.33802109492717,11791,1991,15
+saliency_both,all_digits,95.67999999999999,60000,10000,42
+saliency_both,4_vs_9,98.29231541938725,11791,1991,11
+adaptive,all_digits,95.78,60000,10000,34
+adaptive,4_vs_9,98.84480160723254,11791,1991,11
+fixed_product,all_digits,95.26,60000,10000,35
+fixed_product,4_vs_9,97.13711702661979,11791,1991,13
+adaptive_product,all_digits,95.07,60000,10000,39
+adaptive_product,4_vs_9,97.73982923154195,11791,1991,12

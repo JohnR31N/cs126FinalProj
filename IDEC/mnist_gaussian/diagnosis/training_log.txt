@@ -1,0 +1,90 @@
+diagnosis uniform s0: AE epoch 10, last-batch MSE=0.39393, elapsed=5s
+diagnosis uniform s0: AE epoch 20, last-batch MSE=0.35885, elapsed=9s
+diagnosis uniform s0: AE epoch 30, last-batch MSE=0.28615, elapsed=13s
+diagnosis uniform s0: AE epoch 40, last-batch MSE=0.28540, elapsed=17s
+diagnosis uniform s0: AE epoch 50, last-batch MSE=0.26761, elapsed=22s
+diagnosis uniform s0: AE epoch 60, last-batch MSE=0.23640, elapsed=26s
+diagnosis uniform s0: AE epoch 70, last-batch MSE=0.23786, elapsed=30s
+diagnosis uniform s0: AE epoch 80, last-batch MSE=0.25602, elapsed=35s
+diagnosis uniform s0: AE epoch 90, last-batch MSE=0.26756, elapsed=39s
+diagnosis uniform s0: AE epoch 100, last-batch MSE=0.22665, elapsed=43s
+diagnosis uniform s0: K-means initialized
+uniform_to_uniform_0: saved exact-start fork (14.7s)
+uniform_to_adaptive_0: saved exact-start fork (14.9s)
+uniform_to_adaptive_product_0: saved exact-start fork (14.9s)
+diagnosis adaptive s0: AE epoch 10, last-batch MSE=0.57981, elapsed=4s
+diagnosis adaptive s0: AE epoch 20, last-batch MSE=0.51303, elapsed=9s
+diagnosis adaptive s0: AE epoch 30, last-batch MSE=0.41442, elapsed=13s
+diagnosis adaptive s0: AE epoch 40, last-batch MSE=0.40101, elapsed=17s
+diagnosis adaptive s0: AE epoch 50, last-batch MSE=0.38643, elapsed=22s
+diagnosis adaptive s0: AE epoch 60, last-batch MSE=0.34613, elapsed=26s
+diagnosis adaptive s0: AE epoch 70, last-batch MSE=0.33959, elapsed=30s
+diagnosis adaptive s0: AE epoch 80, last-batch MSE=0.36462, elapsed=34s
+diagnosis adaptive s0: AE epoch 90, last-batch MSE=0.38729, elapsed=39s
+diagnosis adaptive s0: AE epoch 100, last-batch MSE=0.33031, elapsed=43s
+diagnosis adaptive s0: K-means initialized
+adaptive_to_uniform_0: saved exact-start fork (14.7s)
+adaptive_to_adaptive_0: saved exact-start fork (15.0s)
+adaptive_to_adaptive_product_0: saved exact-start fork (14.9s)
+diagnosis adaptive_product s0: AE epoch 10, last-batch MSE=0.83646, elapsed=4s
+diagnosis adaptive_product s0: AE epoch 20, last-batch MSE=0.70857, elapsed=9s
+diagnosis adaptive_product s0: AE epoch 30, last-batch MSE=0.61601, elapsed=13s
+diagnosis adaptive_product s0: AE epoch 40, last-batch MSE=0.60430, elapsed=17s
+diagnosis adaptive_product s0: AE epoch 50, last-batch MSE=0.53868, elapsed=22s
+diagnosis adaptive_product s0: AE epoch 60, last-batch MSE=0.51481, elapsed=26s
+diagnosis adaptive_product s0: AE epoch 70, last-batch MSE=0.48892, elapsed=30s
+diagnosis adaptive_product s0: AE epoch 80, last-batch MSE=0.52616, elapsed=34s
+diagnosis adaptive_product s0: AE epoch 90, last-batch MSE=0.53133, elapsed=39s
+diagnosis adaptive_product s0: AE epoch 100, last-batch MSE=0.47342, elapsed=43s
+diagnosis adaptive_product s0: K-means initialized
+adaptive_product_to_uniform_0: saved exact-start fork (14.7s)
+adaptive_product_to_adaptive_0: saved exact-start fork (14.8s)
+adaptive_product_to_adaptive_product_0: saved exact-start fork (14.9s)
+diagnosis adaptive s1: AE epoch 10, last-batch MSE=0.56324, elapsed=4s
+diagnosis adaptive s1: AE epoch 20, last-batch MSE=0.48956, elapsed=9s
+diagnosis adaptive s1: AE epoch 30, last-batch MSE=0.46865, elapsed=13s
+diagnosis adaptive s1: AE epoch 40, last-batch MSE=0.45689, elapsed=17s
+diagnosis adaptive s1: AE epoch 50, last-batch MSE=0.43114, elapsed=22s
+diagnosis adaptive s1: AE epoch 60, last-batch MSE=0.41407, elapsed=26s
+diagnosis adaptive s1: AE epoch 70, last-batch MSE=0.33887, elapsed=30s
+diagnosis adaptive s1: AE epoch 80, last-batch MSE=0.40574, elapsed=34s
+diagnosis adaptive s1: AE epoch 90, last-batch MSE=0.31588, elapsed=39s
+diagnosis adaptive s1: AE epoch 100, last-batch MSE=0.39088, elapsed=43s
+diagnosis adaptive s1: K-means initialized
+adaptive_to_adaptive_1: saved exact-start fork (14.8s)
+diagnosis adaptive_product s1: AE epoch 10, last-batch MSE=0.73202, elapsed=4s
+diagnosis adaptive_product s1: AE epoch 20, last-batch MSE=0.65056, elapsed=9s
+diagnosis adaptive_product s1: AE epoch 30, last-batch MSE=0.61505, elapsed=13s
+diagnosis adaptive_product s1: AE epoch 40, last-batch MSE=0.62570, elapsed=17s
+diagnosis adaptive_product s1: AE epoch 50, last-batch MSE=0.59144, elapsed=22s
+diagnosis adaptive_product s1: AE epoch 60, last-batch MSE=0.56455, elapsed=26s
+diagnosis adaptive_product s1: AE epoch 70, last-batch MSE=0.47345, elapsed=30s
+diagnosis adaptive_product s1: AE epoch 80, last-batch MSE=0.52382, elapsed=35s
+diagnosis adaptive_product s1: AE epoch 90, last-batch MSE=0.43400, elapsed=39s
+diagnosis adaptive_product s1: AE epoch 100, last-batch MSE=0.51687, elapsed=43s
+diagnosis adaptive_product s1: K-means initialized
+adaptive_product_to_adaptive_product_1: saved exact-start fork (14.7s)
+diagnosis adaptive s2: AE epoch 10, last-batch MSE=0.63183, elapsed=4s
+diagnosis adaptive s2: AE epoch 20, last-batch MSE=0.44617, elapsed=9s
+diagnosis adaptive s2: AE epoch 30, last-batch MSE=0.44207, elapsed=13s
+diagnosis adaptive s2: AE epoch 40, last-batch MSE=0.41181, elapsed=17s
+diagnosis adaptive s2: AE epoch 50, last-batch MSE=0.36595, elapsed=22s
+diagnosis adaptive s2: AE epoch 60, last-batch MSE=0.36958, elapsed=26s
+diagnosis adaptive s2: AE epoch 70, last-batch MSE=0.38706, elapsed=30s
+diagnosis adaptive s2: AE epoch 80, last-batch MSE=0.35602, elapsed=34s
+diagnosis adaptive s2: AE epoch 90, last-batch MSE=0.34511, elapsed=39s
+diagnosis adaptive s2: AE epoch 100, last-batch MSE=0.34924, elapsed=43s
+diagnosis adaptive s2: K-means initialized
+adaptive_to_adaptive_2: saved exact-start fork (14.8s)
+diagnosis adaptive_product s2: AE epoch 10, last-batch MSE=0.89149, elapsed=4s
+diagnosis adaptive_product s2: AE epoch 20, last-batch MSE=0.66467, elapsed=9s
+diagnosis adaptive_product s2: AE epoch 30, last-batch MSE=0.60029, elapsed=13s
+diagnosis adaptive_product s2: AE epoch 40, last-batch MSE=0.58519, elapsed=17s
+diagnosis adaptive_product s2: AE epoch 50, last-batch MSE=0.53035, elapsed=22s
+diagnosis adaptive_product s2: AE epoch 60, last-batch MSE=0.53094, elapsed=26s
+diagnosis adaptive_product s2: AE epoch 70, last-batch MSE=0.54803, elapsed=30s
+diagnosis adaptive_product s2: AE epoch 80, last-batch MSE=0.51914, elapsed=35s
+diagnosis adaptive_product s2: AE epoch 90, last-batch MSE=0.48175, elapsed=39s
+diagnosis adaptive_product s2: AE epoch 100, last-batch MSE=0.47879, elapsed=43s
+diagnosis adaptive_product s2: K-means initialized
+adaptive_product_to_adaptive_product_2: saved exact-start fork (14.8s)

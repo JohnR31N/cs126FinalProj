@@ -5,6 +5,12 @@ the matched ordinary IDEC control at 85.93%.** The Gaussian-only multiplier
 reached 90.79%. This seed does not support transferring the product's SVHN
 improvement to MNIST. All five prespecified arms are reported below.
 
+**Diagnostic follow-up:** [stage controls and two additional seeds](diagnosis/README.md)
+locate most of the seed-0 gap before IDEC refinement, while a post-hoc linear
+probe confirms that the product embedding still distinguishes 4 and 9. Across
+three fresh diagnostic seeds, G averaged 88.49% and G*S 84.78%; the product won
+one of three seeds. The original scores below are preserved.
+
 ## Same method, two datasets
 
 The [design](design.md) and training implementation were committed in `14964d2`

@@ -1,0 +1,6 @@
+{
+  "probes_replayed_from_saved_coefficients": 10,
+  "weight_summaries_checked": 5,
+  "reconstruction_cells_checked": 20,
+  "per_digit_rows_checked": 50
+}
