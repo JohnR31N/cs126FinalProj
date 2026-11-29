@@ -1,0 +1,63 @@
+{
+  "cache_key": "4f9e5e818f7f215fcc6a292a3a78435326054c1483d395aa5e2aa96b9ff6d8d8",
+  "compute_seconds": 0.36148590000811964,
+  "array_sha256": {
+    "single": "2779ac842294392c8722deb307604fff91f7b7594522b7554d29509d5ff78b17",
+    "mean": "43bad0eaebafcccc54206bf74c50107e5ede19291586bbd071121db22dbe3a5a",
+    "variance": "b15ab85c39454105ee50408c5b5fa3eff3fb4abecd6c1ffb77a9c9d680fd0d21",
+    "supported": "5994cd1cd92d013a9c63c2afd968c02f53c76d742cb68355501dfdf506d25a05",
+    "single_supported": "5994cd1cd92d013a9c63c2afd968c02f53c76d742cb68355501dfdf506d25a05"
+  },
+  "shape": [
+    12000,
+    784
+  ],
+  "supported_fraction": 1.0,
+  "variance_quantiles": [
+    0.0,
+    3.76615747654796e-06,
+    2.2707507014274597e-05,
+    0.00027108192443847656,
+    0.011555120497941967,
+    0.22062188386917114
+  ],
+  "weights": {
+    "single": {
+      "mean": 1.0,
+      "minimum": 0.5356764793395996,
+      "maximum": 3.418670177459717,
+      "rms_distance_from_uniform": 0.4748568534851074,
+      "sha256": "5b58470f1cd0094d1529bb7a902a07e5e9bcfefb0beaa17767ca55c767991019",
+      "mean_ink_weight": 1.5762684345245361,
+      "mean_symbol_weight": 1.7778067588806152
+    },
+    "mean": {
+      "mean": 1.0,
+      "minimum": 0.5381333827972412,
+      "maximum": 3.4155678749084473,
+      "rms_distance_from_uniform": 0.47081080079078674,
+      "sha256": "259d6c2a320140a91932c201d4ca0cbc25241e5b1cc4d2b3e4472568da5f17c1",
+      "mean_ink_weight": 1.5756484270095825,
+      "mean_symbol_weight": 1.773710012435913
+    },
+    "consensus": {
+      "mean": 1.0,
+      "minimum": 0.5416186451911926,
+      "maximum": 3.417325258255005,
+      "rms_distance_from_uniform": 0.4578588306903839,
+      "sha256": "65dec99b6bad91972ddbbb3de377a1bef5d76d354ede8a6e4035b1197eaf3279",
+      "mean_absolute_difference_from_mean_arm": 0.014167556539177895,
+      "mean_ink_weight": 1.568549633026123,
+      "mean_symbol_weight": 1.7273173332214355
+    },
+    "shuffled": {
+      "mean": 1.0,
+      "minimum": 0.5416186451911926,
+      "maximum": 3.417325258255005,
+      "rms_distance_from_uniform": 0.4578588306903839,
+      "sha256": "b3224ef7e3485d99feeea14bbee200609a57f17e09d42d7de665d0d9cfe84605",
+      "mean_ink_weight": 0.9997246861457825,
+      "mean_symbol_weight": 0.9999148845672607
+    }
+  }
+}

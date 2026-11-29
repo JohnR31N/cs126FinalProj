@@ -1,0 +1,8 @@
+{
+  "arm": "consensus",
+  "seed": 0,
+  "fit_seconds": 15.149225899993326,
+  "start_sha256": "a632d04f85dac84f86566d0093c0a377a5c8cea6029a60ae3a6d8085019acf22",
+  "predictions_sha256": "1308b3d87d5f93574b3de7c41fc92fdee0a11cdfd91a8990aed85edfb1dbfe2c",
+  "evaluation_sha256": "4ae760ecac59af48d5f1cd8e5b4bdc65bd79a8227d4e0255aca52b8b06fa44b3"
+}

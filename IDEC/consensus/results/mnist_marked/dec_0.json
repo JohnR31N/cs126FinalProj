@@ -1,0 +1,8 @@
+{
+  "arm": "dec",
+  "seed": 0,
+  "fit_seconds": 10.245753900002455,
+  "start_sha256": "a632d04f85dac84f86566d0093c0a377a5c8cea6029a60ae3a6d8085019acf22",
+  "predictions_sha256": "90d8db98f0fe44835c412ddfd259388591d1e9f66ba30e52eea50b4f92111822",
+  "evaluation_sha256": "4ae760ecac59af48d5f1cd8e5b4bdc65bd79a8227d4e0255aca52b8b06fa44b3"
+}

@@ -1,0 +1,55 @@
+{
+  "cache_key": "bd7368ce5457de0135d441238308010850d221c84fbe92f07404c183517e64a9",
+  "compute_seconds": 1.8775279999972554,
+  "array_sha256": {
+    "single": "39033cd6adf36ffadc7b28f020e7440ec49ca89329652f0486e1f520038f3a8c",
+    "mean": "c8dcd1ffca5470d3900267999fe7e5a787a7bf255bdfe8aa901145c2507e7bad",
+    "variance": "e077a408884ce1dcd37c34ffe2e52f4bf1b11908b5a263da29d4aa8763ffa559",
+    "supported": "3de7ec0ee93b90e4e285b21ee64776dfcfb9de8578de5eb6422c83727ccb22ac",
+    "single_supported": "3de7ec0ee93b90e4e285b21ee64776dfcfb9de8578de5eb6422c83727ccb22ac"
+  },
+  "shape": [
+    60000,
+    784
+  ],
+  "supported_fraction": 1.0,
+  "variance_quantiles": [
+    0.0,
+    2.711909814934188e-06,
+    1.2914604667457752e-05,
+    0.00011131167411804199,
+    0.003908723592758179,
+    0.22091194987297058
+  ],
+  "weights": {
+    "single": {
+      "mean": 1.0,
+      "minimum": 0.5614785552024841,
+      "maximum": 3.7056643962860107,
+      "rms_distance_from_uniform": 0.4817899465560913,
+      "sha256": "77d63f99d4308f7e88cd2e14b35ac241cd3593f076ac5da5917535968c032165"
+    },
+    "mean": {
+      "mean": 1.0,
+      "minimum": 0.559511661529541,
+      "maximum": 3.6898162364959717,
+      "rms_distance_from_uniform": 0.4800257682800293,
+      "sha256": "ed07666080ec30fa9a5fdd68dd1f8077e230fd205bcc4ea53268308c41cc5859"
+    },
+    "consensus": {
+      "mean": 1.0,
+      "minimum": 0.5644686222076416,
+      "maximum": 3.692329168319702,
+      "rms_distance_from_uniform": 0.47141268849372864,
+      "sha256": "892c36c071e891a99e8605ea85f82515cfdbf31d88525ccaba29b40b3c5d3227",
+      "mean_absolute_difference_from_mean_arm": 0.007531013339757919
+    },
+    "shuffled": {
+      "mean": 1.0,
+      "minimum": 0.5644686222076416,
+      "maximum": 3.692329168319702,
+      "rms_distance_from_uniform": 0.47141268849372864,
+      "sha256": "a7c4d543bfaebad10aa807f6de600b8944a0ffa1ac0f6b2b82dac92857ad98cb"
+    }
+  }
+}

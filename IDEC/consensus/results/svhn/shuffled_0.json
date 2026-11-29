@@ -1,0 +1,8 @@
+{
+  "arm": "shuffled",
+  "seed": 0,
+  "fit_seconds": 15.767378699994879,
+  "start_sha256": "12f5c3a8be332e034bb5944b285cac7c453d3c99bb1614c538d2b534095dcf72",
+  "predictions_sha256": "8e55e41ffa317d0b586e414dd1b423a7bad84b7e1790fac2072ab4ef54edcbea",
+  "evaluation_sha256": "886d71460c0b9d1cd353fb5adf0daee536aa987422d52ca2560d296ebb486fd0"
+}

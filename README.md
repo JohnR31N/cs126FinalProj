@@ -2,6 +2,12 @@
 
 **John Zhang and Ryan Jian · COSI 126A, Unsupervised Learning and Data Mining**
 
+**Current MNIST + SVHN exploration:** the [consensus-saliency seed-0 pilot](IDEC/consensus/)
+is complete, with matched initialization and controlled background diagnostics.
+It did not improve main ACC over IDEC. The earlier [SVHN adaptive Gaussian × saliency
+pilot](IDEC/svhn_gaussian/) remains available (21.90% ACC, one seed). The report,
+slides and release linked below describe the earlier five-seed Gaussian study.
+
 [Research report (PDF)](IDEC/report/report.pdf) · [Presentation slides (PDF)](IDEC/slides/slides.pdf) · [Five-seed data and tests](IDEC/digit_gaussian/) · [Download the project ZIP](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v3.0/IDEC_final.zip)
 
 IDEC rewards its decoder for reconstructing a background outline as well as a digit stroke. Our question is whether copying irrelevant background can hurt digit clustering, and whether giving more weight to handwriting reduces that cost. In a controlled MNIST diagnostic, the input digit and its two detached symbols stayed identical. Changing the reconstruction target from the marked image to the known clean digit raised accuracy from 65.40% to 71.44%. [Diagnostic design and results](IDEC/varied/)

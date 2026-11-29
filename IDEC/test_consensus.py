@@ -5,7 +5,7 @@ import pytest
 import torch
 
 from consensus_saliency import (SETTINGS, augmented_views, consensus_signal, consensus_statistics,
-                                maps_for_batch, normalize_saliency, reconstruction_weights)
+                                maps_for_batch, normalize_saliency, reconstruction_weights, spectral_map)
 from consensus_study import arm_weights
 from idec_final.model import Autoencoder
 from saliency_reweight_study import refine
@@ -76,6 +76,22 @@ def test_spatial_shuffle_preserves_each_images_exact_weight_histogram():
     assert not torch.equal(original, shuffled)
     torch.testing.assert_close(original.sort(1).values, shuffled.sort(1).values, atol=0, rtol=0)
     torch.testing.assert_close(shuffled, arm_weights("shuffled", maps), atol=0, rtol=0)
+
+
+def test_spectral_residual_normalization_matches_independent_numpy_oracle():
+    from scipy.ndimage import uniform_filter
+    pixels = np.random.default_rng(7).uniform(.1, .9, (2, 3, 12, 12)).astype(np.float32)
+    expected = []
+    for sample in pixels:
+        spectrum = np.fft.fft2(sample.astype(np.float64).mean(0))
+        amplitude = np.log(np.maximum(np.abs(spectrum), 1e-8))
+        residual = amplitude-uniform_filter(amplitude, size=3, mode="wrap")
+        response = np.fft.ifft2(np.exp(residual+1j*np.angle(spectrum)))
+        raw = uniform_filter(np.abs(response)**2, size=3, mode="mirror").reshape(-1)
+        expected.append(np.clip((raw-raw.min())/(np.quantile(raw, .99)-raw.min()), 0, 1))
+    actual, valid = spectral_map(torch.from_numpy(pixels))
+    assert valid.all()
+    np.testing.assert_allclose(actual.numpy(), expected, atol=3e-5, rtol=3e-5)
 
 
 def test_views_are_reproducible_nonmixing_and_keep_coordinate_grid():

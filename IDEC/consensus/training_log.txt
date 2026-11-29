@@ -1,0 +1,54 @@
+svhn: frozen maps computed in 6.6s; support=1.0000
+svhn: AE epoch 10, last-batch MSE=0.20146, elapsed=10s
+svhn: AE epoch 20, last-batch MSE=0.21164, elapsed=16s
+svhn: AE epoch 30, last-batch MSE=0.18838, elapsed=22s
+svhn: AE epoch 40, last-batch MSE=0.14987, elapsed=27s
+svhn: AE epoch 50, last-batch MSE=0.13559, elapsed=33s
+svhn: AE epoch 60, last-batch MSE=0.13627, elapsed=38s
+svhn: AE epoch 70, last-batch MSE=0.16355, elapsed=44s
+svhn: AE epoch 80, last-batch MSE=0.14105, elapsed=49s
+svhn: AE epoch 90, last-batch MSE=0.17046, elapsed=55s
+svhn: AE epoch 100, last-batch MSE=0.14286, elapsed=60s
+svhn: K-means initialized
+svhn: dec saved; refinement 13.0s
+svhn: idec saved; refinement 15.5s
+svhn: single saved; refinement 15.6s
+svhn: mean saved; refinement 15.7s
+svhn: consensus saved; refinement 16.0s
+svhn: shuffled saved; refinement 15.8s
+mnist: frozen maps computed in 1.9s; support=1.0000
+mnist: AE epoch 10, last-batch MSE=0.39393, elapsed=5s
+mnist: AE epoch 20, last-batch MSE=0.35885, elapsed=9s
+mnist: AE epoch 30, last-batch MSE=0.28615, elapsed=14s
+mnist: AE epoch 40, last-batch MSE=0.28540, elapsed=18s
+mnist: AE epoch 50, last-batch MSE=0.26761, elapsed=23s
+mnist: AE epoch 60, last-batch MSE=0.23640, elapsed=27s
+mnist: AE epoch 70, last-batch MSE=0.23786, elapsed=32s
+mnist: AE epoch 80, last-batch MSE=0.25602, elapsed=36s
+mnist: AE epoch 90, last-batch MSE=0.26756, elapsed=41s
+mnist: AE epoch 100, last-batch MSE=0.22665, elapsed=45s
+mnist: K-means initialized
+mnist: dec saved; refinement 10.8s
+mnist: idec saved; refinement 15.3s
+mnist: single saved; refinement 15.5s
+mnist: mean saved; refinement 15.5s
+mnist: consensus saved; refinement 15.5s
+mnist: shuffled saved; refinement 15.4s
+mnist_marked: frozen maps computed in 0.4s; support=1.0000
+mnist_marked: AE epoch 10, last-batch MSE=0.81655, elapsed=1s
+mnist_marked: AE epoch 20, last-batch MSE=0.70541, elapsed=2s
+mnist_marked: AE epoch 30, last-batch MSE=0.67047, elapsed=3s
+mnist_marked: AE epoch 40, last-batch MSE=0.63328, elapsed=4s
+mnist_marked: AE epoch 50, last-batch MSE=0.59882, elapsed=5s
+mnist_marked: AE epoch 60, last-batch MSE=0.59007, elapsed=5s
+mnist_marked: AE epoch 70, last-batch MSE=0.54828, elapsed=6s
+mnist_marked: AE epoch 80, last-batch MSE=0.56311, elapsed=7s
+mnist_marked: AE epoch 90, last-batch MSE=0.53585, elapsed=8s
+mnist_marked: AE epoch 100, last-batch MSE=0.51724, elapsed=9s
+mnist_marked: K-means initialized
+mnist_marked: dec saved; refinement 10.2s
+mnist_marked: idec saved; refinement 14.9s
+mnist_marked: single saved; refinement 15.0s
+mnist_marked: mean saved; refinement 15.1s
+mnist_marked: consensus saved; refinement 15.1s
+mnist_marked: shuffled saved; refinement 15.0s

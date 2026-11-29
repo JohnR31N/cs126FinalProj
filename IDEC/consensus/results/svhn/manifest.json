@@ -1,0 +1,125 @@
+{
+  "dataset": "svhn",
+  "primary_split": "test",
+  "arms": [
+    "dec",
+    "idec",
+    "single",
+    "mean",
+    "consensus",
+    "shuffled"
+  ],
+  "map_settings": {
+    "map_seed": 16126,
+    "shuffle_seed": 42126,
+    "batch_size": 512,
+    "families": [
+      "photometric",
+      "blur",
+      "noise"
+    ],
+    "views_per_family": 2,
+    "brightness": [
+      0.9,
+      1.1
+    ],
+    "contrast": [
+      0.9,
+      1.1
+    ],
+    "blur_sigma": [
+      0.4,
+      0.8
+    ],
+    "noise_std": [
+      0.01,
+      0.03
+    ],
+    "percentile": 0.99,
+    "beta": 20.0,
+    "rho": 0.25,
+    "min_observations": 4,
+    "min_families": 3
+  },
+  "data": {
+    "train_32x32.mat": {
+      "md5": "e26dedcc434d2e4c54c9b2d4a06d8373",
+      "sha256": "435e94d69a87fde4fd4d7f3dd208dfc32cb6ae8af2240d066de1df7508d083b8",
+      "url": "https://ufldl.stanford.edu/housenumbers/train_32x32.mat"
+    },
+    "test_32x32.mat": {
+      "md5": "eb5a983be6a315427106f1b164d9cef3",
+      "sha256": "cdce80dfb2a2c4c6160906d0bd7c68ec5a99d7ca4831afa54f09182025b6a75b",
+      "url": "https://ufldl.stanford.edu/housenumbers/test_32x32.mat"
+    }
+  },
+  "image_sha256": {
+    "train": "6efbf17ea780e1f7008a92d6100f7d1aae82dafc7dee6a0e488cc83c76b3d3a5",
+    "test": "4cdf251050d689f324c7b777c7ddacba2bd23d136a5a214193cbb22ada5c7789"
+  },
+  "weighting_stage": "clustering_only",
+  "shape": [
+    3,
+    32,
+    32
+  ],
+  "config": {
+    "seeds": [
+      0
+    ],
+    "strengths": [
+      0.0,
+      0.3,
+      0.8
+    ],
+    "methods": [
+      "idec",
+      "projected",
+      "cluster_only"
+    ],
+    "split_seed": 126,
+    "train_size": 73257,
+    "train_orientation_seed": 1701,
+    "test_orientation_seed": 1702,
+    "dims": [
+      3072,
+      500,
+      500,
+      2000,
+      10
+    ],
+    "clusters": 10,
+    "pretrain_epochs": 100,
+    "batch_size": 256,
+    "lr": 0.001,
+    "gamma": 0.1,
+    "target_interval": 140,
+    "updates": 5600,
+    "kmeans_restarts": 20
+  },
+  "source_sha256_lf": {
+    "consensus/design.md": "72161082f5673d4a77287e5c69febb8a89cd56b40ac3f0edcec458d1d50dbc5d",
+    "consensus_study.py": "0d5c64e63bc094fbde85020be9497764a78a118a0ffdc2ec3491696749af1b75",
+    "consensus_saliency.py": "fd5dcb570305fc23b2b55c4ef28e28a204c921b3d6d1bd113db84e54a73a0baf",
+    "protocol.json": "efc4df3e8be8228f317bfe788f5fc655fb26dd9487fce2d7a147280208ce62ad",
+    "idec_final/model.py": "1a7ac08dacba913ec2056a16fdc23b605310e39fc615daa06d76a5c77a38a20b",
+    "idec_final/data.py": "390bf8bbb4d20d0124378a84facb765807e6d028892b3e5321ab3bb4dcd6bba0",
+    "idec_final/utils.py": "6a6a2430e51723864c8f1820268da80ab0bd7d84bc89a8d536d2109eb3b7777e",
+    "idec_final/experiment.py": "619effc170e96a9335ff5dec15db841bb8dfd79f78e301b9fd2b95db9e43ef0c",
+    "saliency_screen_study.py": "cf65c1a40bff5091d7b8d5087aa89b21db9448daffabac970d8b811387c70468",
+    "saliency_reweight_study.py": "a06c7c285992450db67c7b0853b21399130a8f0c60e6fd0cb28c5b032fb57959",
+    "svhn_saliency_study.py": "8fb945fa6db4e3a5a0cef4ab326d1ed3844c859ff7927f6471d65b7dfdc8066a",
+    "dec_background_study.py": "910f45795dea24b7c314bc610dc04c44227805abb6afed8741dfa51adf42138c",
+    "geometry_study.py": "dd0c04eba9ec57d9faaf534ecefe095bb51a15d46c7b9f05b0eba6fe01d35ee1",
+    "varied_backgrounds.py": "dfc7b81555b9ab123c38d8cf8fa605704d0630680ae708da732242bef2d8a50b",
+    "varied_study.py": "625746a47fca4ec8a9a26e90611fdfd6fe4d9e7a468d8828ee75d234b902150c",
+    "clean_neighborhood_study.py": "09999584b503ec05b67cff9ff0dc71af6ea4fd0dc63be150668b2a5fcb3547fe",
+    "external_study.py": "521a1de519764d0143e238819e8e332ecf60029433ab2d8e75b955db6cc8df4e"
+  },
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 5080",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1"
+}

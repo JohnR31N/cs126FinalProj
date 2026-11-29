@@ -1,0 +1,13 @@
+{
+  "score_rows_checked": 42,
+  "probe_rows_checked": 48,
+  "numeric_oracle": "Independent NumPy contingency formulas and SciPy Hungarian assignment",
+  "svhn_replay": {
+    "start_sha256": "12f5c3a8be332e034bb5944b285cac7c453d3c99bb1614c538d2b534095dcf72",
+    "max_center_abs_difference": 0.0,
+    "train_prediction_disagreements": 0,
+    "train_max_embedding_abs_difference": 0.0,
+    "test_prediction_disagreements": 0,
+    "test_max_embedding_abs_difference": 0.0
+  }
+}

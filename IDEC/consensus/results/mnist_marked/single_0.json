@@ -1,0 +1,8 @@
+{
+  "arm": "single",
+  "seed": 0,
+  "fit_seconds": 15.027743600003305,
+  "start_sha256": "a632d04f85dac84f86566d0093c0a377a5c8cea6029a60ae3a6d8085019acf22",
+  "predictions_sha256": "34522a8a0a978a9e4cff50db392366e395a1d6fddb4c9f98c75d61ea75aa12b6",
+  "evaluation_sha256": "4ae760ecac59af48d5f1cd8e5b4bdc65bd79a8227d4e0255aca52b8b06fa44b3"
+}

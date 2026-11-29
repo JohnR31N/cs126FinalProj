@@ -1,0 +1,8 @@
+{
+  "arm": "idec",
+  "seed": 0,
+  "fit_seconds": 14.90760940000473,
+  "start_sha256": "a632d04f85dac84f86566d0093c0a377a5c8cea6029a60ae3a6d8085019acf22",
+  "predictions_sha256": "9dbe0505a9506b33b5a94d9105da68e331577cc51148857adb79e9104f0a1b44",
+  "evaluation_sha256": "4ae760ecac59af48d5f1cd8e5b4bdc65bd79a8227d4e0255aca52b8b06fa44b3"
+}
