@@ -1,0 +1,5 @@
+# Fixed-center simple Gaussian at student seed 0
+
+After the adaptive Gaussian-only students were fitted, the follow-up requested the simple Gaussian specifically. Run one fixed-center student at seed 0 on each of the five external datasets and use the exact archived train/test IDs, edits and scoring conventions. Reuse the existing uniform, adaptive Gaussian-only and adaptive Gaussian × saliency seed-0 students.
+
+During pretraining every image gets the same normalized circular Gaussian centered at pixel (13.5, 13.5) with a width of seven pixels. No teacher, saliency map or estimated image center enters this student. The fine-tuning objective is ordinary IDEC. The primary effect of the simple prior is fixed Gaussian minus ordinary IDEC on all original test images. Report adaptive Gaussian alone minus fixed Gaussian to isolate moving the center, and adaptive Gaussian × saliency minus adaptive Gaussian alone to isolate adding saliency at that center. Score all held-out paired edits under the same frozen training-derived class mapping. No seed averaging or selection is involved.
