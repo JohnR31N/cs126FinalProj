@@ -1,0 +1,10 @@
+{
+  "saliency_sha256": "678059b85221dfffdc952c8b44b38e1b51d98a5f321ce0859bbae4d255deddfe",
+  "shape": [
+    73257,
+    1024
+  ],
+  "dtype": "float32",
+  "evaluation_sha256": "886d71460c0b9d1cd353fb5adf0daee536aa987422d52ca2560d296ebb486fd0",
+  "donor_seed": 42126
+}

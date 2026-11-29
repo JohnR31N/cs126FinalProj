@@ -1,0 +1,38 @@
+Full official split loaded; RGB saliency frozen; student seed 0.
+uniform: AE epoch 10, last-batch MSE=0.20146, elapsed=7s
+uniform: AE epoch 20, last-batch MSE=0.21164, elapsed=13s
+uniform: AE epoch 30, last-batch MSE=0.18838, elapsed=19s
+uniform: AE epoch 40, last-batch MSE=0.14987, elapsed=24s
+uniform: AE epoch 50, last-batch MSE=0.13559, elapsed=30s
+uniform: AE epoch 60, last-batch MSE=0.13627, elapsed=36s
+uniform: AE epoch 70, last-batch MSE=0.16355, elapsed=42s
+uniform: AE epoch 80, last-batch MSE=0.14105, elapsed=47s
+uniform: AE epoch 90, last-batch MSE=0.17046, elapsed=53s
+uniform: AE epoch 100, last-batch MSE=0.14286, elapsed=59s
+uniform: K-means initialized
+uniform: final cluster assignments saved
+saliency: AE epoch 10, last-batch MSE=0.21724, elapsed=6s
+saliency: AE epoch 20, last-batch MSE=0.22304, elapsed=11s
+saliency: AE epoch 30, last-batch MSE=0.20996, elapsed=17s
+saliency: AE epoch 40, last-batch MSE=0.16909, elapsed=23s
+saliency: AE epoch 50, last-batch MSE=0.14951, elapsed=28s
+saliency: AE epoch 60, last-batch MSE=0.13685, elapsed=34s
+saliency: AE epoch 70, last-batch MSE=0.18014, elapsed=40s
+saliency: AE epoch 80, last-batch MSE=0.15109, elapsed=45s
+saliency: AE epoch 90, last-batch MSE=0.18726, elapsed=51s
+saliency: AE epoch 100, last-batch MSE=0.15858, elapsed=57s
+saliency: K-means initialized
+saliency_pretrain: final cluster assignments saved
+saliency_both: final cluster assignments saved
+shuffled: AE epoch 10, last-batch MSE=0.27340, elapsed=6s
+shuffled: AE epoch 20, last-batch MSE=0.27449, elapsed=11s
+shuffled: AE epoch 30, last-batch MSE=0.26050, elapsed=17s
+shuffled: AE epoch 40, last-batch MSE=0.23267, elapsed=23s
+shuffled: AE epoch 50, last-batch MSE=0.19571, elapsed=29s
+shuffled: AE epoch 60, last-batch MSE=0.19514, elapsed=34s
+shuffled: AE epoch 70, last-batch MSE=0.22924, elapsed=40s
+shuffled: AE epoch 80, last-batch MSE=0.20473, elapsed=46s
+shuffled: AE epoch 90, last-batch MSE=0.25900, elapsed=51s
+shuffled: AE epoch 100, last-batch MSE=0.24693, elapsed=57s
+shuffled: K-means initialized
+shuffled_both: final cluster assignments saved

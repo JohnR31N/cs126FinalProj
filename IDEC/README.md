@@ -12,6 +12,8 @@ The final method uses a circular Gaussian centered on the estimated handwriting 
 
 The subsequent [saliency-only weighting study](saliency_reweight/README.md) tests the prior that highlighted image regions deserve more reconstruction weight. The separate [neighborhood-target study](neighborhood_structure/README.md) tests reconstruction of sample relationships. Both are exploratory follow-ups to the published Gaussian report.
 
+The [SVHN seed-0 pilot](svhn_saliency/README.md) tests saliency-only reconstruction on the full official 32x32 RGB street-number split. Frequency-tuned contrast weighting underperformed ordinary IDEC (17.33% versus 19.54% ACC when applied in both phases); aligned maps nevertheless outperformed shuffled maps (11.57%). All four arms, maps, predictions and reproduction commands are saved. This is a one-seed negative result, not a replacement for the final method.
+
 ## Earlier experiments
 
 These studies document the original replication, the background diagnostic and candidate alternatives considered during the project.
