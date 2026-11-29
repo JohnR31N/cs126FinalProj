@@ -1,5 +1,6 @@
-"""Fit adaptive Gaussian reconstruction with image-specific cluster saliency on clean MNIST."""
+"""Fit the final adaptive Gaussian digit model. Explicit --shape runs reproduce the historical saliency study."""
 import argparse
+import sys
 from pathlib import Path
 
 import torch
@@ -19,6 +20,7 @@ from varied_study import pretrain
 
 
 def train_student(images, cfg, seed, shape="circle"):
+    """Historical saliency-weighted student used by full_gaussian_study."""
     teacher, initial_centers = pretrain(images, images, "none", cfg, 126)
     teacher.eval()
     saliency = torch.from_numpy(cluster_saliency(teacher.encoder, initial_centers, images)).to(images.device)
@@ -54,7 +56,7 @@ def run(output, seed, device, shape="circle"):
     print(metrics_path.read_text())
 
 
-if __name__ == "__main__":
+def legacy_main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, choices=range(5), default=0)
     parser.add_argument("--shape", choices=("circle", "ellipse"), default="circle")
@@ -63,3 +65,11 @@ if __name__ == "__main__":
     args = parser.parse_args()
     with threadpool_limits(4):
         run(args.output, args.seed, torch.device(args.device), args.shape)
+
+
+if __name__ == "__main__":
+    if any(option == "--shape" or option.startswith("--shape=") for option in sys.argv[1:]):
+        legacy_main()
+    else:
+        from fit_digit_gaussian import main
+        main()

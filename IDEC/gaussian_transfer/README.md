@@ -1,4 +1,6 @@
-# The final Gaussian weighting on five external datasets
+# Earlier Gaussian × saliency study on five external datasets
+
+The current five-seed ablation on MNIST and USPS compares adaptive and fixed Gaussians without saliency. The tables below preserve the earlier transfer experiments. [Current five-seed experiment](../digit_gaussian/README.md)
 
 We fitted ordinary IDEC and adaptive Gaussian × image-aligned cluster saliency on USPS, Kuzushiji-MNIST, Fashion-MNIST, CIFAR-10 and Caltech-UCSD Birds-200-2011. The study tests whether the rule selected on MNIST helps cluster other data when trained from scratch. The [design recorded before fitting](design.md) specifies the outcomes, edits and five paired student seeds.
 
@@ -47,7 +49,7 @@ For USPS, Kuzushiji-MNIST and Fashion-MNIST, the generator uses every test image
 
 On CUB, ordinary and weighted IDEC used an average of 183.2 and 186.6 of the 200 clusters. Their adjusted Rand indices were 0.0026 and 0.0028. The students split the photos into many groups, but these groupings barely tracked bird species. Dimming the exterior changed 92.41% and 89.48% of cluster assignments, respectively. Conclusions about full-resolution color photographs would require a different experiment.
 
-These five-seed fits assess the complete Gaussian × saliency rule. A [follow-up at seed 0](without_saliency/README.md) compares ordinary IDEC, a simple fixed Gaussian, an adaptive Gaussian alone and the adaptive Gaussian × saliency model. Both Gaussian-only variants scored above the combined model on all five original test sets at this seed. The fixed Gaussian beat ordinary IDEC on three. The component effects across different initializations remain open. The [MNIST component ablation](../final/README.md) includes fixed, adaptive, saliency-only and shuffled-saliency controls.
+These five-seed fits assess the complete Gaussian × saliency rule. A [follow-up at seed 0](without_saliency/README.md) compares ordinary IDEC, a simple fixed Gaussian, an adaptive Gaussian alone and the adaptive Gaussian × saliency model. Both Gaussian-only variants scored above the combined model on all five original test sets at this seed. The fixed Gaussian beat ordinary IDEC on three. The later digit study adds the remaining four USPS Gaussian-only seeds. The earlier MNIST component ablation includes fixed, adaptive, saliency-only and shuffled-saliency controls. [Earlier MNIST component ablation](https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.3.1/IDEC/final)
 
 ## Reproduce
 

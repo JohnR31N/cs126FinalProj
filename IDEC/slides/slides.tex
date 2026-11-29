@@ -16,7 +16,7 @@
 \vfill
 {\small\color{rust}Unsupervised Learning and Data Mining}\par\vspace{5mm}
 {\fontsize{29}{33}\selectfont\bfseries Adaptive Gaussian reconstruction for IDEC}\par\vspace{3mm}
-{\Large An image-specific center and cluster saliency for digit clustering}\par\vspace{8mm}
+{\Large Five-seed Gaussian ablation on MNIST and USPS}\par\vspace{8mm}
 {\normalsize\bfseries John Zhang and Ryan Jian}
 \vfill
 \end{frame}
@@ -48,7 +48,7 @@ IDEC penalizes a missed background edge as much as an equally large error on a d
 \key{Our philosophy}\par
 Keep what makes a digit recognizable. The model can afford to forget the shape beside it.\par\medskip
 \key{Our solution}\par
-Weight reconstruction with an adaptive Gaussian prior multiplied by each image's cluster saliency.
+Weight pretraining reconstruction with a Gaussian centered on each image's estimated handwriting location.
 \end{columns}
 \notefoot{\textbf{Our research question.} We study the cost of copying irrelevant background and test whether emphasizing digit features reduces that cost.}
 \end{frame}
@@ -75,138 +75,92 @@ Changing only the target gains \key{6.04 points}, positive in all five seeds.
 \notefoot{Values are accuracy (\%). The right panel is a separate experiment. Its clean target is available from the generator.}
 \end{frame}
 
-\begin{frame}{How we estimate which pixels matter}
-Handwriting usually lies near the center of an MNIST image. Within that region, some strokes help distinguish the model's candidate groups. Both clues are available without labels.\par\medskip
-\begin{columns}[T,onlytextwidth]
-\column{.48\textwidth}
-\key{Adaptive Gaussian prior}\par\smallskip
-Estimate the center separately for each image. Give more weight to pixels near that point, using a circular Gaussian with a width of seven pixels.
-\column{.47\textwidth}
-\key{Cluster saliency}\par\smallskip
-Give extra weight to pixels that influence the teacher's choice between its two closest clusters.
+\begin{frame}{A fixed Gaussian and an image-specific center}
+\begin{columns}[c,onlytextwidth]
+\column{.55\textwidth}\includegraphics[width=\linewidth]{../digit_gaussian/weights.png}
+\column{.42\textwidth}\small
+\key{Simple Gaussian}\par Every image uses the midpoint and a width of seven pixels.\par\medskip
+\key{Adaptive Gaussian}\par Estimate the intensity centroid under the midpoint Gaussian. Move the same window to that center.\par\medskip
+Normalize each mask to mean one. Use it only for autoencoder pretraining.
 \end{columns}
-\medskip
-\[
- w_x(p)\ \propto\ G(p;c_x)\,[0.5+S_x(p)] \qquad
- L_{\rm pre}=\mathrm{mean}_p\big[w_x(p)(x_p-\hat x_p)^2\big]
-\]
-Normalize weights to mean one per image. Apply them in pretraining, then fine-tune with ordinary IDEC.
+\notefoot{The first clean training digit in each dataset is shown. Crosses indicate centers. White contours mark an intensity level for display.}
 \end{frame}
 
-\begin{frame}{What the student is rewarded for reconstructing}
-\centering\includegraphics[height=.59\paperheight]{../final/weights.png}\par
-\small Same handwriting, two training domains. Marked-fit weights average \key{2.62 on digit ink} and \key{0.91 on the symbols}. Uniform loss gives both a weight of one.
+\begin{frame}{The same digits before and after adding background}
+\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Dataset & Clean training & Original test & Marked test pairs\\\midrule
+MNIST &12,000&10,000&10,000\\
+USPS &7,291&2,007&1,596\\\bottomrule
+\end{tabular}\par\bigskip
+For each dataset, train \key{ordinary IDEC, fixed Gaussian and adaptive Gaussian} with the same five seeds, 0--4. All arms use 100 pretraining epochs and 5,600 ordinary IDEC updates.\par\medskip
+After fitting, training labels set each student's cluster-to-digit mapping. Freeze it on the original and marked test images.
+\notefoot{Two detached symbols must fit without touching any original ink or its one-pixel guard. The USPS background penalty uses only the 1,596 eligible images in both views.}
 \end{frame}
 
-\begin{frame}{The main test introduces symbols after training}
-\begin{enumerate}
-\item Fit the teacher and student on \key{12,000 clean, unlabeled digits}. All methods use the same split and five student seeds.
-\item Freeze the student. Score the \key{same 10,000 held-out digits} first clean, then with two background symbols.
-\item Compare uniform loss, each component alone and their products. Shuffle saliency maps to test whether matching the map to its own image matters.
-\end{enumerate}
-\vfill
-{\small Digit labels are used after training to score clusters. A separate marked-training experiment measures performance when symbols are present during fitting.}
-\end{frame}
-
-\begin{frame}{The combined weights gain 6.98 points over IDEC}
-\centering\small
-\input{../final/ablation.tex}\par\medskip
+\begin{frame}{Five-seed results on MNIST and USPS}
+\centering\small\setlength{\tabcolsep}{4pt}
+\input{../digit_gaussian/main_table.tex}\par\bigskip
 \raggedright
-\key{Primary endpoint}\quad After clean training, the final model reaches 71.59\% on marked digits, up from 64.62\% in ordinary IDEC. Every paired seed improves.
-\notefoot{Table entries are five-seed mean digit ACC (\%). DEC reached 75.62\% on the same marked test. On all 70,000 clean digits, a separate seed-0 comparison from fresh weights gave 87.68\% for ordinary IDEC and 87.36\% for our method.}
+On marked MNIST, the adaptive Gaussian gained \key{5.67 points} over ordinary IDEC and 1.36 over fixed. On marked USPS, it gained \key{1.03 points} over ordinary and averaged 0.38 below fixed.
+\notefoot{Held-out clustering accuracy (\%), mean $\pm$ sample SD across five seeds. All models train on clean inputs. Fixed is the simple Gaussian ablation.}
 \end{frame}
 
-\begin{frame}{How much does an image-specific center add?}
-\centering\includegraphics[height=.52\paperheight]{../final/paired.png}\par
+\begin{frame}{How much does moving the center add?}
+\centering\includegraphics[width=.81\linewidth]{../digit_gaussian/paired.png}\par\smallskip
 \raggedright\small
-Estimating a separate Gaussian center adds \key{0.09 points} over using the image midpoint with the same saliency (two of five seeds improve). With the same adaptive center, aligning saliency to the image gains \key{3.12 points} over shuffling it (four of five improve).
+Adaptive minus fixed on marked images was \key{$+1.36$ pp} on MNIST (95\% CI $-2.74$ to $+5.46$) and \key{$-0.38$ pp} on USPS ($-3.84$ to $+3.09$).
+\notefoot{Each dot is one within-seed accuracy difference. Intervals are pointwise paired $t$ intervals with four degrees of freedom.}
 \end{frame}
 
-\begin{frame}{The code still distinguishes brighter symbols}
-\begin{columns}[c,onlytextwidth]
-\column{.52\textwidth}
-\includegraphics[width=\linewidth]{../background_probe/pairs.png}\par\smallskip
-{\scriptsize Same digit, same symbols and sites. Only the symbols' brightness changes.}
-\column{.45\textwidth}
-\small
-\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrr@{}}\toprule & Ordinary & Adaptive\\\midrule
-Read brighter view &91.93\% &93.35\%\\
-Change cluster &4.16\% &3.19\%\\
-Digit ACC &64.12\% &70.54\%\\\bottomrule\end{tabular}
-\end{columns}\par\bigskip
-After marked training, brightness remains readable from paired codes. It changes the digit cluster less often in all five seeds. After clean training, cluster flips also fall, from 11.32\% to 7.60\%.
-\notefoot{The table uses marked training. The linear readout was fitted on 4,000 separate digits and scored on 4,000 unseen pairs. Chance is 50\%.}
+\begin{frame}{Paired tests on marked images}
+\centering\small\setlength{\tabcolsep}{3.4pt}
+\input{../digit_gaussian/marked_tests.tex}\par\medskip
+\raggedright\small
+The five seed-level differences give four degrees of freedom. All six marked-ACC intervals span zero. None of the 18 comparisons reached the Holm-adjusted 0.05 threshold.
+\notefoot{Two-sided tests. $\Delta$ is first minus second in percentage points. Holm covers three contrasts, three endpoints and two datasets. The confidence intervals are pointwise.}
 \end{frame}
 
-\begin{frame}{Does following the handwriting's shape help?}
-\begin{columns}[c,onlytextwidth]
-\column{.54\textwidth}
-\includegraphics[width=\linewidth]{../gaussian_shape/weights.png}\par
-{\scriptsize White contours show the spatial prior. Colors include the same saliency in each weighted panel.}
-\column{.42\textwidth}
-\key{New marked holdout}\par\smallskip
-10,000 digits held apart from fitting and the official test.\par\medskip
-\small
-\begin{tabular}{lr}\toprule Gaussian & ACC\\\midrule
-Adaptive circle &70.65\%\\
-Aligned ellipse &70.98\%\\
-Rotated ellipse &69.09\%\\\bottomrule\end{tabular}
-\end{columns}\par\medskip
-\small The ellipse reduced background-induced assignment changes in all five seeds. Its accuracy gain averaged \key{0.33 points} and occurred in three seeds. We retain the adaptive circle.
-\end{frame}
-
-
-\begin{frame}{The same weighting rule on five new datasets}
-\centering\small
-\input{../gaussian_transfer/clean_table.tex}\par\medskip
+\begin{frame}{How much accuracy do the symbols cost?}
+\centering\small\setlength{\tabcolsep}{4pt}
+\input{../digit_gaussian/loss_table.tex}\par\bigskip
 \raggedright
-The largest gain was on Japanese characters (\key{+2.51 points}, three of five seeds). On clothing, every seed favored ordinary IDEC. The Gaussian width and saliency formula were fixed across datasets.\par\smallskip
-\notefoot{Ordinary and Adaptive are mean clustering ACC (\%). $\Delta$ is Adaptive minus Ordinary in percentage points. Paired SD describes the five seed differences. CIFAR-10 and CUB-200 use full-frame $28\times28$ grayscale input.}
+Adaptive weighting reduced the mean penalty relative to ordinary IDEC by \key{2.70 pp on MNIST} and \key{1.38 pp on USPS}. The respective raw paired $p$-values were 0.0350 and 0.0443. After Holm adjustment they were 0.5949 and 0.7086.
+\notefoot{Original minus marked ACC on identical eligible images, mean $\pm$ seed SD in percentage points. Lower loss means that the background edit costs less accuracy.}
 \end{frame}
 
-\begin{frame}{Changing only the test background}
-\centering\small
-\input{../gaussian_transfer/background_table.tex}\par\medskip
-\raggedright
-Adding symbols costs fewer points on Fashion-MNIST with weighting. Yet accuracy on the same marked clothing falls from \key{56.28\% to 51.81\%}. The two metrics answer different questions.
-\notefoot{The first three datasets receive detached symbols. CUB uses a half-brightness background outside the guarded bird box. ACC loss is original minus edited accuracy. Cluster changes count any switch in cluster ID.}
-\end{frame}
-
-\begin{frame}{What the experiment establishes}
-\key{Drawback}\par
-On identical marked inputs, a decoder trained to recover only the digit yields better clusters. The reconstruction target contributes to the performance loss.\par\medskip
-\key{Solution}\par
-Adaptive Gaussian $\times$ image-specific saliency narrows the clean-trained model's accuracy loss from \textbf{8.62 to 4.50 points} when marks appear.\par\medskip
-\key{Boundary}\par
-On marked MNIST a fixed center with the same saliency comes within 0.09 points, and brightness remains readable in the code. Across five new datasets, only Kuzushiji-MNIST gains mean accuracy on the original images.
-\notefoot{\href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v2.3.1}{Public code, per-image assignments, report and reproduction commands}}
+\begin{frame}{What the two digit datasets establish}
+\key{Drawback}\par Removing the reward for copying detached symbols improved digit accuracy on identical marked inputs.\par\medskip
+\key{Final method}\par A Gaussian center estimated from the image gives higher mean marked accuracy than ordinary IDEC on both datasets.\par\medskip
+\key{Ablation}\par The fixed center approaches the adaptive mean on MNIST and exceeds it on USPS. Five paired seeds leave the extra benefit of moving the center uncertain.
+\notefoot{The analysis uses fixed datasets and background edits. Method selection followed earlier experiments. \href{https://github.com/JohnR31N/cs126FinalProj/tree/idec-final-v3.0/IDEC/digit_gaussian}{Public data, code and all paired differences.}}
 \end{frame}
 
 \appendix
-\begin{frame}{The two objectives that train the student}
+\begin{frame}{The adaptive Gaussian training rule}
 \small
-\key{1. Weight reconstruction during pretraining}\par
-Image $i$ sets the Gaussian center $c_i$. The frozen teacher gives its saliency $S_i(p)$ at pixel $p$.
+For image $x_i$, let $c_0=(13.5,13.5)$ and $G(p;c)=\exp[-\|p-c\|^2/(2\cdot7^2)]$.
 \[
- u_i(p)=e^{-\|p-c_i\|^2/(2\cdot7^2)}[0.5+S_i(p)],\qquad
- w_i(p)=\frac{u_i(p)}{\mathrm{mean}_{r}\,u_i(r)} .
+c_i=\frac{\sum_p p\,x_i(p)G(p;c_0)}{\sum_p x_i(p)G(p;c_0)},\qquad
+w_i(p)=\frac{G(p;c_i)}{D^{-1}\sum_rG(r;c_i)} .
 \]
+A blank image uses $c_0$. Pretrain the student on
 \[
- \mathcal L_{\rm pre}=\frac{1}{ND}\sum_{i,p}w_i(p)\big(\hat x_i(p)-x_i(p)\big)^2 .
+\mathcal L_{\rm pre}=\frac1{ND}\sum_{i,p}w_i(p)[\hat x_i(p)-x_i(p)]^2 .
 \]
-\key{2. Fine-tune the encoder, decoder and cluster centers}\par
-After K-means on the student codes, use ordinary IDEC. Refresh its sharpened target $P$ every 140 updates.
-\[
- \mathcal L_{\rm joint}=\frac{1}{ND}\sum_i\|\hat x_i-x_i\|^2
-       +\frac{0.1}{N}\sum_{i,k}p_{ik}\log\frac{p_{ik}}{q_{ik}} .
-\]
-\notefoot{$N$ training images, $D=784$ pixels. $q_{ik}$ is the student's soft cluster assignment. At inference, assign the student code to its nearest center.}
+Initialize centers by K-means on the codes. Fine-tune with ordinary uniform pixel MSE plus $0.1\,\mathrm{KL}(P\|Q)$. At inference use the nearest center of the encoded input.
+\notefoot{The fixed Gaussian substitutes $c_0$ for every $c_i$. Ordinary IDEC uses $w_i(p)=1$.}
 \end{frame}
-\begin{frame}{What does a simple fixed Gaussian achieve at seed 0?}
-\centering\small
-\setlength{\tabcolsep}{4pt}\input{../gaussian_transfer/without_saliency/original.tex}\par\medskip
-\raggedright
-The fixed prior beat ordinary IDEC on \key{three of five} original test sets. It scored above the full adaptive product on all five at this seed. Fixed and Adaptive use $\sigma=7$ with no saliency teacher.
-\notefoot{Original official test clustering ACC (\%). S denotes aligned cluster saliency. The final column compares the simple Gaussian with ordinary IDEC in percentage points. All four columns use student seed 0.}
+
+\begin{frame}{Paired tests on original images}
+\centering\small\setlength{\tabcolsep}{3.4pt}
+\input{../digit_gaussian/clean_tests.tex}
+\notefoot{Original official test ACC. Positive $\Delta$ favors the first method. Two-sided paired $t$-tests, $df=4$. Holm adjustment is over all 18 tests.}
+\end{frame}
+
+\begin{frame}{Paired tests on reduction in background penalty}
+\centering\small\setlength{\tabcolsep}{3.4pt}
+\input{../digit_gaussian/loss_reduction_tests.tex}
+\notefoot{Positive $\Delta$ means the first method loses fewer accuracy points after marking the same images. Two-sided paired $t$-tests, $df=4$. Holm adjustment covers all 18 tests.}
 \end{frame}
 \end{document}

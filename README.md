@@ -1,60 +1,30 @@
 # Adaptive Gaussian reconstruction for IDEC
 
-**John Zhang and Ryan Jian · COSI 126A final project**
+**John Zhang and Ryan Jian · COSI 126A, Unsupervised Learning and Data Mining**
 
-**The challenge we identify in IDEC.** A pixel error on the outline of a background shape carries the same penalty as an equally large error on a digit stroke. IDEC's encoder can therefore learn to remember details unrelated to digit identity, which can hurt clustering.
+[Research report (PDF)](IDEC/report/report.pdf) · [Presentation slides (PDF)](IDEC/slides/slides.pdf) · [Five-seed data and tests](IDEC/digit_gaussian/) · [Download the project ZIP](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v3.0/IDEC_final.zip)
 
-**Our philosophy.** Keep what makes a digit recognizable. A seven with a triangle beside it is still a seven. The model can afford to forget exactly what that triangle looks like.
+IDEC rewards its decoder for reconstructing a background outline as well as a digit stroke. Our question is whether copying irrelevant background can hurt digit clustering, and whether giving more weight to handwriting reduces that cost. In a controlled MNIST diagnostic, the input digit and its two detached symbols stayed identical. Changing the reconstruction target from the marked image to the known clean digit raised accuracy from 65.40% to 71.44%. [Diagnostic design and results](IDEC/varied/)
 
-**Our solution.** We use two clues available without digit labels or a foreground mask. Handwriting in MNIST usually lies near the center, so an **adaptive Gaussian prior** gives more weight near an estimated center for each image. **Cluster saliency** gives extra weight to pixels that help distinguish the image's two closest candidate clusters. We multiply these signals to weight reconstruction errors during autoencoder pretraining, then fine-tune with ordinary IDEC. The main model learns from clean digits alone.
+Our method gives greater weight to the area likely to contain the handwriting. For each clean training image, it estimates the intensity centroid under a midpoint Gaussian. A circular Gaussian centered there weights the reconstruction error during autoencoder pretraining. The simple Gaussian ablation uses the same seven-pixel width and keeps the center fixed. All three arms use ordinary IDEC fine-tuning. The final model uses no saliency map, digit mask or clean-background target. [Equations in Appendix A](IDEC/report/report.pdf#page=6) · [Training implementation](IDEC/fit_digit_gaussian.py)
 
-[Research report (PDF)](IDEC/report/report.pdf) · [Mathematical specification, Appendix A](IDEC/report/report.pdf#page=8) · [Presentation (PDF)](IDEC/slides/slides.pdf) · [Complete project ZIP](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v2.3.1/IDEC_final.zip) · [Reproduction commands and sources](IDEC/final/README.md)
+## Held-out clustering accuracy
 
-## Evidence for the drawback
+Values are percentages, mean ± sample standard deviation across five matched student seeds (0–4). Every model trained on clean digits. The primary background test added two geometric symbols without touching the handwriting.
 
-On matching clean and marked domains, DEC fell from 77.63% to 70.86% and IDEC from 73.23% to 65.14%. Adding two detached geometric symbols made clustering harder for both methods. In a separate experiment we kept every marked input identical and changed the decoder target. When the target omitted the symbols, digit accuracy rose from **65.40% to 71.44%**, with a gain in all five seeds. That intervention isolates a cost of rewarding background reconstruction. The clean target is available only for this diagnostic. [Target intervention and per-seed effects](IDEC/varied/results/paired.json) · [Matched DEC and IDEC results](IDEC/dec_background/results/summary.csv)
+| Dataset | Test images | Ordinary IDEC | Fixed Gaussian | Adaptive Gaussian |
+|---|---|---:|---:|---:|
+| MNIST | Original (10,000) | 73.23 ± 3.53 | 74.07 ± 2.80 | **76.20 ± 1.36** |
+| MNIST | With symbols (10,000) | 64.62 ± 4.52 | 68.92 ± 2.62 | **70.28 ± 1.47** |
+| USPS | Original (2,007) | **69.95 ± 1.01** | 69.85 ± 0.91 | 69.25 ± 0.61 |
+| USPS | With symbols (1,596) | 66.64 ± 0.83 | **68.05 ± 3.23** | 67.67 ± 1.09 |
 
-## Final ablation
+Moving the center improved mean marked-image accuracy over the fixed Gaussian by 1.36 percentage points on MNIST (95% CI −2.74 to +5.46, raw paired *p* = 0.4087). On USPS the change was −0.38 points (−3.84 to +3.09, *p* = 0.7783). Both Gaussian variants had higher mean marked accuracy than ordinary IDEC on both datasets. None of the 18 two-sided paired tests reached 0.05 after Holm correction. The extra benefit of recentering remains uncertain. [Per-seed counts](IDEC/digit_gaussian/per_seed.csv) · [All contrasts, intervals and p-values](IDEC/digit_gaussian/paired_tests.csv)
 
-The primary evaluation fits on 12,000 clean MNIST digits and adds symbols only at test time. The digit identity and every original stroke pixel stay fixed. Scores are mean clustering accuracy on 10,000 held-out digits across five paired student seeds.
+## Original paper and our experiment
 
-| Pretraining weights | Clean fit / clean test | Clean fit / marked test | Marked fit / marked test |
-|---|---:|---:|---:|
-| Ordinary IDEC | 73.23% | 64.62% | 65.14% |
-| Fixed Gaussian | 74.07% | 68.92% | 68.80% |
-| Saliency only | 71.83% | 64.33% | 67.51% |
-| Adaptive Gaussian | 76.20% | 70.28% | 69.71% |
-| Fixed Gaussian × aligned saliency | 75.95% | 71.51% | 70.52% |
-| Adaptive Gaussian × shuffled saliency | 73.80% | 68.47% | 68.63% |
-| **Adaptive Gaussian × aligned saliency** | **76.10%** | **71.59%** | **71.06%** |
+Guo et al. evaluated the MNIST and USPS digit datasets and the REUTERS-10K news corpus. The published IDEC result on MNIST used all 70,000 images for both fitting and scoring. We reproduced **88.10%** with the authors’ pretrained weights, versus **88.06%** reported in the paper. The table above measures generalization to held-out digits after fresh training on 12,000 MNIST or 7,291 USPS images. Labels determine the cluster-to-digit mapping only after training. [Original paper](https://www.ijcai.org/proceedings/2017/0243.pdf) · [Reproduction record](IDEC/reference/result.json)
 
-On the primary endpoint, the final model gained **6.98 percentage points** over ordinary IDEC (all five seeds) and **3.12 points** over shuffled saliency with the same adaptive center (four of five). Moving the Gaussian center while keeping aligned saliency added only **0.09 points** (two of five). Background-induced accuracy loss fell from 8.62 to 4.50 points. These comparisons use unrounded within-seed differences. [Per-seed scores](IDEC/final/per_seed.csv) · [Paired contrasts](IDEC/final/paired.csv)
+## Reproduce the results
 
-![Clean and marked versions of one training digit with its adaptive Gaussian, cluster saliency and final pretraining weights](IDEC/final/weights.png)
-
-For context, clean-trained **DEC reached 75.62% on the same marked test**, above the final IDEC variant in each of the five seeds. DEC uses reconstruction for initialization and clustering loss alone during fine-tuning. [Matched DEC runs](IDEC/dec_background/results/runs.csv)
-
-## Does the same rule work on other images?
-
-We trained fresh ordinary and adaptive students on five external datasets with the Gaussian width and saliency rule fixed. On original test images, weighting raised mean ACC from **27.87% to 30.38%** on Kuzushiji-MNIST (three of five seeds) and lowered it from **54.19% to 49.81%** on Fashion-MNIST (all five). On 28 × 28 grayscale CUB-200 bird photos both methods scored about 1%. A smaller response to background marks can coexist with lower object accuracy. On eligible Fashion-MNIST images, for example, adding two symbols cost 1.62 points for ordinary IDEC and 0.56 for the weighted method, yet the weighted method also started with weaker clothing clusters. [USPS, Kuzushiji-MNIST, Fashion-MNIST, CIFAR-10 and CUB-200 results](IDEC/gaussian_transfer/README.md) · [Every paired difference](IDEC/gaussian_transfer/paired.csv)
-
-At seed 0, a simple Gaussian centered at the image midpoint improved on ordinary IDEC by 0.70 points on USPS, 2.20 on Kuzushiji-MNIST and 0.98 on CIFAR-10. It lost 3.00 points on Fashion-MNIST and 0.16 on CUB. The fixed prior scored above the full adaptive Gaussian × saliency model on the original test images of all five datasets at this seed. [Fixed and adaptive Gaussian ablation](IDEC/gaussian_transfer/without_saliency/README.md)
-
-## Does adapting the shape help?
-
-The [shape follow-up](IDEC/gaussian_shape/README.md) adds 25 clean-trained fits and a second 10,000-digit marked holdout. Ordinary IDEC scored **64.65%**, the adaptive circle **70.65%**, and a Gaussian elongated along the observed strokes **70.98%**. The ellipse reduced cluster changes after adding symbols in all five seeds, but raised accuracy over the circle in only three. The adaptive circle remains the final method under the prespecified four-of-five rule.
-
-## Does the encoder forget the background?
-
-We changed only the brightness of two symbols on the same digit and froze each trained encoder. After marked training, a linear readout correctly identified the brighter view in **91.93%** of pairs with ordinary IDEC and **93.35%** with adaptive Gaussian × saliency. Yet brightening the symbols changed **4.16%** of ordinary cluster assignments and **3.19%** of adaptive assignments, a reduction in every seed. The background change remains readable in the code even as it affects fewer digit decisions. [Controlled image pairs, complete results and interpretation](IDEC/background_probe/README.md)
-
-## Original paper reproduction on full MNIST
-
-Guo et al. report **88.06%** on full MNIST. Our author-checkpoint reproduction reaches **88.10%** on the same 70,000 images used for fitting. On these clean images, two freshly pretrained seed-0 students reached **87.68%** with ordinary IDEC and **87.36%** with the final adaptive weighting (−0.32 points). Both used 20,000 IDEC updates. The 73.23% five-seed control above starts with 12,000 fitting digits and scores unseen digits. [Full-data experiment and assignments](IDEC/full_gaussian/README.md) · [Original paper](https://www.ijcai.org/proceedings/2017/243) · [Reproduction record](IDEC/reference/result.json)
-
-## Project files
-
-- [Run the final experiments or rebuild the tables and plots](IDEC/final/README.md)
-- [Editable report](IDEC/report/report.tex) and [editable Beamer slides](IDEC/slides/slides.tex)
-- [Five external datasets with the final adaptive Gaussian and ordinary IDEC](IDEC/gaussian_transfer/README.md)
-- [Earlier IDEC studies, including the Fisher feature-selection experiments](IDEC/README.md)
+The saved assignments are sufficient to regenerate every table and test on CPU. From `IDEC`, run `python digit_gaussian_analysis.py --output scratch/digit_scores`. The guide includes environment setup, fresh GPU fitting and the commands to rebuild the figures and PDFs. [Reproduction guide](IDEC/final/README.md) · [Study design and evidence](IDEC/digit_gaussian/README.md) · [Earlier experiments](IDEC/README.md#earlier-experiments)

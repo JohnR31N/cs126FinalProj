@@ -31,7 +31,10 @@ def check_manifest(folder, dataset, sources):
     m = json.loads((folder / "manifest.json").read_text())
     assert m["dataset"] == dataset and set(m["source_sha256_lf"]) == set(sources)
     for name in sources:
-        assert m["source_sha256_lf"][name] == normalized_digest(ROOT / name), name
+        expected = m["source_sha256_lf"][name]
+        if normalized_digest(ROOT / name) != expected:
+            snapshot = folder / "source_snapshot" / name
+            assert snapshot.is_file() and normalized_digest(snapshot) == expected, name
     return m
 
 

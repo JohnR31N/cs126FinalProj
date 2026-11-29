@@ -1,66 +1,42 @@
 \newpage
 \hypertarget{algorithm}{}
-\sect{Appendix A \quad Mathematical specification of the final algorithm}
+\sect{Appendix A \quad Mathematical specification of the final method}
 \begingroup
 \setcounter{equation}{0}
 \renewcommand{\theequation}{A\arabic{equation}}
 \renewcommand{\theHequation}{algorithm.\arabic{equation}}
-\setlength{\abovedisplayskip}{5pt}
-\setlength{\belowdisplayskip}{5pt}
-\setlength{\abovedisplayshortskip}{3pt}
-\setlength{\belowdisplayshortskip}{4pt}
-Let $x_i(p)\geq0$ be the observed intensity at pixel $p\in\Omega=\{0,\ldots,27\}^2$ of unlabeled image $i$.
-Write $D=|\Omega|=784$, $N$ for the number of training images, $K=10$ for the number of clusters, and $\langle h\rangle_p=D^{-1}\sum_{p\in\Omega}h(p)$. The encoder $E$ maps an image to $\mathbb R^{10}$ and the decoder $F$ reconstructs its pixels. Intensities are byte values divided by 50. For one digit $s$ on backgrounds $b,b'$, the desired decision satisfies $\widehat k(x_{s,b})=\widehat k(x_{s,b'})$. Paired images test this property after fitting.
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+Let $\Omega=\{0,\ldots,27\}^2$, $D=784$ and $K=10$. The $N$ clean training images have nonnegative pixel intensities $x_i(p)$, scaled as grayscale byte values divided by 50. Write $\langle h\rangle=D^{-1}\sum_{p\in\Omega}h(p)$. The encoder $E_\theta$ maps an image to $\mathbb R^{10}$ and $F_\phi$ reconstructs its pixels.
 
-\textbf{1. Fit a teacher to the observed images.}
-Train $(E_T,F_T)$ with ordinary reconstruction, fit $K$ centers $t_k$ by K-means on the teacher codes, and freeze both encoder and centers. The two successive minimizations are
+\textbf{1. Estimate a center from observed intensity.} The midpoint mask downweights peripheral intensities when estimating the handwriting's location. Set $c_0=(13.5,13.5)$ and $\sigma=7$ pixels.
 \begin{equation}
- \min_{E_T,F_T}\frac{1}{ND}\sum_i\|F_T(E_T(x_i))-x_i\|_2^2,\qquad
- \min_{\{t_k\}}\sum_i\min_k\|E_T(x_i)-t_k\|_2^2 .
+G(p;c)=\exp\!\left[-\frac{\|p-c\|_2^2}{2\sigma^2}\right],\qquad
+c_i=\frac{\sum_p p\,x_i(p)G(p;c_0)}{\sum_p x_i(p)G(p;c_0)}.
 \end{equation}
+Use $c_i=c_0$ if the image is blank. The image and reconstruction target stay on the original grid.
 
-\textbf{2. Estimate where to place the Gaussian.}
-Let $c_0=(13.5,13.5)$ and $G(p;c)=\exp[-\|p-c\|_2^2/(2\sigma^2)]$ with fixed $\sigma=7$ pixels. For each training image compute
+\textbf{2. Set pixel weights and pretrain the autoencoder.} All three arms use the same normalization of total weight per image. Their only difference is the pretraining weight.
 \begin{equation}
- c_i=\frac{\sum_{p\in\Omega}p\,x_i(p)G(p;c_0)}
-           {\sum_{p\in\Omega}x_i(p)G(p;c_0)},\qquad G_i(p)=G(p;c_i).
+w_i^{\rm ordinary}(p)=1,\qquad
+w_i^{\rm fixed}(p)=\frac{G(p;c_0)}{\langle G(\cdot;c_0)\rangle},\qquad
+w_i^{\rm adaptive}(p)=\frac{G(p;c_i)}{\langle G(\cdot;c_i)\rangle}.
 \end{equation}
-Use $c_i=c_0$ for a blank image. Only the center adapts. All pixels retain their original coordinates.
+For $\hat x_i=F_\phi(E_\theta(x_i))$, pretrain for 100 epochs on observed inputs as targets:
+\begin{equation}
+\min_{\theta,\phi}\ \mathcal L_{\rm pre}=
+\frac{1}{ND}\sum_{i,p} w_i(p)\,[\hat x_i(p)-x_i(p)]^2 .
+\end{equation}
+The gradient with respect to a reconstructed pixel is $2w_i(p)[\hat x_i(p)-x_i(p)]/(ND)$. Smaller weights reduce the incentive to copy errors at that location.
 
-\textbf{3. Estimate which pixels influence the teacher's grouping.}
-With $d_k(x)=\|E_T(x)-t_k\|_2^2$, let $d_{(1)}(x),d_{(2)}(x)$ be the two smallest squared distances.
-Set $m(x)=d_{(2)}(x)-d_{(1)}(x)$ and $g_i=\nabla m(x_i)$. At a differentiable input with nearest center $a$ and runner-up $b$ locally fixed, $g_i=2J_{E_T}(x_i)^\top(t_a-t_b)$, where $J_{E_T}$ is the encoder Jacobian. Let $\mathcal N_3(p)$ contain the valid pixels in the $3\times3$ window centered at $p$.
+\textbf{3. Initialize and fine-tune with ordinary IDEC.} Initialize $\mu_1,\ldots,\mu_K$ by K-means on $z_i=E_\theta(x_i)$ using 20 restarts. Define the soft assignment and its sharpened target by
 \begin{equation}
- A_i(p)=\frac{1}{|\mathcal N_3(p)|}\sum_{r\in\mathcal N_3(p)}
-    |x_i(r)\,g_i(r)|,
- \qquad
- S_i(p)=\frac{1}{255}\operatorname{round}\!\left(
-    255\,\frac{A_i(p)}{\max\{A_i(p)+\langle A_i\rangle_p,10^{-12}\}}\right).
+q_{ik}=\frac{(1+\|z_i-\mu_k\|_2^2)^{-1}}{\sum_j(1+\|z_i-\mu_j\|_2^2)^{-1}},
+\qquad f_k=\sum_i q_{ik},\qquad p_{ik}=\frac{q_{ik}^2/f_k}{\sum_j q_{ij}^2/f_j}.
 \end{equation}
-$S_i$ is the image's own saliency map after the same eight-bit rounding used in training.
-
-\textbf{4. Pretrain a fresh student with fixed pixel weights.}
-Write $u_i(p)=G_i(p)[0.5+S_i(p)]$ and $\hat x_i=F_\phi(E_\theta(x_i))$. Use the observed image itself as the reconstruction target.
+Refresh $P$ on the full fitting set every 140 updates and hold it fixed between refreshes. Optimize the encoder, decoder and centers for 5,600 updates with uniform reconstruction and KL weight 0.1:
 \begin{equation}
- w_i(p)=\frac{u_i(p)}{\langle u_i\rangle_p},\qquad
- \min_{\theta,\phi}\ \mathcal L_{\mathrm{pre}}=
- \frac1{ND}\sum_{i,p}w_i(p)\big(\hat x_i(p)-x_i(p)\big)^2 .
+\mathcal L_{\rm joint}=\frac1{ND}\sum_i\|\hat x_i-x_i\|_2^2
++\frac{0.1}{N}\sum_{i,k}p_{ik}\log\frac{p_{ik}}{q_{ik}} .
 \end{equation}
-Each image has mean weight one. Since $\partial\mathcal L_{\mathrm{pre}}/\partial\hat x_i(p)=2w_i(p)(\hat x_i(p)-x_i(p))/(ND)$, a smaller weight reduces the incentive to copy that pixel.
-
-\textbf{5. Fine-tune with ordinary IDEC and assign a cluster.}
-Run K-means on the pretrained \emph{student} codes to initialize new centers $\mu_k$. For $z_i=E_\theta(x_i)$ define
-\begin{equation}
- q_{ik}=\frac{(1+\|z_i-\mu_k\|_2^2)^{-1}}{\sum_\ell(1+\|z_i-\mu_\ell\|_2^2)^{-1}},
- \qquad f_k=\sum_i q_{ik},\qquad
- p_{ik}=\frac{q_{ik}^2/f_k}{\sum_\ell q_{i\ell}^2/f_\ell}.
-\end{equation}
-Refresh $P=(p_{ik})$ on all fitting images every 140 updates and hold it fixed in between. Update $\theta,\phi$ and $\{\mu_k\}$ with minibatch estimates of
-\begin{equation}
- \mathcal L_{\mathrm{joint}}=\frac1{ND}\sum_i\|\hat x_i-x_i\|_2^2+
-   \frac{0.1}{N}\sum_{i,k}p_{ik}\log\frac{p_{ik}}{q_{ik}},
- \qquad
- \widehat k(x)=\arg\min_k\|E_\theta(x)-\mu_k\|_2^2 .
-\end{equation}
-The pixel weights enter (A4) only. At inference the student encoder and its final centers give the prediction.
+\textbf{4. Assign a test cluster.} For each test image $x$, predict $\arg\min_k\|E_\theta(x)-\mu_k\|_2^2$. For ACC only, training labels fix a one-to-one permutation from these cluster IDs to digit labels after fitting. The test mapping is frozen across clean and marked views. The pixel weights are used only in (A3).
 \endgroup

@@ -1,16 +1,24 @@
-# IDEC final project
+# IDEC research project
 
-Ordinary IDEC can learn a background shape's outline because its decoder is rewarded for copying every pixel. For digit clustering, the strokes that tell digits apart are worth remembering, and the model can afford to forget a nearby shape. We apply that principle by weighting student reconstruction errors during pretraining with an **adaptive Gaussian prior multiplied by each image's cluster saliency**. After clean training, marked-test accuracy reaches 71.59%, compared with 64.62% for ordinary IDEC and 71.51% for a fixed Gaussian with the same saliency. [Final experiment guide and ablations](final/README.md)
+**John Zhang and Ryan Jian · COSI 126A**
 
-- [Run a fresh clean-only fit or regenerate the final tables](final/README.md)
-- [Fixed-site brightness readout on frozen adaptive and ordinary IDEC encoders](background_probe/README.md)
-- [Final Gaussian weighting on all 70,000 clean MNIST digits](full_gaussian/README.md)
-- [Final adaptive Gaussian and ordinary IDEC on USPS, Kuzushiji-MNIST, Fashion-MNIST, CIFAR-10 and CUB-200](gaussian_transfer/README.md)
-- [Gaussian shape follow-up](gaussian_shape/README.md) with a second holdout, a rotated-ellipse control, and a whole-image position test
-- [Component means](final/ablation.csv), [paired differences](final/paired.csv) and [per-seed scores](final/per_seed.csv)
+The final method uses a circular Gaussian centered on the estimated handwriting in each training image. It weights reconstruction during autoencoder pretraining and uses ordinary IDEC for fine-tuning. Ordinary IDEC, simple fixed Gaussian and adaptive Gaussian were evaluated on MNIST and USPS with five matched seeds. On the marked images, adaptive minus fixed was +1.36 percentage points on MNIST and −0.38 on USPS. Both confidence intervals included zero. [Study, method and paired tests](digit_gaussian/README.md)
 
 - [Research report (PDF)](report/report.pdf) and [editable LaTeX](report/report.tex)
 - [Presentation slides (PDF)](slides/slides.pdf) and [editable Beamer source](slides/slides.tex)
+- [Installation, CPU rescoring and fresh training](final/README.md)
+- [Five-seed means](digit_gaussian/summary.csv), [per-seed accuracies and source assignments](digit_gaussian/per_seed.csv) and [all 18 paired tests](digit_gaussian/paired_tests.csv)
+- [Equations for the adaptive prior and objective](report/algorithm.tex) and [training entry point](fit_final.py)
+
+## Earlier experiments
+
+These studies document the original replication, the background diagnostic and candidate alternatives considered during the project.
+
+- [Fixed-site brightness readout on frozen encoders](background_probe/README.md)
+- [Historical Gaussian × saliency model on all 70,000 clean MNIST digits](full_gaussian/README.md)
+- [Historical Gaussian × saliency transfer study](gaussian_transfer/README.md)
+- [Gaussian shape follow-up](gaussian_shape/README.md) with a second holdout, a rotated-ellipse control and a whole-image position test
+- [Earlier saliency component means](final/ablation.csv), [paired differences](final/paired.csv) and [per-seed scores](final/per_seed.csv)
 - [Reconstruction weighting on original MNIST](clean_neighborhood/design.md) and [paired results with ordinary and shuffled-weight IDEC](clean_neighborhood/results/summary.json)
 - [Selecting reconstruction features from reproducible unlabeled clusters](cluster_features/README.md), [named stroke bins](cluster_features/coordinates/bins.csv), and [per-seed assignments and scores](cluster_features/results/runs.csv)
 - [Matched DEC and IDEC protocol](dec_background/design.md), [method means](dec_background/results/summary.csv), [five paired differences](dec_background/results/paired.csv), [contrasts and variability](dec_background/results/contrasts.json) and [individual runs](dec_background/results/runs.csv)
@@ -77,7 +85,7 @@ In the follow-up, applying the same projection earlier had a larger effect. With
 
 ![Digit accuracy, stripe NMI and paired flip rate across amplitudes](figures/outcomes.png)
 
-## The two MNIST protocols
+## MNIST protocols for the paper reproduction and the earlier stripe study
 
 | | Reference reproduction | Controlled stripe study |
 |---|---|---|
@@ -91,7 +99,7 @@ The author-weight run reached the update cap. Its published numerical target is 
 
 The follow-up used the strong-stripe condition and the same five seeds. It crossed ordinary or projected pretraining with ordinary or projected fine-tuning. We reran all four cells and compared models trained within this follow-up. Each pair of fine-tuning runs starts from the same weights and K-means centers. Changing pretraining can change both the embedding and its K-means centers.
 
-## Reproduction
+## Reproducing the earlier experiments
 
 Run from **this folder**. For the tested Windows setup use Python 3.12, PyTorch 2.11.0 with CUDA 12.8, and the pinned scientific packages in `requirements.txt`. The CPU path uses the same protocol and can take substantially longer. Hardware-dependent variation is possible. The recorded runs used a local RTX 5080.
 
