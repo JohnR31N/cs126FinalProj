@@ -2,7 +2,12 @@
 
 **John Zhang and Ryan Jian · COSI 126A**
 
-**Latest MNIST + SVHN exploration:** the [three-seed SVHN study](svhn_three_seed/README.md)
+**Latest MNIST + SVHN exploration:** the [complete matched comparison with IDEC](mnist_idec/README.md)
+fills MNIST baseline seeds 1/2. Gaussian minus IDEC mean ACC is +2.84 points on
+MNIST and +3.56 on SVHN. MNIST NMI decreases slightly and the Gaussian wins ACC
+on two of three MNIST seeds, so this is not a uniform or significant-gain claim.
+
+The [three-seed SVHN study](svhn_three_seed/README.md)
 retains seed 0 and adds seeds 1/2. Mean ACC is 18.21% for ordinary IDEC, 21.77%
 for Gaussian and 21.16% for Gaussian times saliency; both weighted methods beat
 ordinary IDEC in each seed, with mixed effects from the extra saliency multiplier.

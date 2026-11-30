@@ -1,0 +1,24 @@
+MNIST ordinary IDEC seed 1: AE epoch 10, last-batch MSE=0.37106, elapsed=4s
+MNIST ordinary IDEC seed 1: AE epoch 20, last-batch MSE=0.33003, elapsed=8s
+MNIST ordinary IDEC seed 1: AE epoch 30, last-batch MSE=0.30966, elapsed=11s
+MNIST ordinary IDEC seed 1: AE epoch 40, last-batch MSE=0.31345, elapsed=15s
+MNIST ordinary IDEC seed 1: AE epoch 50, last-batch MSE=0.30036, elapsed=19s
+MNIST ordinary IDEC seed 1: AE epoch 60, last-batch MSE=0.28377, elapsed=23s
+MNIST ordinary IDEC seed 1: AE epoch 70, last-batch MSE=0.22355, elapsed=27s
+MNIST ordinary IDEC seed 1: AE epoch 80, last-batch MSE=0.28243, elapsed=30s
+MNIST ordinary IDEC seed 1: AE epoch 90, last-batch MSE=0.22007, elapsed=34s
+MNIST ordinary IDEC seed 1: AE epoch 100, last-batch MSE=0.26435, elapsed=37s
+MNIST ordinary IDEC seed 1: K-means initialized
+MNIST ordinary IDEC seed 1: saved (38.6s pretrain, 12.2s refine)
+MNIST ordinary IDEC seed 2: AE epoch 10, last-batch MSE=0.42525, elapsed=3s
+MNIST ordinary IDEC seed 2: AE epoch 20, last-batch MSE=0.30037, elapsed=7s
+MNIST ordinary IDEC seed 2: AE epoch 30, last-batch MSE=0.30024, elapsed=11s
+MNIST ordinary IDEC seed 2: AE epoch 40, last-batch MSE=0.27608, elapsed=14s
+MNIST ordinary IDEC seed 2: AE epoch 50, last-batch MSE=0.25510, elapsed=18s
+MNIST ordinary IDEC seed 2: AE epoch 60, last-batch MSE=0.24607, elapsed=21s
+MNIST ordinary IDEC seed 2: AE epoch 70, last-batch MSE=0.27023, elapsed=25s
+MNIST ordinary IDEC seed 2: AE epoch 80, last-batch MSE=0.23746, elapsed=28s
+MNIST ordinary IDEC seed 2: AE epoch 90, last-batch MSE=0.23321, elapsed=32s
+MNIST ordinary IDEC seed 2: AE epoch 100, last-batch MSE=0.23969, elapsed=36s
+MNIST ordinary IDEC seed 2: K-means initialized
+MNIST ordinary IDEC seed 2: saved (36.2s pretrain, 12.1s refine)

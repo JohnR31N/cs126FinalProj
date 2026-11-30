@@ -1,0 +1,110 @@
+{
+  "dataset": "mnist",
+  "new_seeds": [
+    1,
+    2
+  ],
+  "new_arm": "uniform",
+  "official_md5": {
+    "train-images-idx3-ubyte.gz": "f68b3c2dcbeaaa9fbdd348bbdeb94873",
+    "train-labels-idx1-ubyte.gz": "d53e105ee54ea40749a09fcbcd1e9432",
+    "t10k-images-idx3-ubyte.gz": "9fb629c4189551a2d022fa330f9573f3",
+    "t10k-labels-idx1-ubyte.gz": "ec29112dd5afa0611ce80d1b7f02629c"
+  },
+  "inherited": {
+    "uniform_0": {
+      "source": "mnist_gaussian/diagnosis/results/uniform_to_uniform_0.npz",
+      "sha256": "627e117ed7a5e10a729c5ec179994610795cdb92709cb7e65c8e390fb5d12628"
+    },
+    "adaptive_0": {
+      "source": "mnist_gaussian/diagnosis/results/adaptive_to_adaptive_0.npz",
+      "sha256": "ca39ebaca7cdef002d181673c105ed3fd93c7ee135012492dbad851f32731ffb"
+    },
+    "adaptive_1": {
+      "source": "mnist_gaussian/diagnosis/results/adaptive_to_adaptive_1.npz",
+      "sha256": "dda12f2d36764e1b42ef2e60f0559bc3c8f53f046032711728c390514fc396e0"
+    },
+    "adaptive_2": {
+      "source": "mnist_gaussian/diagnosis/results/adaptive_to_adaptive_2.npz",
+      "sha256": "ef265ebacf97ca5b576922e7b3ff1212fd5ce87b03abe35b233f57982caeeafd"
+    },
+    "adaptive_product_0": {
+      "source": "mnist_gaussian/diagnosis/results/adaptive_product_to_adaptive_product_0.npz",
+      "sha256": "ada9773013c85e6f31313614f8b5707844cf7283b43c3b688519a28847e99924"
+    },
+    "adaptive_product_1": {
+      "source": "mnist_gaussian/diagnosis/results/adaptive_product_to_adaptive_product_1.npz",
+      "sha256": "9935acb2afd1a44efdf44f067f8b63f8ce14942164cc0aeabe7470d12e6c0fad"
+    },
+    "adaptive_product_2": {
+      "source": "mnist_gaussian/diagnosis/results/adaptive_product_to_adaptive_product_2.npz",
+      "sha256": "fc6ad318276d06fd66e343c3d9f1e1343c0851ba61fb2ce6c97b5c3e5e7e6b49"
+    }
+  },
+  "parent_manifest_sha256_lf": "bbe4cf9927f65d3c58966316b5ed78d2c38ddf29656b56df6d2c0a4fc67be54f",
+  "evaluation_sha256": "8cf6f6984e6e5c5ccf343d80359a9266de6280c92560b55882f5fc0e2ae2e80a",
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "strengths": [
+      0.0,
+      0.3,
+      0.8
+    ],
+    "methods": [
+      "idec",
+      "projected",
+      "cluster_only"
+    ],
+    "split_seed": 126,
+    "train_size": 60000,
+    "train_orientation_seed": 1701,
+    "test_orientation_seed": 1702,
+    "dims": [
+      784,
+      500,
+      500,
+      2000,
+      10
+    ],
+    "clusters": 10,
+    "pretrain_epochs": 100,
+    "batch_size": 256,
+    "lr": 0.001,
+    "gamma": 0.1,
+    "target_interval": 140,
+    "updates": 5600,
+    "kmeans_restarts": 20
+  },
+  "source_sha256_lf": {
+    "mnist_gaussian/design.md": "a6f482a52ac6aacbbc9cd7b27358c74101dee345176a4ff28f97b5f7d9537206",
+    "mnist_gaussian_study.py": "6ffdf75bc8fa466a22cdbb19476059dfc6a207cf72c4b1bf94697ee15f0124f1",
+    "protocol.json": "efc4df3e8be8228f317bfe788f5fc655fb26dd9487fce2d7a147280208ce62ad",
+    "idec_final/data.py": "390bf8bbb4d20d0124378a84facb765807e6d028892b3e5321ab3bb4dcd6bba0",
+    "idec_final/model.py": "1a7ac08dacba913ec2056a16fdc23b605310e39fc615daa06d76a5c77a38a20b",
+    "idec_final/utils.py": "6a6a2430e51723864c8f1820268da80ab0bd7d84bc89a8d536d2109eb3b7777e",
+    "saliency_screen_study.py": "cf65c1a40bff5091d7b8d5087aa89b21db9448daffabac970d8b811387c70468",
+    "saliency_reweight_study.py": "a06c7c285992450db67c7b0853b21399130a8f0c60e6fd0cb28c5b032fb57959",
+    "svhn_saliency_study.py": "8fb945fa6db4e3a5a0cef4ab326d1ed3844c859ff7927f6471d65b7dfdc8066a",
+    "svhn_gaussian_study.py": "ab32b8b713905cf6381957f759682038112a561e3d6dd3b003d6abcdd30403e7",
+    "svhn_gaussian/design.md": "bec3c8784d273e7d5b03dca9ed5ef1a84aab91275dfd032d95199894b2f3ad89",
+    "geometry_study.py": "dd0c04eba9ec57d9faaf534ecefe095bb51a15d46c7b9f05b0eba6fe01d35ee1",
+    "varied_backgrounds.py": "dfc7b81555b9ab123c38d8cf8fa605704d0630680ae708da732242bef2d8a50b",
+    "clean_neighborhood_study.py": "09999584b503ec05b67cff9ff0dc71af6ea4fd0dc63be150668b2a5fcb3547fe",
+    "external_study.py": "521a1de519764d0143e238819e8e332ecf60029433ab2d8e75b955db6cc8df4e",
+    "mnist_gaussian/diagnosis/design.md": "4c506db7eb31913c22e2da6cbad82b418f8304a3064745c62d660ca0cc54ea2b",
+    "mnist_gaussian_diagnosis.py": "e4b659599409951933742d5c342d2a8627a9748740f91a76b3215fdbc242685c",
+    "dec_background_study.py": "910f45795dea24b7c314bc610dc04c44227805abb6afed8741dfa51adf42138c",
+    "mnist_idec/design.md": "948bd27264c8a6f1e87c9b48a2ed77c0dfcdf1ec1cf3c4fcd2a93f0386e86319",
+    "mnist_idec_study.py": "86e0ec80689000db41dbc2ba0811ae08ca4396639ad33884211ccabe9f36175c"
+  },
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 5080",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1"
+}

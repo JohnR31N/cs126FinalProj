@@ -15,6 +15,10 @@ the higher mean ACC (21.77% versus 21.16% for G*S), while G*S had slightly highe
 mean NMI and ARI. The extra pixel-wise saliency multiplier did not provide a
 consistent ACC gain across seeds.
 
+The [combined MNIST + SVHN comparison with IDEC](../mnist_idec/README.md) now
+also contains a complete three-seed MNIST baseline. It reuses all SVHN outcomes
+below unchanged.
+
 ## Scores and uncertainty
 
 The primary metric is **test-set Hungarian ACC**, consistently applied to all

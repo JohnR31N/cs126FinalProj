@@ -141,8 +141,10 @@ configuration on the repeatedly inspected test set.
 The product is lower in two seeds and slightly higher in the third. The sample
 SD of the paired differences is 4.50 points. Its 82.57% historical score is not
 a fixed performance ceiling, and the seed-0 gap should not be generalized as a
-stable eight-point penalty. No new ordinary IDEC baseline was run for seeds 1/2,
-so this table compares the two weighting methods only.
+stable eight-point penalty. This diagnosis originally lacked ordinary IDEC
+seeds 1/2. They are now completed in the [separate matched comparison](../../mnist_idec/README.md),
+where ordinary IDEC averages 85.65% MNIST ACC. This diagnostic table remains the
+original two-weighting-method comparison.
 
 The supported interpretation is that this weighting changes the geometry and
 optimization path used by unsupervised clustering, with most of the seed-0 gap

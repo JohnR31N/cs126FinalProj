@@ -2,7 +2,13 @@
 
 **John Zhang and Ryan Jian · COSI 126A, Unsupervised Learning and Data Mining**
 
-**Current MNIST + SVHN exploration:** the [three-seed SVHN comparison](IDEC/svhn_three_seed/)
+**Current MNIST + SVHN exploration:** the [complete three-seed IDEC comparison](IDEC/mnist_idec/)
+now includes the previously missing MNIST baseline seeds. Ordinary IDEC versus
+adaptive Gaussian mean ACC is 85.65% versus 88.49% on MNIST and 18.21% versus
+21.77% on SVHN. MNIST NMI is slightly lower with Gaussian, so the metrics do not
+show uniform improvement.
+
+The [three-seed SVHN comparison](IDEC/svhn_three_seed/)
 is complete. Mean ACC is 18.21 +/- 2.01% for ordinary IDEC, 21.77 +/- 1.26% for
 Gaussian and 21.16 +/- 0.64% for Gaussian × saliency. Both weighted methods
 improved ACC in all three seeds; the extra saliency multiplier had mixed effects.

@@ -11,6 +11,11 @@ probe confirms that the product embedding still distinguishes 4 and 9. Across
 three fresh diagnostic seeds, G averaged 88.49% and G*S 84.78%; the product won
 one of three seeds. The original scores below are preserved.
 
+The [complete matched comparison with ordinary IDEC](../mnist_idec/README.md)
+now includes its missing MNIST seeds 1/2. Ordinary IDEC averages 85.65 +/- 0.68%
+ACC versus 88.49 +/- 2.96% for G. Gaussian's average NMI is slightly lower and
+its ARI slightly higher. The original seed-0 table below is unchanged.
+
 ## Same method, two datasets
 
 The [design](design.md) and training implementation were committed in `14964d2`
