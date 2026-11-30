@@ -1,4 +1,8 @@
-# Matched IDEC comparison on MNIST and SVHN
+# Adaptive Gaussian IDEC: from MNIST to SVHN
+
+**Selected final method:** adaptive Gaussian reconstruction weighting (G).
+Saliency estimates the center; Gaussian times pixel-wise saliency (G*S) is a
+component comparison. Both datasets below use the same method definition.
 
 **Adaptive Gaussian weighting has higher mean ACC than ordinary IDEC on both
 datasets in these three seeds.** MNIST gains 2.84 percentage points and SVHN
@@ -11,6 +15,76 @@ existing MNIST results and all nine SVHN results are preserved and independently
 rescored. The [design](design.md) and runner were committed in `169d589` before
 observing the two new fits. The combined table now uses three matched seeds
 (0, 1, 2) for **every method on each dataset**.
+
+## From MNIST to SVHN
+
+MNIST provides a clean digit benchmark tied to the original IDEC paper. SVHN
+extends the digit-identity task to street-number images with natural background
+texture, illumination and color variation, and neighboring digits. The extension
+motivates examining what reconstruction preserves when target and surrounding
+structure both contribute to image appearance.
+
+**Research statement:** We investigate whether selectively preserving the likely
+target region improves deep clustering when images contain irrelevant visual
+structure.
+
+**Challenge:** Equal reconstruction pressure can encourage retention of
+task-irrelevant features as well as the target digit's structure.
+
+**Philosophy:** Focus on the likely target region and give less importance to
+surrounding information.
+
+**Solution:** Weight reconstruction with a Gaussian centered separately for each
+image, retaining a nonzero weight everywhere. This introduces a compact-region
+prior without requiring digit labels or a foreground mask.
+
+The earlier [controlled MNIST target intervention](../varied/design.md) tests
+the cost of reconstructing known irrelevant backgrounds more directly. SVHN
+tests whether the proposed weighting is useful on natural images. Its accuracy
+improvement does not by itself prove that the embedding discards backgrounds.
+
+## Selected method
+
+Let S_i(u) be the unsupervised contrast at location u: the channel-vector
+distance between the smoothed image and its global mean color or intensity.
+The existing `visual_map(..., "frequency", ...)` uses a 5-by-5 binomial smoother.
+It requires no labels or pretrained semantic model.
+
+The center, Gaussian and reconstruction weights are:
+
+$$
+\mu_i = \frac{\sum_u S_i(u)u}{\sum_u S_i(u)},\qquad
+G_i(u)=\exp\left(-\frac{\lVert u-\mu_i\rVert_2^2}{2\sigma^2}\right),\qquad
+w_i(u)=0.25+0.75\frac{G_i(u)}{\operatorname{mean}_u G_i(u)}.
+$$
+
+A zero contrast map uses the image midpoint. The width is fixed at one quarter
+of the image width: sigma=7 for MNIST and 8 for SVHN. Only the center adapts.
+Each image's spatial weights have mean one and a floor of 0.25; the same weights
+repeat across RGB channels. They are computed once and held fixed during
+training. S locates the center, with no pixel-wise S multiplier in this method.
+
+For a batch of N images with H-by-W pixels and D channels, refinement minimizes:
+
+$$
+\mathcal L = \frac{1}{NHWD}\sum_{i,u,c}
+w_i(u)(x_{i,u,c}-\hat x_{i,u,c})^2
++0.1\,\mathcal L_{\mathrm{KL}}.
+$$
+
+Here the KL term is averaged over the batch, as in the existing implementation.
+Autoencoder pretraining uses the weighted reconstruction term alone. Mean-one
+weights preserve the pixel-average normalization, though the actual loss and
+gradients still depend on where reconstruction errors occur. The model and
+clustering target update remain unchanged. This prior favors a compact region;
+contrast can also come from background structure, so the estimated center is
+not a verified object location.
+
+Implementation: [contrast maps and weight normalization](../saliency_screen_study.py),
+[MNIST Gaussian construction](../mnist_gaussian_study.py),
+[SVHN Gaussian construction](../svhn_gaussian_study.py),
+[pretraining](../svhn_saliency_study.py) and
+[IDEC refinement](../saliency_reweight_study.py).
 
 ## Direct comparison
 
@@ -81,6 +155,10 @@ with 73,257 RGB training and 26,032 test images. Its records are rescored withou
 any new SVHN fitting. Results are summarized separately by dataset; no aggregate
 score pools the two datasets. The training-derived frozen Hungarian accuracy
 remains separately named in the CSVs.
+
+The final choice of G was made after reviewing these experiments. Held-out test
+scores have been inspected during method development, so this is an exploratory
+comparison rather than a new independent confirmation of the selected method.
 
 ## Saved evidence and reproduction
 

@@ -2,10 +2,27 @@
 
 **John Zhang and Ryan Jian · COSI 126A**
 
-**Latest MNIST + SVHN exploration:** the [complete matched comparison with IDEC](mnist_idec/README.md)
-fills MNIST baseline seeds 1/2. Gaussian minus IDEC mean ACC is +2.84 points on
-MNIST and +3.56 on SVHN. MNIST NMI decreases slightly and the Gaussian wins ACC
-on two of three MNIST seeds, so this is not a uniform or significant-gain claim.
+**Selected final method: adaptive Gaussian reconstruction weighting on MNIST
+and SVHN.** Start with the [project narrative](../README.md#from-mnist-to-svhn)
+and the [complete matched comparison with IDEC](mnist_idec/README.md).
+
+MNIST connects the project to the original paper's clean digit benchmark. SVHN
+keeps the digit-identity task while introducing natural background texture,
+color variation and neighboring digits. This motivates testing whether equal
+reconstruction of all image regions preserves information that can interfere
+with clustering. Our philosophy is to focus on the likely target region and
+give less importance to surrounding information.
+
+The selected method uses unsupervised contrast saliency to estimate a Gaussian
+center for each image. The Gaussian alone weights reconstruction during both
+pretraining and IDEC refinement; Gaussian times saliency is a component
+comparison. Gaussian minus IDEC mean ACC is +2.84 points on MNIST and +3.56 on
+SVHN across three matched seeds. MNIST NMI decreases slightly and Gaussian wins
+ACC on two of three MNIST seeds. SVHN improves in ACC, NMI and ARI in all three
+seeds. These results support the weighting method, but do not isolate background
+suppression or the benefit of center adaptation as its mechanism.
+
+## Supporting comparisons
 
 The [three-seed SVHN study](svhn_three_seed/README.md)
 retains seed 0 and adds seeds 1/2. Mean ACC is 18.21% for ordinary IDEC, 21.77%
@@ -19,10 +36,11 @@ multiplier reached 90.79%. All five seed-0 arms, unchanged SVHN references and
 supplementary background tests are saved. The [consensus-saliency pilot](consensus/README.md)
 also remains available. The [MNIST diagnosis](mnist_gaussian/diagnosis/README.md)
 adds exact-start stage controls, frozen-embedding probes and seeds 1/2.
-The report and five-seed results below describe the
-earlier study.
+The report and five-seed results below describe the earlier study.
 
-The final method uses a circular Gaussian centered on the estimated handwriting in each training image. It weights reconstruction during autoencoder pretraining and uses ordinary IDEC for fine-tuning. Ordinary IDEC, simple fixed Gaussian and adaptive Gaussian were evaluated on MNIST and USPS with five matched seeds. On the marked images, adaptive minus fixed was +1.36 percentage points on MNIST and −0.38 on USPS. Both confidence intervals included zero. [Study, method and paired tests](digit_gaussian/README.md)
+## Earlier released MNIST/USPS study
+
+The previously released method uses a circular Gaussian centered on the estimated handwriting in each training image. It weights reconstruction during autoencoder pretraining and uses ordinary IDEC for fine-tuning. Ordinary IDEC, simple fixed Gaussian and adaptive Gaussian were evaluated on MNIST and USPS with five matched seeds. On the marked images, adaptive minus fixed was +1.36 percentage points on MNIST and −0.38 on USPS. Both confidence intervals included zero. These PDFs and equations describe that earlier method, not the selected MNIST/SVHN method. [Study, method and paired tests](digit_gaussian/README.md)
 
 - [Research report (PDF)](report/report.pdf) and [editable LaTeX](report/report.tex)
 - [Presentation slides (PDF)](slides/slides.pdf) and [editable Beamer source](slides/slides.tex)
