@@ -1,0 +1,9 @@
+{
+  "final_rows_verified": 6,
+  "initial_states_verified": 3,
+  "matched_initialization_hashes": true,
+  "decoder_unchanged_for_dec": true,
+  "independent_metrics": true,
+  "test_predictions_recomputed_from_embeddings": true,
+  "aggregation": "Three paired seeds; sample SD; no significance claim"
+}

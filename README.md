@@ -7,7 +7,9 @@ on **MNIST and SVHN**. An unsupervised contrast map estimates each image's Gauss
 center; the Gaussian itself supplies the reconstruction weights. The Gaussian
 times saliency variant is a component comparison.
 
-[Three-seed results and method](IDEC/mnist_idec/README.md) · [Per-seed evidence](IDEC/mnist_idec/per_seed.csv) · [SVHN protocol](IDEC/svhn_three_seed/README.md)
+[Final report](IDEC/report/report.pdf) · [Presentation](IDEC/slides/slides.pdf) · [Submission and reproduction guide](IDEC/submission/README.md) · [Complete four-method comparison](IDEC/gaussian_center/README.md)
+
+[Download the final project package](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v4.0/IDEC_final.zip)
 
 ## From MNIST to SVHN
 
@@ -68,23 +70,40 @@ ACC uses Hungarian matching on the held-out test set. Values are mean ± sample
 standard deviation across matched student seeds 0, 1 and 2. All methods use the
 same training schedule within each dataset.
 
-| Dataset | Ordinary IDEC ACC (%) | Adaptive Gaussian ACC (%) | Mean gain (percentage points) |
-|---|---:|---:|---:|
-| MNIST | 85.65 ± 0.68 | **88.49 ± 2.96** | +2.84 |
-| SVHN | 18.21 ± 2.01 | **21.77 ± 1.26** | +3.56 |
+| Method | MNIST ACC (%) | SVHN ACC (%) |
+|---|---:|---:|
+| Ordinary IDEC | 85.65 ± 0.68 | 18.21 ± 2.01 |
+| Fixed Gaussian | 87.70 ± 2.31 | **22.84 ± 0.77** |
+| Adaptive Gaussian | **88.49 ± 2.96** | 21.77 ± 1.26 |
+| Gaussian times saliency | 84.78 ± 4.04 | 21.16 ± 0.64 |
 
 On SVHN, adaptive Gaussian improves ACC, NMI and ARI in all three seeds. On
 MNIST, ACC improves in two of three seeds, mean NMI decreases slightly, and mean
-ARI increases slightly. The [complete table](IDEC/mnist_idec/README.md#direct-comparison)
+ARI increases slightly. The [complete evidence](IDEC/gaussian_center/README.md)
 includes all metrics and individual outcomes.
 
 Adding a pixel-wise saliency multiplier gives mean ACC of 84.78% on MNIST and
 21.16% on SVHN, below Gaussian alone on both datasets. We select Gaussian alone
 for the final method based on this comparison. These are exploratory results;
 the test scores have been inspected during method development. Three seeds do
-not establish statistical significance. The improvements support the usefulness
-of reconstruction weighting, while removal of background information and the
-specific benefit of adapting the center remain unestablished by this comparison.
+not establish statistical significance. The subsequent matched fixed-center
+ablation finds fixed Gaussian better on every SVHN seed. Adaptive exceeds fixed
+by 0.79 points on average on MNIST and trails it by 1.08 points on SVHN. The
+results support spatial weighting more consistently than center adaptation.
+
+## DEC versus IDEC on SVHN
+
+A [separate three-seed experiment](IDEC/svhn_dec/README.md) forks DEC and IDEC
+from identical uniformly pretrained encoders and K-means centers. DEC reaches
+17.41 ± 2.38% ACC and IDEC reaches 17.97 ± 2.00%. IDEC wins ACC in every seed,
+with a mean paired gain of 0.55 points. NMI and ARI changes vary across seeds.
+
+This comparison does not show that removing reconstruction helps SVHN. It asks
+whether retaining reconstruction is useful; Gaussian weighting asks whether
+selective reconstruction can improve on equal weighting. The fresh paired IDEC
+baseline is separate from the archived 18.21% mean above. We preserve both and
+do not substitute runs between experiments. Neither improvement alone proves
+that the embeddings discarded background information.
 
 ## Original paper reproduction and reproducibility
 
@@ -98,21 +117,21 @@ The saved predictions and embeddings support CPU verification without training
 or downloading datasets. From `IDEC/`, run:
 
 ```powershell
-python mnist_idec_analysis.py --output scratch/idec_comparison
+python gaussian_center_analysis.py --output scratch/center_check
+python svhn_dec_analysis.py --output scratch/dec_check
 ```
 
-The [comparison guide](IDEC/mnist_idec/README.md#saved-evidence-and-reproduction)
+The [submission guide](IDEC/submission/README.md)
 links the raw evidence, manifests, independent metric checks and training entry
 points. The original IDEC implementation remains available.
 
 ## Earlier study and supporting experiments
 
-The existing [report PDF](IDEC/report/report.pdf),
-[slides PDF](IDEC/slides/slides.pdf) and
-[v3.0 project ZIP](https://github.com/JohnR31N/cs126FinalProj/releases/download/idec-final-v3.0/IDEC_final.zip)
-describe the **earlier five-seed MNIST/USPS study**. They use a different center
-estimator and weight pretraining only; they do not yet document the selected
-MNIST/SVHN method above.
+The [v3.0 release](https://github.com/JohnR31N/cs126FinalProj/releases/tag/idec-final-v3.0)
+preserves the report, slides and ZIP for the **earlier five-seed MNIST/USPS study**.
+That method uses a different center estimator and weights pretraining only.
+The current PDFs linked above cover MNIST/SVHN, the matched fixed-center ablation
+and the separate DEC/IDEC comparison.
 
 The [experiment index](IDEC/README.md) preserves that study, the background
 diagnostics, saliency comparisons and negative results. The

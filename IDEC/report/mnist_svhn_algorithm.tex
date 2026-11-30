@@ -1,0 +1,28 @@
+\newpage
+\sect{Appendix A \quad Algorithm and evaluation details}
+Let $f_\theta$ encode an image into $z_i\in\mathbb R^{10}$ and let $g_\phi$ decode it. Let $m_j$ denote one of ten learned cluster centers. The Student-$t$ assignment uses degree of freedom one:
+\[
+q_{ij}=\frac{(1+\|z_i-m_j\|^2)^{-1}}{\sum_k(1+\|z_i-m_k\|^2)^{-1}},\qquad
+f_j=\sum_iq_{ij},\qquad
+p_{ij}=\frac{q_{ij}^2/f_j}{\sum_kq_{ik}^2/f_k}.
+\]
+The $f_j$ here are cluster frequencies, not the encoder $f_\theta$. Compute $P$ over all fitting images every 140 updates, then treat it as a fixed target until the next refresh. For a minibatch $\mathcal B$,
+\[
+\mathcal L_{\rm KL}=\frac1{|\mathcal B|}\sum_{i\in\mathcal B}\sum_jp_{ij}\log\frac{p_{ij}}{q_{ij}}.
+\]
+The selected model uses $\mathcal L^*_{\rm rec}+0.1\mathcal L_{\rm KL}$. Weight maps are detached from model optimization and computed from the observed image before fitting. No clean target, label, teacher classifier or augmentation is used by the selected method.
+
+\begin{enumerate}
+\item Load the official training split, verify its checksums, and reorder it with seed 126. Keep all labels outside fitting.
+\item Compute contrast maps and Gaussian centers. Normalize Gaussian weights with the 0.25 floor. Repeat each spatial map across image channels.
+\item Reset student seed $s\in\{0,1,2\}$. Initialize the mirrored MLP and optimize weighted reconstruction for 100 epochs with shuffled minibatches.
+\item Encode all training images. Run K-means with ten clusters, 20 restarts and random state $s$.
+\item Reset Adam and jointly update encoder, decoder and centers for exactly 5,600 steps, refreshing $P$ at the fixed interval.
+\item Encode untouched test images and assign $\arg\max_jq_{ij}$, equivalently the nearest center. Save assignments and embeddings before using evaluation labels.
+\end{enumerate}
+
+\textbf{Control definitions.} Ordinary IDEC uses $w=1$ in both stages. Fixed Gaussian uses the image midpoint. Adaptive Gaussian uses the contrast centroid. Gaussian times saliency replaces $G$ with $GS$ and uses the same mean normalization and floor. A degenerate product map falls back to uniform weights. All controls share the architecture and optimization schedule.
+
+\textbf{Evaluation.} Test-Hungarian ACC maximizes the one-to-one mapping between test cluster IDs and digit labels after fitting. NMI uses the arithmetic normalization convention, and ARI corrects pair agreement for chance. Training-derived frozen-mapping accuracy remains a separately named secondary field in the evidence. Each reported SD uses $n-1=2$ in its denominator. Paired contrasts subtract metrics within the same seed before averaging.
+
+\textbf{Artifact checks.} The analysis validates the source and prediction hashes, data indices and expected dataset/method/seed grid. Independent contingency formulas verify ACC/NMI/ARI. Saved test embeddings and centers reproduce assignments for all new fixed fits and all archived fits with available embeddings. Historical SVHN seed-0 files contain assignments only. No missing embedding evidence is inferred.

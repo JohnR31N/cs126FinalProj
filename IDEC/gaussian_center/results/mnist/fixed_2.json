@@ -1,0 +1,10 @@
+{
+  "dataset": "mnist",
+  "arm": "fixed",
+  "seed": 2,
+  "pretrain_seconds": 49.614995399999316,
+  "refinement_seconds": 17.819489300003625,
+  "predictions_sha256": "b199c030f240454ea5761c441fac31159d1579a775057c36d9e61171ba93f11c",
+  "initial_sha256": "974b444d7d2d83c8283f6662178bcee12d5b66b77f258cee93f9e34d90633584",
+  "evaluation_sha256": "8cf6f6984e6e5c5ccf343d80359a9266de6280c92560b55882f5fc0e2ae2e80a"
+}

@@ -1,0 +1,170 @@
+{
+  "mnist/fixed_0": {
+    "predictions_sha256": "9fc6b394a4d06ea6764c886cde9d111c090a13bcb833c90775bf2898bdc6968e",
+    "test_embedding_variance": 158.52246605324058,
+    "test_mapping": [
+      0,
+      7,
+      2,
+      5,
+      1,
+      8,
+      4,
+      3,
+      6,
+      9
+    ],
+    "test_cluster_sizes": [
+      1041,
+      1015,
+      628,
+      974,
+      1626,
+      831,
+      958,
+      991,
+      962,
+      974
+    ]
+  },
+  "mnist/fixed_1": {
+    "predictions_sha256": "fc16dd10f7fc0926e3b662330b7c82a650e786cf2dd33ecab1732fabc4f57c74",
+    "test_embedding_variance": 157.6510495564657,
+    "test_mapping": [
+      1,
+      8,
+      7,
+      9,
+      0,
+      6,
+      3,
+      2,
+      5,
+      4
+    ],
+    "test_cluster_sizes": [
+      1431,
+      823,
+      975,
+      1015,
+      1055,
+      935,
+      1014,
+      836,
+      964,
+      952
+    ]
+  },
+  "mnist/fixed_2": {
+    "predictions_sha256": "b199c030f240454ea5761c441fac31159d1579a775057c36d9e61171ba93f11c",
+    "test_embedding_variance": 153.6854322824658,
+    "test_mapping": [
+      1,
+      0,
+      9,
+      3,
+      2,
+      4,
+      7,
+      6,
+      8,
+      5
+    ],
+    "test_cluster_sizes": [
+      1417,
+      1023,
+      1007,
+      999,
+      791,
+      948,
+      1007,
+      961,
+      884,
+      963
+    ]
+  },
+  "svhn/fixed_0": {
+    "predictions_sha256": "459a4f81cb60693a291df48d541631b6144ff936e26399d41cd5ad09d5929ebf",
+    "test_embedding_variance": 143.19232584174833,
+    "test_mapping": [
+      9,
+      3,
+      7,
+      8,
+      2,
+      1,
+      5,
+      4,
+      6,
+      0
+    ],
+    "test_cluster_sizes": [
+      1439,
+      5281,
+      2674,
+      1998,
+      3280,
+      2348,
+      4334,
+      3437,
+      499,
+      742
+    ]
+  },
+  "svhn/fixed_1": {
+    "predictions_sha256": "82ae4654ecd02d0eafba42a3dd7f259dec4f113bb5ea78176adc22a7b4a1949b",
+    "test_embedding_variance": 128.78155502994628,
+    "test_mapping": [
+      4,
+      8,
+      3,
+      6,
+      0,
+      2,
+      9,
+      7,
+      1,
+      5
+    ],
+    "test_cluster_sizes": [
+      7470,
+      1275,
+      2311,
+      1801,
+      2676,
+      1678,
+      573,
+      1471,
+      4879,
+      1898
+    ]
+  },
+  "svhn/fixed_2": {
+    "predictions_sha256": "6c6b948af0d1d1e19c3aa8007c5734182950556afb3009a9b5444186094290e2",
+    "test_embedding_variance": 127.75176224337628,
+    "test_mapping": [
+      1,
+      6,
+      4,
+      9,
+      0,
+      3,
+      8,
+      5,
+      7,
+      2
+    ],
+    "test_cluster_sizes": [
+      1923,
+      2427,
+      2876,
+      343,
+      1149,
+      5506,
+      551,
+      5443,
+      1843,
+      3971
+    ]
+  }
+}

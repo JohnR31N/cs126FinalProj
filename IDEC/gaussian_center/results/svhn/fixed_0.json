@@ -1,0 +1,10 @@
+{
+  "dataset": "svhn",
+  "arm": "fixed",
+  "seed": 0,
+  "pretrain_seconds": 50.330086600006325,
+  "refinement_seconds": 13.170990499995241,
+  "predictions_sha256": "459a4f81cb60693a291df48d541631b6144ff936e26399d41cd5ad09d5929ebf",
+  "initial_sha256": "57b33a5ef451939bc8f6157f8c96d649d66060678c80a98c81fb466d7d77749e",
+  "evaluation_sha256": "886d71460c0b9d1cd353fb5adf0daee536aa987422d52ca2560d296ebb486fd0"
+}

@@ -1,0 +1,9 @@
+{
+  "final_score_rows_verified": 18,
+  "new_initial_score_rows_verified": 2,
+  "inherited_mnist_predictions_verified": 7,
+  "mnist_manifest_sha256_lf": "ad10f291f7ed0f0e3e9f5fa35984b3ab50368ce747b32389b270d8ef08ec8574",
+  "svhn_manifest_sha256_lf": "fd6a1185fa9b3b8e80f2b78507f9943ed2bfe1a6bd84da6ebc50dad2e2f908bb",
+  "metrics": "Independent contingency ACC/NMI/ARI and test/train Hungarian mappings",
+  "aggregation": "Separate dataset means/sample SD and within-seed differences; no pooled dataset score or significance test"
+}

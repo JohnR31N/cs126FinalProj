@@ -1,0 +1,174 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{graphicx,booktabs,amsmath}
+\definecolor{navy}{HTML}{19344C}\definecolor{blue}{HTML}{255795}\definecolor{rust}{HTML}{A94520}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=navy,bg=white}
+\setbeamercolor{frametitle}{fg=navy}\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamercolor{structure}{fg=blue}\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{footline}{\hfill\textcolor{navy}{\scriptsize COSI 126A \hspace{5mm}\insertframenumber\hspace{8mm}}\vskip3mm}
+\newcommand{\key}[1]{{\color{blue}\bfseries #1}}
+\newcommand{\notefoot}[1]{\par\vfill{\scriptsize\color{navy}#1}}
+\hypersetup{pdftitle={Adaptive Gaussian Reconstruction for IDEC: MNIST and SVHN},pdfauthor={John Zhang and Ryan Jian}}
+\begin{document}
+\begin{frame}
+\vfill
+{\small\color{rust}Unsupervised Learning and Data Mining}\par\vspace{5mm}
+{\fontsize{29}{33}\selectfont\bfseries Adaptive Gaussian reconstruction for IDEC}\par\vspace{3mm}
+{\Large From MNIST to SVHN}\par\vspace{7mm}
+{\normalsize\bfseries John Zhang and Ryan Jian}\par\medskip
+Selective preservation of image structure
+\vfill
+\end{frame}
+
+\begin{frame}{From MNIST to SVHN}
+\centering\includegraphics[width=.94\linewidth]{../submission/examples.pdf}\par\medskip
+\raggedright
+\key{The task stays digit clustering. The visual context changes.}\par\smallskip
+MNIST supplies a clean benchmark from the original study. SVHN includes natural backgrounds and neighboring digits. Reconstructing those details may not help identify the target digit.
+\notefoot{First eight official test images, in order. \href{https://ufldl.stanford.edu/housenumbers/}{SVHN cropped digits, Netzer et al., 2011.}}
+\end{frame}
+
+\begin{frame}{Why IDEC keeps a decoder}
+\key{Original research question}\par
+Guo et al.\ investigate how preserving local data structure affects joint embedding and cluster learning.\par\bigskip
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}\key{Challenge in DEC}\par\smallskip
+Learning from the model's own assignments can distort useful input structure.
+\column{.48\textwidth}\key{Philosophy and solution}\par\smallskip
+Keep enough information to reconstruct the input. IDEC adds reconstruction loss to the clustering objective.
+\end{columns}\bigskip
+\[\mathcal L_{\mathrm{IDEC}}=\mathcal L_{\mathrm{rec}}+0.1\mathcal L_{\mathrm{KL}}\]
+\key{Paper reproduction:} 88.06\% published, 88.10\% reproduced.
+\notefoot{All 70,000 MNIST images used for fitting and scoring with author-pretrained weights. \href{https://www.ijcai.org/proceedings/2017/0243.pdf}{Guo et al., 2017}. \href{https://proceedings.mlr.press/v48/xieb16.html}{Xie et al., 2016}.}
+\end{frame}
+
+\begin{frame}{The cost of reconstructing irrelevant structure}
+\begin{columns}[c,onlytextwidth]
+\column{.45\textwidth}\includegraphics[width=\linewidth]{../figures/varied.png}
+\column{.51\textwidth}
+\key{Controlled MNIST diagnostic}\par\smallskip
+Keep the marked input identical. Change only what the decoder should reconstruct.\par\medskip
+\small\begin{tabular}{lr}\toprule
+Target in both stages & ACC (\%)\\\midrule
+Full marked image &65.40\\
+Known clean digit &71.44\\\bottomrule
+\end{tabular}\par\medskip
+Removing the reward for copying symbols gains \key{6.04 percentage points}, positive in all five seeds.
+\end{columns}
+\notefoot{Earlier 12,000-training-image diagnostic. The generator supplies a privileged clean target. Our proposed method uses only observed images.}
+\end{frame}
+
+\begin{frame}{Selective local structure preservation}
+\key{Our research statement}\par
+We investigate whether selectively preserving the likely target region improves deep clustering when images contain irrelevant visual structure.\par\bigskip
+\key{Challenge}\par
+Uniform reconstruction can reward retaining background features alongside the target digit.\par\medskip
+\key{Philosophy}\par
+Focus on the likely target region and give less importance to surrounding information.\par\medskip
+\key{Hypothesis}\par
+A spatial reconstruction preference can help digit clustering. Adapting its center may add value beyond a fixed midpoint.
+\end{frame}
+
+\begin{frame}{Adaptive Gaussian reconstruction weights}
+\begin{columns}[c,onlytextwidth]
+\column{.58\textwidth}\includegraphics[width=\linewidth]{../submission/weights.pdf}
+\column{.39\textwidth}\small
+Estimate the center from an unsupervised contrast map.\par\medskip
+Place a Gaussian there with width equal to one quarter of the image width.\par\medskip
+Apply the weights during \key{both pretraining and clustering refinement}.\par\medskip
+Saliency locates the center. The Gaussian supplies the pixel weights.
+\end{columns}
+\[w_i(u)=0.25+0.75\frac{G_i(u)}{\operatorname{mean}_uG_i(u)}\]
+\notefoot{Mean weight one preserves the loss normalization. Positive weights retain supervision everywhere. The contrast map can also respond to distractors.}
+\end{frame}
+
+\begin{frame}{Matched experimental setup}
+\small\begin{tabular}{lrrr}\toprule
+Dataset & Training & Held-out test & Image shape\\\midrule
+MNIST &60,000&10,000&$28\times28$, grayscale\\
+SVHN &73,257&26,032&$32\times32$, RGB\\\bottomrule
+\end{tabular}\par\bigskip
+\normalsize
+Three student seeds: \key{0, 1 and 2}. Same schedule within each dataset.\par\medskip
+Ordinary IDEC, fixed Gaussian, adaptive Gaussian and Gaussian times saliency.\par\medskip
+100 AE epochs, 20 K-means restarts, 5,600 refinement updates.\par\medskip
+Evaluate ACC, NMI and ARI after fitting. Labels never enter training.
+\notefoot{The encoder remains the original mirrored MLP with a 10D code. ACC uses test-set Hungarian matching. No SVHN extra split or injected training background.}
+\end{frame}
+
+\begin{frame}{Three-seed results on MNIST and SVHN}
+\centering\small\setlength{\tabcolsep}{8pt}\input{../submission/accuracy.tex}\par\bigskip
+\raggedright\normalsize
+Adaptive Gaussian gains \key{2.84 points on MNIST} and \key{3.56 on SVHN} over ordinary IDEC.\par\medskip
+SVHN improves ACC, NMI and ARI in every seed. MNIST wins ACC in two seeds and has slightly lower mean NMI.
+\notefoot{Mean $\pm$ sample SD across three matched seeds. Exploratory comparison. These results support no significance claim.}
+\end{frame}
+
+\begin{frame}{Does adapting the center help?}
+\centering\includegraphics[width=.94\linewidth]{../submission/paired.pdf}\par\smallskip
+\raggedright\small
+Adaptive minus fixed: \key{$+0.79$ pp on MNIST}, \key{$-1.08$ pp on SVHN}.\par\medskip
+Fixed Gaussian wins all three SVHN seeds. The spatial prior helps, but an adaptive center does not consistently add value.
+\notefoot{Each circle is a paired seed difference. Diamonds show means. Width, weight floor and both training stages match. The fixed-control design preceded its six fits.}
+\end{frame}
+
+\begin{frame}{Multiplying by saliency does not consistently help}
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}\key{MNIST mean ACC}\par\medskip
+Gaussian: \textbf{88.49\%}\par
+Gaussian $\times$ saliency: \textbf{84.78\%}\par\bigskip
+\key{SVHN mean ACC}\par\medskip
+Gaussian: \textbf{21.77\%}\par
+Gaussian $\times$ saliency: \textbf{21.16\%}
+\column{.48\textwidth}\key{Stage diagnosis on MNIST}\par\medskip
+The seed-0 gap mostly appears before clustering refinement.\par\medskip
+The product embedding still supports a strong supervised digit probe. Poor clustering does not establish that digit information disappeared.
+\end{columns}
+\notefoot{The probe is a post-hoc diagnostic. The product has slightly higher mean SVHN NMI and ARI than Gaussian alone. No method dominates every metric.}
+\end{frame}
+
+\begin{frame}{DEC versus IDEC on SVHN}
+\small
+Each pair starts from \key{identical pretrained weights and K-means centers}. DEC removes reconstruction during refinement. IDEC keeps it.\par\medskip
+\begin{center}\input{../svhn_dec/seeds.tex}\end{center}
+\input{../submission/dec_slide.tex}
+\notefoot{Three fresh paired starts, with the same data and training schedule. This study has its own matched IDEC control and does not replace the Gaussian comparison's archived baseline.}
+\end{frame}
+
+\begin{frame}{What the evidence supports}
+\key{Selective weighting}\par
+Adaptive Gaussian improves mean ACC over ordinary IDEC on MNIST and SVHN.\par\medskip
+\key{Component limitation}\par
+Fixed Gaussian performs better on SVHN. Moving the center is not consistently beneficial.\par\medskip
+\key{Mechanism boundary}\par
+The controlled MNIST target intervention shows a cost of copying known background. SVHN improvements alone do not prove background information was removed.\par\medskip
+\key{Scope}\par
+The model assumes a compact target region. Three seeds and low absolute SVHN accuracy leave substantial room for improvement.
+\notefoot{\href{https://github.com/JohnR31N/cs126FinalProj}{Public code, report, saved predictions and reproduction guide.}}
+\end{frame}
+
+\appendix
+\begin{frame}{Mathematical specification}
+\small
+Contrast map and image-specific center:
+\[
+S_i(u)=\|B(x_i)(u)-\operatorname{mean}_v x_i(v)\|_2,\quad
+c_i=\frac{\sum_uS_i(u)u}{\sum_uS_i(u)}.
+\]
+\[
+G_i(u)=\exp\!\left[-\frac{\|u-c_i\|^2}{2(W/4)^2}\right],\quad
+w_i(u)=0.25+0.75\frac{G_i(u)}{\operatorname{mean}_vG_i(v)}.
+\]
+\[
+\mathcal L=\frac1{NHWD}\sum_{i,u,c}w_i(u)(x_{i,u,c}-\hat x_{i,u,c})^2
++0.1\mathcal L_{\rm KL}.
+\]
+Pretraining uses the weighted reconstruction term alone. We compute maps once and hold them fixed. A zero contrast map uses the midpoint.
+\notefoot{The $5\times5$ binomial smoothing and channel-vector contrast require no labels or supervised pretrained model. At inference, assign the encoded image to its nearest cluster center.}
+\end{frame}
+
+\begin{frame}{All clustering metrics}
+\centering\footnotesize\setlength{\tabcolsep}{5pt}\input{../submission/metrics.tex}
+\notefoot{Mean $\pm$ sample SD, three student seeds. ACC is a percentage. NMI and ARI are unitless. Paper reproduction and the separate paired DEC experiment use their own stated protocols.}
+\end{frame}
+\end{document}

@@ -1,5 +1,10 @@
 # Adaptive Gaussian IDEC: from MNIST to SVHN
 
+The subsequent [completed fixed-center ablation](../gaussian_center/README.md)
+retains all 18 outcomes below and adds six fixed-Gaussian fits. Fixed outperforms
+adaptive on every SVHN seed. The [final report and reproduction guide](../submission/README.md)
+also include the separate three-seed [DEC/IDEC comparison](../svhn_dec/README.md).
+
 **Selected final method:** adaptive Gaussian reconstruction weighting (G).
 Saliency estimates the center; Gaussian times pixel-wise saliency (G*S) is a
 component comparison. Both datasets below use the same method definition.
@@ -129,8 +134,8 @@ weighted methods use their weights in pretraining and IDEC refinement.
 Compared with ordinary IDEC, the product's mean ACC changes by -0.87 points on
 MNIST and +2.95 on SVHN. G therefore has the more favorable mean ACC comparison
 across these two datasets. This does not prove that the saliency center is the
-source of the gain: a matched fixed-Gaussian-only multi-seed control is not part
-of this table. Neither the scores nor occupancy alone demonstrate removal of
+source of the gain: the matched fixed-Gaussian control is reported in the linked
+extension and favors fixed on SVHN. Neither scores nor occupancy alone demonstrate removal of
 background information from embeddings.
 
 ## Protocol and provenance

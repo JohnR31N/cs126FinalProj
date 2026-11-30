@@ -2,6 +2,16 @@
 
 **John Zhang and Ryan Jian · COSI 126A**
 
+[Final report](report/report.pdf) · [Final slides](slides/slides.pdf) ·
+[Submission and reproduction guide](submission/README.md) ·
+[Requirement coverage](submission/requirements.md)
+
+The completed [four-method center ablation](gaussian_center/README.md) adds six
+fixed-Gaussian fits. Fixed reaches 22.84% mean SVHN ACC, above adaptive's 21.77%,
+while adaptive leads fixed on MNIST (88.49% versus 87.70%). The separate
+[paired SVHN DEC/IDEC study](svhn_dec/README.md) gives DEC 17.41% and IDEC 17.97%,
+with IDEC higher in ACC in every seed. Both findings appear in the final PDFs.
+
 **Selected final method: adaptive Gaussian reconstruction weighting on MNIST
 and SVHN.** Start with the [project narrative](../README.md#from-mnist-to-svhn)
 and the [complete matched comparison with IDEC](mnist_idec/README.md).
@@ -42,8 +52,8 @@ The report and five-seed results below describe the earlier study.
 
 The previously released method uses a circular Gaussian centered on the estimated handwriting in each training image. It weights reconstruction during autoencoder pretraining and uses ordinary IDEC for fine-tuning. Ordinary IDEC, simple fixed Gaussian and adaptive Gaussian were evaluated on MNIST and USPS with five matched seeds. On the marked images, adaptive minus fixed was +1.36 percentage points on MNIST and −0.38 on USPS. Both confidence intervals included zero. These PDFs and equations describe that earlier method, not the selected MNIST/SVHN method. [Study, method and paired tests](digit_gaussian/README.md)
 
-- [Research report (PDF)](report/report.pdf) and [editable LaTeX](report/report.tex)
-- [Presentation slides (PDF)](slides/slides.pdf) and [editable Beamer source](slides/slides.tex)
+- [Historical research report (PDF)](https://github.com/JohnR31N/cs126FinalProj/blob/idec-final-v3.0/IDEC/report/report.pdf) and [editable LaTeX](https://github.com/JohnR31N/cs126FinalProj/blob/idec-final-v3.0/IDEC/report/report.tex)
+- [Historical slides (PDF)](https://github.com/JohnR31N/cs126FinalProj/blob/idec-final-v3.0/IDEC/slides/slides.pdf) and [editable Beamer source](https://github.com/JohnR31N/cs126FinalProj/blob/idec-final-v3.0/IDEC/slides/slides.tex)
 - [Installation, CPU rescoring and fresh training](final/README.md)
 - [Five-seed means](digit_gaussian/summary.csv), [per-seed accuracies and source assignments](digit_gaussian/per_seed.csv) and [all 18 paired tests](digit_gaussian/paired_tests.csv)
 - [Equations for the adaptive prior and objective](report/algorithm.tex) and [training entry point](fit_final.py)

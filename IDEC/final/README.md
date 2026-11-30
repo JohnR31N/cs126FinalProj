@@ -1,8 +1,12 @@
-# Reproducing the IDEC project
+# Historical MNIST/USPS reproduction guide
+
+For the current MNIST/SVHN project use the [final submission guide](../submission/README.md).
+The instructions below document the earlier `idec-final-v3.0` study. Its PDFs
+and editable sources are available in that tagged checkout.
 
 **John Zhang and Ryan Jian · COSI 126A**
 
-The final model weights autoencoder pretraining with an image-adaptive circular Gaussian. The ablation fixes the center of the same Gaussian. A third arm uses ordinary IDEC. All 30 students are grouped by dataset, method and seed. The report gives the main table on page 4, the marked-image paired tests on page 5, equations A1–A5 on page 6 and the other paired tests on page 7. [Report](../report/report.pdf) · [Slides](../slides/slides.pdf) · [Data and statistical analysis](../digit_gaussian/README.md)
+The earlier model weights autoencoder pretraining with an image-adaptive circular Gaussian. The ablation fixes the center of the same Gaussian. A third arm uses ordinary IDEC. All 30 students are grouped by dataset, method and seed. [Historical report and slides](https://github.com/JohnR31N/cs126FinalProj/releases/tag/idec-final-v3.0) · [Data and statistical analysis](../digit_gaussian/README.md)
 
 ## Setup
 
@@ -40,7 +44,8 @@ A single `python fit_final.py --seed 0 --output scratch/one_fit` trains MNIST ad
 
 ## Rebuild the report and slides
 
-The checked-in tables and figures are ready for compilation in Tectonic. Run these from `IDEC` to regenerate the PDFs in their original locations.
+For the `idec-final-v3.0` checkout, the tables and figures are ready for compilation
+in Tectonic. Run these from `IDEC` to regenerate that version's PDFs.
 
 ```sh
 tectonic report/report.tex

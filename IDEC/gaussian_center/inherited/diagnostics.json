@@ -1,0 +1,737 @@
+{
+  "mnist/uniform_0": {
+    "predictions_sha256": "627e117ed7a5e10a729c5ec179994610795cdb92709cb7e65c8e390fb5d12628",
+    "train_mapping": [
+      3,
+      7,
+      1,
+      6,
+      0,
+      8,
+      2,
+      4,
+      9,
+      5
+    ],
+    "test_mapping": [
+      3,
+      7,
+      1,
+      6,
+      0,
+      8,
+      2,
+      4,
+      9,
+      5
+    ],
+    "test_cluster_sizes": [
+      1047,
+      1023,
+      1242,
+      930,
+      1002,
+      837,
+      958,
+      997,
+      971,
+      993
+    ],
+    "test_embedding_variance": 159.5423600513297
+  },
+  "mnist/uniform_1": {
+    "predictions_sha256": "5d66e9679a91948ec8405f061689a5ca993a4eb8bd550a2d949ef2ac30bd22b5",
+    "train_mapping": [
+      7,
+      3,
+      0,
+      8,
+      6,
+      4,
+      1,
+      9,
+      2,
+      5
+    ],
+    "test_mapping": [
+      7,
+      3,
+      0,
+      8,
+      6,
+      4,
+      1,
+      9,
+      2,
+      5
+    ],
+    "test_cluster_sizes": [
+      1015,
+      1070,
+      1003,
+      844,
+      951,
+      758,
+      1314,
+      1185,
+      921,
+      939
+    ],
+    "test_embedding_variance": 159.09604455327872
+  },
+  "mnist/uniform_2": {
+    "predictions_sha256": "f6641981c516d871adc8c217821929dbac404fbccd45ad7b61f6a31faf4943e1",
+    "train_mapping": [
+      3,
+      5,
+      7,
+      4,
+      1,
+      6,
+      9,
+      8,
+      0,
+      2
+    ],
+    "test_mapping": [
+      3,
+      5,
+      7,
+      4,
+      1,
+      6,
+      9,
+      8,
+      0,
+      2
+    ],
+    "test_cluster_sizes": [
+      1086,
+      957,
+      989,
+      936,
+      1381,
+      957,
+      1022,
+      784,
+      1002,
+      886
+    ],
+    "test_embedding_variance": 143.387926066081
+  },
+  "mnist/adaptive_0": {
+    "predictions_sha256": "ca39ebaca7cdef002d181673c105ed3fd93c7ee135012492dbad851f32731ffb",
+    "train_mapping": [
+      9,
+      4,
+      6,
+      0,
+      5,
+      2,
+      7,
+      8,
+      3,
+      1
+    ],
+    "test_mapping": [
+      9,
+      4,
+      6,
+      0,
+      5,
+      2,
+      7,
+      8,
+      3,
+      1
+    ],
+    "test_cluster_sizes": [
+      961,
+      956,
+      968,
+      1046,
+      912,
+      699,
+      1028,
+      859,
+      990,
+      1581
+    ],
+    "test_embedding_variance": 169.08785665481776
+  },
+  "mnist/adaptive_1": {
+    "predictions_sha256": "dda12f2d36764e1b42ef2e60f0559bc3c8f53f046032711728c390514fc396e0",
+    "train_mapping": [
+      6,
+      7,
+      0,
+      1,
+      9,
+      8,
+      4,
+      3,
+      5,
+      2
+    ],
+    "test_mapping": [
+      6,
+      7,
+      0,
+      1,
+      9,
+      8,
+      4,
+      3,
+      5,
+      2
+    ],
+    "test_cluster_sizes": [
+      933,
+      995,
+      1026,
+      1428,
+      1078,
+      840,
+      868,
+      1046,
+      914,
+      872
+    ],
+    "test_embedding_variance": 159.39406092978442
+  },
+  "mnist/adaptive_2": {
+    "predictions_sha256": "ef265ebacf97ca5b576922e7b3ff1212fd5ce87b03abe35b233f57982caeeafd",
+    "train_mapping": [
+      9,
+      4,
+      3,
+      8,
+      5,
+      6,
+      0,
+      1,
+      7,
+      2
+    ],
+    "test_mapping": [
+      9,
+      4,
+      3,
+      8,
+      5,
+      6,
+      0,
+      1,
+      7,
+      2
+    ],
+    "test_cluster_sizes": [
+      973,
+      979,
+      1000,
+      866,
+      997,
+      968,
+      1020,
+      1453,
+      978,
+      766
+    ],
+    "test_embedding_variance": 151.8447266250069
+  },
+  "mnist/adaptive_product_0": {
+    "predictions_sha256": "ada9773013c85e6f31313614f8b5707844cf7283b43c3b688519a28847e99924",
+    "train_mapping": [
+      0,
+      4,
+      9,
+      2,
+      3,
+      5,
+      1,
+      8,
+      7,
+      6
+    ],
+    "test_mapping": [
+      0,
+      9,
+      4,
+      2,
+      3,
+      5,
+      1,
+      8,
+      7,
+      6
+    ],
+    "test_cluster_sizes": [
+      1068,
+      862,
+      1071,
+      906,
+      1100,
+      782,
+      1373,
+      833,
+      997,
+      1008
+    ],
+    "test_embedding_variance": 149.68505272609318
+  },
+  "mnist/adaptive_product_1": {
+    "predictions_sha256": "9935acb2afd1a44efdf44f067f8b63f8ce14942164cc0aeabe7470d12e6c0fad",
+    "train_mapping": [
+      2,
+      4,
+      1,
+      3,
+      0,
+      6,
+      8,
+      5,
+      7,
+      9
+    ],
+    "test_mapping": [
+      2,
+      4,
+      1,
+      3,
+      0,
+      6,
+      8,
+      5,
+      7,
+      9
+    ],
+    "test_cluster_sizes": [
+      716,
+      723,
+      1539,
+      1167,
+      1033,
+      924,
+      867,
+      801,
+      991,
+      1239
+    ],
+    "test_embedding_variance": 175.78091305011554
+  },
+  "mnist/adaptive_product_2": {
+    "predictions_sha256": "fc6ad318276d06fd66e343c3d9f1e1343c0851ba61fb2ce6c97b5c3e5e7e6b49",
+    "train_mapping": [
+      3,
+      6,
+      9,
+      0,
+      1,
+      7,
+      4,
+      8,
+      2,
+      5
+    ],
+    "test_mapping": [
+      3,
+      6,
+      9,
+      0,
+      1,
+      7,
+      4,
+      8,
+      2,
+      5
+    ],
+    "test_cluster_sizes": [
+      1051,
+      921,
+      1016,
+      1040,
+      1556,
+      940,
+      941,
+      897,
+      621,
+      1017
+    ],
+    "test_embedding_variance": 166.78593843520534
+  },
+  "svhn/uniform_0": {
+    "predictions_sha256": "713503305c380e66089bc7b5469e432e4cb66ceaee6400e88a649bf3977157b2",
+    "train_mapping": [
+      3,
+      7,
+      2,
+      4,
+      9,
+      1,
+      8,
+      0,
+      5,
+      6
+    ],
+    "test_mapping": [
+      4,
+      9,
+      7,
+      2,
+      3,
+      1,
+      5,
+      8,
+      6,
+      0
+    ],
+    "test_cluster_sizes": [
+      744,
+      1165,
+      1789,
+      6900,
+      1650,
+      4677,
+      3828,
+      838,
+      2124,
+      2317
+    ]
+  },
+  "svhn/uniform_1": {
+    "predictions_sha256": "f387f041e1f80f03579149c6cd6415263725b11bc40541cb5a53bedc8add8059",
+    "train_mapping": [
+      8,
+      0,
+      5,
+      1,
+      6,
+      9,
+      2,
+      3,
+      4,
+      7
+    ],
+    "test_mapping": [
+      8,
+      0,
+      5,
+      2,
+      6,
+      9,
+      7,
+      3,
+      1,
+      4
+    ],
+    "test_cluster_sizes": [
+      2028,
+      770,
+      1758,
+      5875,
+      2843,
+      324,
+      1675,
+      2557,
+      6649,
+      1553
+    ],
+    "embedding_variance": {
+      "train": 127.24991978957681,
+      "test": 136.22947393900063
+    }
+  },
+  "svhn/uniform_2": {
+    "predictions_sha256": "b3f38f332d8aa47227f543bd17f261fc3e640840ebebabf26f402fd289ae19ef",
+    "train_mapping": [
+      5,
+      6,
+      3,
+      7,
+      4,
+      9,
+      1,
+      8,
+      2,
+      0
+    ],
+    "test_mapping": [
+      4,
+      5,
+      3,
+      7,
+      9,
+      8,
+      1,
+      6,
+      2,
+      0
+    ],
+    "test_cluster_sizes": [
+      2155,
+      1541,
+      943,
+      1331,
+      1131,
+      1121,
+      5290,
+      4295,
+      7093,
+      1132
+    ],
+    "embedding_variance": {
+      "train": 66.35725250102718,
+      "test": 61.53972927636967
+    }
+  },
+  "svhn/adaptive_0": {
+    "predictions_sha256": "725f38a59186e1bbaa574662edfb2867a2209f9252509db2eae40cd4926c26d6",
+    "train_mapping": [
+      7,
+      4,
+      5,
+      0,
+      3,
+      8,
+      9,
+      6,
+      1,
+      2
+    ],
+    "test_mapping": [
+      7,
+      4,
+      0,
+      8,
+      3,
+      6,
+      9,
+      5,
+      1,
+      2
+    ],
+    "test_cluster_sizes": [
+      992,
+      2082,
+      2302,
+      522,
+      3902,
+      3757,
+      231,
+      4897,
+      5770,
+      1577
+    ]
+  },
+  "svhn/adaptive_1": {
+    "predictions_sha256": "841e78645543b45604ae1566725d21a392dd4effd3c359426f736ff69f627c5d",
+    "train_mapping": [
+      7,
+      4,
+      3,
+      9,
+      8,
+      5,
+      2,
+      0,
+      6,
+      1
+    ],
+    "test_mapping": [
+      7,
+      4,
+      3,
+      2,
+      8,
+      5,
+      9,
+      0,
+      6,
+      1
+    ],
+    "test_cluster_sizes": [
+      1109,
+      3428,
+      3185,
+      3979,
+      752,
+      2997,
+      3036,
+      614,
+      4476,
+      2456
+    ],
+    "embedding_variance": {
+      "train": 97.90623543070572,
+      "test": 103.01081307590417
+    }
+  },
+  "svhn/adaptive_2": {
+    "predictions_sha256": "0e3e5bf8d1502359d41b846d37fc23e088812a4449035f7dc5b4d770f615d029",
+    "train_mapping": [
+      8,
+      0,
+      3,
+      5,
+      7,
+      4,
+      6,
+      2,
+      1,
+      9
+    ],
+    "test_mapping": [
+      9,
+      0,
+      3,
+      5,
+      2,
+      4,
+      6,
+      7,
+      1,
+      8
+    ],
+    "test_cluster_sizes": [
+      508,
+      1861,
+      5774,
+      1931,
+      1814,
+      5423,
+      2702,
+      1988,
+      3062,
+      969
+    ],
+    "embedding_variance": {
+      "train": 118.52174453594904,
+      "test": 130.30670711699028
+    }
+  },
+  "svhn/adaptive_product_0": {
+    "predictions_sha256": "79b782192b38d69d3a2262c602ccbb00c1e6c57d6823a0db58010ec7a5dbe018",
+    "train_mapping": [
+      7,
+      5,
+      8,
+      3,
+      9,
+      0,
+      2,
+      6,
+      1,
+      4
+    ],
+    "test_mapping": [
+      7,
+      5,
+      8,
+      3,
+      9,
+      0,
+      2,
+      6,
+      1,
+      4
+    ],
+    "test_cluster_sizes": [
+      513,
+      3709,
+      687,
+      5225,
+      3,
+      3221,
+      4786,
+      2988,
+      2372,
+      2528
+    ]
+  },
+  "svhn/adaptive_product_1": {
+    "predictions_sha256": "3b0890b7e909b52dcfd4aef93f57b02051cb2fa060c8c9ee028016fe266cb596",
+    "train_mapping": [
+      1,
+      9,
+      3,
+      7,
+      4,
+      0,
+      2,
+      8,
+      5,
+      6
+    ],
+    "test_mapping": [
+      4,
+      9,
+      3,
+      7,
+      1,
+      8,
+      2,
+      6,
+      5,
+      0
+    ],
+    "test_cluster_sizes": [
+      2576,
+      697,
+      3509,
+      765,
+      3102,
+      777,
+      3264,
+      2319,
+      2871,
+      6152
+    ],
+    "embedding_variance": {
+      "train": 147.33787757026604,
+      "test": 162.35985845043587
+    }
+  },
+  "svhn/adaptive_product_2": {
+    "predictions_sha256": "31eeec1c2e1244756ab2c008470d930d07c0db79dfad9506430d8b3f96768115",
+    "train_mapping": [
+      6,
+      4,
+      8,
+      0,
+      1,
+      5,
+      9,
+      2,
+      7,
+      3
+    ],
+    "test_mapping": [
+      6,
+      4,
+      8,
+      0,
+      7,
+      9,
+      1,
+      5,
+      2,
+      3
+    ],
+    "test_cluster_sizes": [
+      2305,
+      2466,
+      552,
+      2143,
+      2935,
+      852,
+      5277,
+      3733,
+      1907,
+      3862
+    ],
+    "embedding_variance": {
+      "train": 144.84640979511082,
+      "test": 158.742896155453
+    }
+  }
+}

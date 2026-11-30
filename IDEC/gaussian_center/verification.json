@@ -1,0 +1,10 @@
+{
+  "final_rows_verified": 24,
+  "new_fixed_fits": 6,
+  "new_initial_states_verified": 6,
+  "unchanged_inherited_fits": 18,
+  "source_hashes_checked": true,
+  "prediction_hashes_checked": true,
+  "metrics": "Independent ACC/NMI/ARI and nearest-center assignment checks",
+  "aggregation": "Per-dataset means and sample SD; three matched seeds; no significance claim"
+}

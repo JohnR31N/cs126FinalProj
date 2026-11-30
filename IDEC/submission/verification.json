@@ -1,0 +1,23 @@
+{
+  "tests_passed": 83,
+  "main_model_rows": 24,
+  "paired_dec_model_rows": 6,
+  "new_fixed_fits": 6,
+  "new_dec_idec_fits": 6,
+  "checked_local_links": 149,
+  "pdfs": {
+    "report": {
+      "pages": 7,
+      "sha256": "bd1549548c4ef4a20c26c06bccf8fa53673f9411aac1fb7c617a1be05c82b6d0",
+      "text_and_bounds_checked": true,
+      "visual_review": "Every page rendered and visually reviewed"
+    },
+    "slides": {
+      "pages": 14,
+      "sha256": "ee4b85a0099f1bc4827960f415b6736384acd906d1cb3be17029ca88c1cc4051",
+      "text_and_bounds_checked": true,
+      "visual_review": "Every page rendered and visually reviewed"
+    }
+  },
+  "scientific_scope": "Exploratory matched seeds; fixed Gaussian leads on SVHN; IDEC ACC exceeds DEC in each paired seed"
+}

@@ -1,0 +1,170 @@
+{
+  "dec_0": {
+    "test_mapping": [
+      9,
+      7,
+      2,
+      3,
+      1,
+      4,
+      5,
+      0,
+      8,
+      6
+    ],
+    "test_embedding_variance": 88.49902941591023,
+    "test_cluster_sizes": [
+      2060,
+      2184,
+      1652,
+      4400,
+      3971,
+      3181,
+      3736,
+      1183,
+      1555,
+      2110
+    ],
+    "start_sha256": "12424ed4a5aa0fa31f3d85c1d0947ed5eaff13d287e6a9b825349dd1c342818d"
+  },
+  "idec_0": {
+    "test_mapping": [
+      4,
+      9,
+      7,
+      2,
+      3,
+      1,
+      5,
+      8,
+      6,
+      0
+    ],
+    "test_embedding_variance": 126.5108241314382,
+    "test_cluster_sizes": [
+      882,
+      691,
+      1381,
+      6673,
+      1673,
+      4399,
+      4370,
+      919,
+      2564,
+      2480
+    ],
+    "start_sha256": "12424ed4a5aa0fa31f3d85c1d0947ed5eaff13d287e6a9b825349dd1c342818d"
+  },
+  "dec_1": {
+    "test_mapping": [
+      8,
+      0,
+      5,
+      1,
+      6,
+      9,
+      7,
+      3,
+      4,
+      2
+    ],
+    "test_embedding_variance": 86.23112703990853,
+    "test_cluster_sizes": [
+      1964,
+      869,
+      1699,
+      5194,
+      1517,
+      1268,
+      1799,
+      1169,
+      5705,
+      4848
+    ],
+    "start_sha256": "b76e0cbdec6e03a5c76544bd59e552fd01f17a2f0adb93beaa99cca73c643b9c"
+  },
+  "idec_1": {
+    "test_mapping": [
+      8,
+      0,
+      5,
+      2,
+      6,
+      9,
+      7,
+      3,
+      1,
+      4
+    ],
+    "test_embedding_variance": 146.4948736779576,
+    "test_cluster_sizes": [
+      1906,
+      664,
+      1715,
+      6320,
+      3277,
+      310,
+      1659,
+      2265,
+      6494,
+      1422
+    ],
+    "start_sha256": "b76e0cbdec6e03a5c76544bd59e552fd01f17a2f0adb93beaa99cca73c643b9c"
+  },
+  "dec_2": {
+    "test_mapping": [
+      5,
+      9,
+      3,
+      7,
+      6,
+      4,
+      2,
+      8,
+      1,
+      0
+    ],
+    "test_embedding_variance": 65.46279942929914,
+    "test_cluster_sizes": [
+      1746,
+      1758,
+      1421,
+      2706,
+      1399,
+      2951,
+      2815,
+      3284,
+      6387,
+      1565
+    ],
+    "start_sha256": "e384568d3158962cccefc1c5ded771b3f0c4108690ea0281265696e69050c6d6"
+  },
+  "idec_2": {
+    "test_mapping": [
+      4,
+      6,
+      3,
+      7,
+      9,
+      8,
+      1,
+      5,
+      2,
+      0
+    ],
+    "test_embedding_variance": 61.76056791843646,
+    "test_cluster_sizes": [
+      2244,
+      1740,
+      1221,
+      1607,
+      1265,
+      1077,
+      4294,
+      4604,
+      6755,
+      1225
+    ],
+    "start_sha256": "e384568d3158962cccefc1c5ded771b3f0c4108690ea0281265696e69050c6d6"
+  }
+}
